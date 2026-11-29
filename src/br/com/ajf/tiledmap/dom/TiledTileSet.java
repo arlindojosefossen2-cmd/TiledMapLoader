@@ -1,0 +1,81 @@
+package br.com.ajf.tiledmap.dom;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+public final class TiledTileSet implements Serializable
+{
+	private static final long serialVersionUID = -652457360749646115L;
+
+	private final Map<String, String> attributes = new HashMap<>();
+
+	private TiledImage image;
+	
+	private final List<TiledTile> tiles = new ArrayList<>();
+
+	public TiledTileSet()
+	{
+		
+	}
+	
+	@Override
+	public String toString()
+	{
+		return "TiledTileSet [attributes=" + attributes + ",\nimage=" + image + ",\ntiles=" + tiles + "]\n";
+	}
+
+	@Override
+	public int hashCode()
+	{
+		return Objects.hash(attributes, image, tiles);
+	}
+
+	public void removeTile(int tileIndex)
+	{
+		this.tiles.remove(tileIndex);
+	}
+	
+	public void removeTile(TiledTile tile)
+	{
+		this.tiles.remove(tile);
+	}
+	
+	public void addTile(TiledTile tile)
+	{
+		this.tiles.add(tile);
+	}
+	
+	public void removeAttribute(String key)
+	{
+		this.attributes.remove(key);
+	}
+	
+	public void addTiledImage(TiledImage image)
+	{
+		this.image = image;
+	}
+	
+	public void putAttribute(String key,String value)
+	{
+		this.attributes.put(key, value);
+	}
+
+	public Map<String, String> getAttributes()
+	{
+		return attributes;
+	}
+
+	public TiledImage getImage()
+	{
+		return image;
+	}
+
+	public List<TiledTile> getTiles()
+	{
+		return tiles;
+	}	
+}

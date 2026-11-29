@@ -1,0 +1,645 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" class="World" orientation="orthogonal" renderorder="right-down" width="50" height="50" tilewidth="16" tileheight="16" infinite="0" nextlayerid="7" nextobjectid="50">
+ <properties>
+  <property name="entities" type="list">
+   <item type="file" value="../../../../../../imgs/entity1.png"/>
+   <item type="file" value="../../../../../../imgs/entity2.png"/>
+  </property>
+  <property name="list" type="list">
+   <item type="list">
+    <item type="color" value="#ff2568f0"/>
+    <item type="color" value="#ff456223"/>
+    <item type="color" value="#ff2628f0"/>
+    <item type="color" value="#ff6528f0"/>
+   </item>
+  </property>
+  <property name="obj" value="Okee"/>
+  <property name="scale" type="float" value="2"/>
+ </properties>
+ <tileset firstgid="1" name="tiles" tilewidth="16" tileheight="16" tilecount="90" columns="10">
+  <image source="../tiles/tiles.png" width="160" height="144"/>
+  <tile id="0" type="World"/>
+  <tile id="1" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="1" duration="576"/>
+    <frame tileid="51" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="2" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="2" duration="576"/>
+    <frame tileid="52" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="3" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="3" duration="576"/>
+    <frame tileid="53" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="4" type="World"/>
+  <tile id="5" type="World"/>
+  <tile id="6" type="World"/>
+  <tile id="7" type="World"/>
+  <tile id="8" type="World"/>
+  <tile id="9" type="World"/>
+  <tile id="10" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="10" duration="576"/>
+    <frame tileid="60" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="11" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="11" duration="576"/>
+    <frame tileid="61" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="12" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="12" duration="576"/>
+    <frame tileid="62" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="13" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="13" duration="576"/>
+    <frame tileid="63" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="14" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="14" duration="576"/>
+    <frame tileid="64" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="15" type="World"/>
+  <tile id="16" type="World"/>
+  <tile id="17" type="World"/>
+  <tile id="18" type="World"/>
+  <tile id="19" type="World"/>
+  <tile id="20" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="20" duration="576"/>
+    <frame tileid="70" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="21" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="21" duration="576"/>
+    <frame tileid="71" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="22" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="22" duration="576"/>
+    <frame tileid="72" duration="576"/>
+    <frame tileid="22" duration="576"/>
+    <frame tileid="72" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="23" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="23" duration="576"/>
+    <frame tileid="73" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="24" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="24" duration="576"/>
+    <frame tileid="74" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="25" type="World"/>
+  <tile id="26" type="World"/>
+  <tile id="27" type="World"/>
+  <tile id="28" type="World"/>
+  <tile id="29" type="World"/>
+  <tile id="30" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="30" duration="576"/>
+    <frame tileid="75" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="31" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="31" duration="576"/>
+    <frame tileid="76" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="32" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="32" duration="576"/>
+    <frame tileid="77" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="33" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="33" duration="576"/>
+    <frame tileid="68" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="34" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="34" duration="576"/>
+    <frame tileid="69" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="35" type="World"/>
+  <tile id="36" type="World"/>
+  <tile id="37" type="World"/>
+  <tile id="38" type="World"/>
+  <tile id="39" type="World"/>
+  <tile id="40" type="World"/>
+  <tile id="41" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="41" duration="576"/>
+    <frame tileid="81" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="42" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="42" duration="576"/>
+    <frame tileid="82" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="43" type="World">
+   <properties>
+    <property name="animation" type="bool" value="true"/>
+   </properties>
+   <animation>
+    <frame tileid="43" duration="576"/>
+    <frame tileid="78" duration="576"/>
+   </animation>
+  </tile>
+  <tile id="44" type="World"/>
+  <tile id="45" type="World"/>
+  <tile id="46" type="World"/>
+  <tile id="47" type="World"/>
+  <tile id="48" type="World"/>
+  <tile id="49" type="World"/>
+  <tile id="50" type="World"/>
+  <tile id="51" type="World"/>
+  <tile id="52" type="World"/>
+  <tile id="53" type="World"/>
+  <tile id="54" type="World"/>
+  <tile id="55" type="World"/>
+  <tile id="56" type="World"/>
+  <tile id="57" type="World"/>
+  <tile id="58" type="World"/>
+  <tile id="59" type="World"/>
+  <tile id="60" type="World"/>
+  <tile id="61" type="World"/>
+  <tile id="62" type="World"/>
+  <tile id="63" type="World"/>
+  <tile id="64" type="World"/>
+  <tile id="65" type="World"/>
+  <tile id="66" type="World"/>
+  <tile id="67" type="World"/>
+  <tile id="68" type="World"/>
+  <tile id="69" type="World"/>
+  <tile id="70" type="World"/>
+  <tile id="71" type="World"/>
+  <tile id="72" type="World"/>
+  <tile id="73" type="World"/>
+  <tile id="74" type="World"/>
+  <tile id="75" type="World"/>
+  <tile id="76" type="World"/>
+  <tile id="77" type="World"/>
+  <tile id="78" type="World"/>
+  <tile id="79" type="World"/>
+  <tile id="80" type="World"/>
+  <tile id="81" type="World"/>
+  <tile id="82" type="World"/>
+  <tile id="83" type="World"/>
+  <tile id="84" type="World"/>
+  <tile id="85" type="World"/>
+  <tile id="86" type="World"/>
+  <tile id="87" type="World"/>
+  <tile id="88" type="World"/>
+  <tile id="89" type="World"/>
+ </tileset>
+ <tileset firstgid="91" name="Okee" tilewidth="32" tileheight="32" tilecount="1" columns="1">
+  <image source="../imgs/okee.png" width="32" height="32"/>
+  <tile id="0" type="Okee"/>
+ </tileset>
+ <layer id="1" name="World" class="World" width="50" height="50">
+  <properties>
+   <property name="layerid" type="int" value="0"/>
+  </properties>
+  <data encoding="csv">
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,87,87,87,87,87,87,87,87,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,87,86,86,86,86,86,86,87,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,90,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,87,86,85,85,85,85,86,87,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,87,86,85,85,85,85,86,87,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,90,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,87,86,84,85,84,85,86,87,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,90,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,80,87,87,84,85,84,85,84,86,87,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,90,90,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,80,87,84,85,84,84,84,84,86,87,1,1,1,1,1,1,1,1,
+1,1,1,1,1,90,90,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,80,80,87,84,84,84,84,84,84,84,87,1,1,1,1,1,1,1,1,
+1,1,1,1,1,90,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,80,80,87,84,84,84,84,84,84,84,87,1,1,1,1,1,1,1,1,
+1,1,1,1,90,1,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,80,80,1,87,87,87,84,84,84,87,87,87,1,1,1,1,1,1,1,1,
+1,1,1,1,90,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,90,90,1,1,1,1,1,1,1,1,1,1,80,80,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,90,90,1,1,1,1,1,1,1,1,1,1,80,80,80,1,1,1,1,1,1,1,
+1,1,1,1,1,1,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,90,90,1,1,1,1,1,1,1,1,1,1,1,1,80,80,1,1,1,1,1,1,1,
+1,1,1,1,1,1,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,80,80,1,1,1,1,1,1,1,
+1,1,1,1,1,1,90,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,1,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,80,80,1,1,1,1,1,1,1,
+1,1,1,1,1,1,90,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,1,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,80,80,80,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,90,90,90,90,90,90,90,1,1,1,1,1,1,1,1,1,1,90,90,90,90,1,1,1,1,1,1,1,1,1,1,1,1,80,80,80,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,90,90,90,90,90,90,90,90,90,1,1,90,90,1,1,1,90,90,90,90,90,1,1,1,1,2,3,4,5,1,1,1,1,80,80,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,90,90,36,37,37,37,37,37,37,38,90,90,90,1,1,90,90,90,90,90,1,1,1,1,11,12,13,14,15,1,1,1,1,80,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,90,90,46,47,47,47,47,47,47,48,90,90,90,90,90,90,90,90,90,1,1,1,1,1,21,22,23,24,25,1,1,1,1,80,80,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,46,47,66,17,47,66,47,48,1,1,1,90,90,90,90,1,1,1,1,1,1,1,31,32,33,34,35,1,1,1,1,1,80,80,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,46,17,47,66,66,17,47,48,88,1,1,1,1,90,90,1,1,1,1,1,1,1,41,42,43,44,45,1,1,1,1,1,1,80,80,1,1,1,1,1,1,1,
+1,1,1,1,1,88,88,88,56,68,47,66,47,47,47,48,88,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,80,1,1,1,1,1,1,1,
+1,1,1,1,1,1,88,88,88,46,66,17,67,57,57,58,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,80,1,1,1,1,1,1,1,
+1,1,1,1,88,88,88,88,88,46,66,66,48,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,80,1,1,1,1,1,1,1,
+1,1,1,1,1,88,88,88,88,46,66,66,48,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,51,52,53,54,55,1,1,1,1,1,1,1,1,1,80,1,1,1,1,1,1,1,
+1,1,1,1,1,88,88,88,88,46,66,66,48,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,61,62,63,64,65,1,1,1,1,1,1,1,1,1,80,1,1,1,1,1,1,1,
+1,1,88,88,88,88,88,88,88,46,66,66,48,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,71,72,73,74,75,1,1,1,1,1,1,1,1,89,89,1,1,1,1,1,1,1,
+1,1,1,1,1,1,88,88,88,46,66,66,48,1,1,1,1,1,1,1,1,2,3,4,5,1,1,1,76,77,78,69,70,1,1,1,1,1,1,1,1,89,89,1,1,1,1,1,1,1,
+1,1,1,1,1,1,88,88,88,46,66,66,48,1,1,1,1,1,1,1,11,12,13,14,15,1,1,1,81,82,83,79,80,1,1,1,2,3,4,5,1,89,89,1,1,1,1,1,1,1,
+1,1,1,1,1,1,88,36,37,60,66,66,59,37,38,1,1,1,1,1,21,22,23,24,25,1,1,1,1,1,1,1,1,1,1,11,12,13,14,15,1,89,89,1,1,1,1,1,1,1,
+1,1,1,1,1,1,88,46,66,66,66,17,66,66,48,1,1,1,1,1,31,32,33,34,35,1,1,1,1,1,1,1,1,1,1,21,22,23,24,25,89,89,1,1,1,1,1,1,1,1,
+1,1,1,1,1,88,88,46,17,66,66,66,66,17,48,1,1,1,1,1,41,42,43,44,45,1,1,1,1,1,1,1,1,1,1,31,32,33,34,35,89,89,1,1,1,1,1,1,1,1,
+1,1,1,1,1,88,88,56,57,57,57,57,57,57,58,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,41,42,43,44,89,89,89,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,88,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,89,89,89,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,88,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,89,89,89,89,89,89,89,89,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,88,88,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,89,89,89,89,89,89,89,89,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,88,88,88,88,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,89,89,89,89,89,89,89,89,89,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,88,88,88,88,88,88,88,88,88,1,1,1,1,1,1,88,88,1,88,88,88,88,89,89,89,89,89,89,89,89,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,88,88,88,88,88,88,88,1,1,88,88,88,88,88,88,88,88,88,88,88,88,89,89,89,89,89,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,88,88,88,88,88,88,88,88,88,88,88,88,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,88,88,88,88,88,88,88,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+</data>
+ </layer>
+ <layer id="3" name="Fence" class="Fence" width="50" height="50">
+  <properties>
+   <property name="layerid" type="int" value="1"/>
+  </properties>
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,7,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,26,27,28,0,0,0,0,0,6,7,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,26,27,28,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="4" name="Colliders" class="Colliders">
+  <properties>
+   <property name="name" value="Collisor"/>
+  </properties>
+  <object id="1" name="Rectangle" type="Rectangle" x="339.273" y="516.364" width="40" height="69.8182">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="2" name="Rectangle" type="Rectangle" x="379.091" y="536" width="15.0909" height="33.0909">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="3" name="Rectangle" type="Rectangle" x="323.545" y="536.727" width="15.0909" height="32">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="4" name="Rectangle" type="Rectangle" x="579.41" y="533.591" width="40" height="69.8182">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="5" name="Rectangle" type="Rectangle" x="619.228" y="553.227" width="15.0909" height="33.0909">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="6" name="Rectangle" type="Rectangle" x="563.682" y="553.954" width="15.0909" height="32">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="7" name="Rectangle" type="Rectangle" x="500.41" y="339.591" width="40" height="69.8182">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="8" name="Rectangle" type="Rectangle" x="540.228" y="359.227" width="15.0909" height="33.0909">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="9" name="Rectangle" type="Rectangle" x="484.682" y="359.954" width="15.0909" height="32">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="10" name="Rectangle" type="Rectangle" x="323.16" y="71.0909" width="40" height="34.5682">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="28" name="Rectangle" type="Rectangle" x="467.743" y="467.758" width="40" height="69.8182">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="29" name="Rectangle" type="Rectangle" x="507.561" y="487.394" width="15.0909" height="33.0909">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="30" name="Rectangle" type="Rectangle" x="452.015" y="488.121" width="15.0909" height="32">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="31" name="Rectangle" type="Rectangle" x="451.667" y="100.966" width="40" height="34.5682">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="32" name="Rectangle" type="Rectangle" x="528.125" y="211.341" width="47.625" height="8.8182">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="33" name="Rectangle" type="Rectangle" x="624.188" y="211.682" width="47.625" height="8.8182">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="35" name="Rectangle" type="Rectangle" x="655.521" y="67.5909" width="16.2917" height="142.818">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="36" name="Rectangle" type="Rectangle" x="544.286" y="68.8409" width="111.443" height="6.5682">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="37" name="Rectangle" type="Rectangle" x="544.006" y="76.3182" width="15.8068" height="78.0909">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="38" name="Rectangle" type="Rectangle" x="527.854" y="148.258" width="15.2917" height="63.1515">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="6" name="Transitions" class="Transitions">
+  <object id="39" name="Transition" type="Transition" x="441.273" y="90.0606" width="61.0909" height="13.4545">
+   <properties>
+    <property name="name" value="transition"/>
+   </properties>
+  </object>
+  <object id="40" name="Transition" type="Transition" x="440.242" y="138.727" width="61.0909" height="13.4545">
+   <properties>
+    <property name="name" value="transition"/>
+   </properties>
+  </object>
+  <object id="41" name="Transition" type="Transition" x="313.871" y="61.3561" width="61.0909" height="13.4545">
+   <properties>
+    <property name="name" value="transition"/>
+   </properties>
+  </object>
+  <object id="42" name="Transition" type="Transition" x="313.705" y="105.523" width="61.0909" height="13.4545">
+   <properties>
+    <property name="name" value="transition"/>
+   </properties>
+  </object>
+  <object id="43" name="Transition" type="Transition" x="541.212" y="50.6818" width="137.341" height="18.1818">
+   <properties>
+    <property name="name" value="transition"/>
+   </properties>
+  </object>
+  <object id="44" name="Transition" type="Transition" x="561.33" y="76.9091" width="93.0077" height="18.1818">
+   <properties>
+    <property name="name" value="transition"/>
+   </properties>
+  </object>
+  <object id="45" name="Transition" type="Transition" x="542.33" y="153.576" width="20.341" height="19.5151">
+   <properties>
+    <property name="name" value="transition"/>
+   </properties>
+  </object>
+  <object id="46" name="Transition" type="Transition" x="542.08" y="195.409" width="34.2501" height="18.1818">
+   <properties>
+    <property name="name" value="transition"/>
+   </properties>
+  </object>
+  <object id="47" name="Transition" type="Transition" x="624.148" y="196.364" width="34.2501" height="18.1818">
+   <properties>
+    <property name="name" value="transition"/>
+   </properties>
+  </object>
+  <object id="48" name="Transition" type="Transition" x="525.542" y="217.576" width="53.9168" height="18.1818">
+   <properties>
+    <property name="name" value="transition"/>
+   </properties>
+  </object>
+  <object id="49" name="Transition" type="Transition" x="622.875" y="217.909" width="51.2501" height="18.1818">
+   <properties>
+    <property name="name" value="transition"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="5" name="Positions" class="Positions">
+  <object id="14" name="Position" type="Position" x="66" y="719.333">
+   <properties>
+    <property name="name" value="Player"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="15" name="Position" type="Position" x="46.6667" y="625.333">
+   <properties>
+    <property name="name" value="enemy"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="16" name="Position" type="Position" x="223.333" y="762">
+   <properties>
+    <property name="name" value="enemy"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="17" name="Position" type="Position" x="495" y="575">
+   <properties>
+    <property name="name" value="enemy"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="18" name="Position" type="Position" x="432" y="443">
+   <properties>
+    <property name="name" value="enemy"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="19" name="Position" type="Position" x="85.3333" y="409.333">
+   <properties>
+    <property name="name" value="entity"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="20" name="Position" type="Position" x="516" y="749.333">
+   <properties>
+    <property name="name" value="entity"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="21" name="Position" type="Position" x="234.667" y="596">
+   <properties>
+    <property name="name" value="entity"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="22" name="Position" type="Position" x="298.667" y="164">
+   <properties>
+    <property name="name" value="entity"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="23" x="597.333" y="70.6667">
+   <properties>
+    <property name="name" value="entity"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="25" name="Okee" type="Okee" gid="91" x="603" y="476" width="32" height="32">
+   <properties>
+    <property name="name" value="Okee"/>
+   </properties>
+  </object>
+  <object id="26" name="Okee" type="Okee" gid="91" x="689.333" y="157.333" width="32" height="32">
+   <properties>
+    <property name="name" value="Okee"/>
+   </properties>
+  </object>
+  <object id="27" name="Okee" type="Okee" gid="91" x="107.5" y="112" width="32" height="32">
+   <properties>
+    <property name="name" value="Okee"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <imagelayer id="2" name="Nimbus" class="Nimbus">
+  <image source="../imgs/nimbus.png" width="800" height="800"/>
+  <properties>
+   <property name="layerid" type="int" value="2"/>
+  </properties>
+ </imagelayer>
+</map>
