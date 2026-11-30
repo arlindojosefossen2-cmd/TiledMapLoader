@@ -1,6 +1,6 @@
 package br.com.ajf.tiledmap.dom.parser;
 
-import java.awt.Image;
+import java.awt.image.BufferedImage;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -12,7 +12,7 @@ import br.com.ajf.tiledmap.dom.utils.TiledImageUtils;
 public final class TiledImageParser implements Serializable
 {
 	private static final long serialVersionUID = 2641669239959698761L;
-	private final Image image;
+	private final BufferedImage image;
 
 	public TiledImageParser(TiledImage image)
 	{
@@ -41,7 +41,7 @@ public final class TiledImageParser implements Serializable
 		return Objects.hash(image);
 	}
 
-	public Image getImage()
+	public BufferedImage getImage()
 	{
 		return image;
 	}
