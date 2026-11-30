@@ -11,7 +11,6 @@ import br.com.ajf.simplegamelibrary.model.core.Game;
 import br.com.ajf.simplegamelibrary.model.core.IGame;
 import br.com.ajf.simplegamelibrary.model.scenes.AbstractScene;
 import br.com.ajf.tiledmap.parser.TiledImageParser;
-import br.com.ajf.tiledmap.parser.TiledLayerDataParser;
 
 public final class MainGameSceneTest extends AbstractScene
 {
@@ -42,20 +41,6 @@ public final class MainGameSceneTest extends AbstractScene
 			{
 				image = new TiledImageParser(imageLayer);
 			}
-			
-			final TiledLayerDataParser dataParser = new TiledLayerDataParser();
-			final short[][] data = dataParser.parseDataToShortDoubleArray(map.getLayers().get(1));
-			
-			for (short[] aData : data)
-			{
-				for (short anAData : aData)
-				{
-					System.out.print(anAData+",");
-				}
-				System.out.println();
-			}
-			
-			System.out.println(map);
 		}
 		catch (SAXException | IOException | ParserConfigurationException e)
 		{

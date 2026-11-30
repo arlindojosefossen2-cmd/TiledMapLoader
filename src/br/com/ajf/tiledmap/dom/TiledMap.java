@@ -22,7 +22,7 @@ public final class TiledMap implements Serializable
 	
 	private final List<TiledTileSet> tilesets = new ArrayList<>();
 
-	public TiledMap()
+	TiledMap()
 	{
 
 	}

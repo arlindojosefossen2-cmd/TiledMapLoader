@@ -69,6 +69,46 @@ public final class TiledMapLoader
 		return map;
 	}
 	
+	public TiledMap load(Class<TiledMap> clazz,String tmxResorceFilePath) throws SAXException, IOException, ParserConfigurationException, InstantiationException, IllegalAccessException
+	{
+		final TiledMap map = clazz.newInstance();
+		
+		final Element root = getElementRoot(tmxResorceFilePath);
+
+		getMapAttributes(map,root);
+
+		final NodeList mapNodesList = root.getChildNodes();
+
+		for (int k = 0; k < mapNodesList.getLength(); k++)
+		{
+			if (mapNodesList.item(k).getNodeType() == Node.ELEMENT_NODE)
+			{
+				if (PROPERTIES.equals(mapNodesList.item(k).getNodeName()))
+				{
+					getMapProperties(map,mapNodesList, k);
+				}
+				else if (OBJECTGROUP.equals(mapNodesList.item(k).getNodeName()))
+				{
+					getObjectGroups(map,mapNodesList, k);
+				}
+				else if (IMAGELAYER.equals(mapNodesList.item(k).getNodeName()))
+				{
+					getImageLayers(map,mapNodesList, k);
+				}
+				else if (LAYER.equals(mapNodesList.item(k).getNodeName()))
+				{
+					getLayers(map,mapNodesList,k);
+				}
+				else if (TILESET.equals(mapNodesList.item(k).getNodeName()))
+				{
+					getTileSets(map,mapNodesList, k);
+				}
+			}
+		}
+		
+		return map;
+	}
+	
 	private void getTileSets(TiledMap map,final NodeList mapNodesList, int k)
 	{
 		final TiledTileSet tileset = new TiledTileSet();
