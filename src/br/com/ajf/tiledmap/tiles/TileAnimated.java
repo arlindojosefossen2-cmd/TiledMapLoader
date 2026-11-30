@@ -5,6 +5,8 @@ import br.com.ajf.tiledmap.utils.TileAnimation;
 
 public final class TileAnimated implements ITile
 {
+	private static final long serialVersionUID = 698053768402735965L;
+	
 	private final int id;
 	private final boolean solid;
 	private final TileAnimation animation;

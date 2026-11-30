@@ -4,12 +4,15 @@ import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.io.Serializable;
 
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
-public final class TiledImageUtils
+public final class TiledImageUtils implements Serializable
 {
+	private static final long serialVersionUID = -4076213731173792768L;
+
 	private TiledImageUtils()
 	{
 		

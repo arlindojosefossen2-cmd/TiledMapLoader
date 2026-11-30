@@ -1,7 +1,11 @@
 package br.com.ajf.tiledmap.utils;
 
-public final class TiledMapConstants
+import java.io.Serializable;
+
+public final class TiledMapConstants implements Serializable
 {
+	private static final long serialVersionUID = -8092274679996411257L;
+
 	public static final String OBJECT = "object";
 
 	public static final String TYPE = "type";
@@ -33,5 +37,11 @@ public final class TiledMapConstants
 	public static final String ANIMATION = "animation";
 	
 	public static final String FRAME = "frame";
+	
 	public static final String ENCODING = "encoding";
+	
+	private TiledMapConstants()
+	{
+		
+	}
 }

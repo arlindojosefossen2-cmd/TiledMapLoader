@@ -1,9 +1,13 @@
 package br.com.ajf.tiledmap.parser;
 
+import java.io.Serializable;
+
 import br.com.ajf.tiledmap.dom.TiledLayer;
 
-public final class TiledLayerDataParser
+public final class TiledLayerDataParser implements Serializable
 {
+	private static final long serialVersionUID = 191906464004726190L;
+
 	public TiledLayerDataParser()
 	{
 		

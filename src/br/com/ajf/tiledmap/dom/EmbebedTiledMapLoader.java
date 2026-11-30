@@ -3,6 +3,7 @@ package br.com.ajf.tiledmap.dom;
 import static br.com.ajf.tiledmap.utils.TiledMapConstants.*;
 
 import java.io.IOException;
+import java.io.Serializable;
 
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
@@ -15,8 +16,10 @@ import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
-public final class EmbebedTiledMapLoader
+public final class EmbebedTiledMapLoader implements Serializable
 {
+	private static final long serialVersionUID = 3631471104557314073L;
+
 	public EmbebedTiledMapLoader()
 	{
 		

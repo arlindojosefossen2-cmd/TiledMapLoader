@@ -4,6 +4,8 @@ import java.awt.Image;
 
 public final class Tile implements ITile
 {
+	private static final long serialVersionUID = 7607753071190507871L;
+	
 	private final int id;
 	private final boolean solid;
 	private final Image image;

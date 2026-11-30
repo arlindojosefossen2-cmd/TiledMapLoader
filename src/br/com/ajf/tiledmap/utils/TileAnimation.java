@@ -1,11 +1,14 @@
 package br.com.ajf.tiledmap.utils;
 
 import java.awt.Image;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class TileAnimation
+public final class TileAnimation implements Serializable
 {
+	private static final long serialVersionUID = 2974673734510716226L;
+
 	private final List<FrameAnimation> frames = new ArrayList<>();
 	
 	private int currentFrameIndex;
