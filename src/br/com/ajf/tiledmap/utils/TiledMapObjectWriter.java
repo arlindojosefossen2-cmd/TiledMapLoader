@@ -1,4 +1,4 @@
-package br.com.ajf.tiledmap.dom.utils;
+package br.com.ajf.tiledmap.utils;
 
 import java.io.File;
 import java.io.FileOutputStream;

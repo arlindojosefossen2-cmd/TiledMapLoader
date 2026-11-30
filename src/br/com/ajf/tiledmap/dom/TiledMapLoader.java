@@ -1,6 +1,6 @@
 package br.com.ajf.tiledmap.dom;
 
-import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.*;
+import static br.com.ajf.tiledmap.utils.TiledMapConstants.*;
 
 import java.io.IOException;
 

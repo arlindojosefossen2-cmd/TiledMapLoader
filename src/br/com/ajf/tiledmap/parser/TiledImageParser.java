@@ -1,22 +1,23 @@
-package br.com.ajf.tiledmap.dom.parser;
+package br.com.ajf.tiledmap.parser;
 
-import java.awt.image.BufferedImage;
+import java.awt.Image;
 import java.io.Serializable;
 import java.util.Objects;
 
 import br.com.ajf.tiledmap.dom.TiledImage;
 import br.com.ajf.tiledmap.dom.TiledImageLayer;
 import br.com.ajf.tiledmap.dom.TiledTileSet;
-import br.com.ajf.tiledmap.dom.utils.TiledImageUtils;
+import br.com.ajf.tiledmap.utils.TiledImageUtils;
 
 public final class TiledImageParser implements Serializable
 {
 	private static final long serialVersionUID = 2641669239959698761L;
-	private final BufferedImage image;
+	
+	private final Image image;
 
 	public TiledImageParser(TiledImage image)
 	{
-		this.image = TiledImageUtils.loadImage(image.getAttributeByName("source").replace("..", ""));
+		this.image = TiledImageUtils.loadBufferedImage(image.getAttributeByName("source").replace("..", ""));
 	}
 	
 	public TiledImageParser(TiledTileSet tileset)
@@ -41,7 +42,7 @@ public final class TiledImageParser implements Serializable
 		return Objects.hash(image);
 	}
 
-	public BufferedImage getImage()
+	public Image getImage()
 	{
 		return image;
 	}

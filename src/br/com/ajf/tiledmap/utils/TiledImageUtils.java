@@ -1,10 +1,12 @@
-package br.com.ajf.tiledmap.dom.utils;
+package br.com.ajf.tiledmap.utils;
 
 import java.awt.Graphics2D;
+import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
 
 public final class TiledImageUtils
 {
@@ -12,8 +14,37 @@ public final class TiledImageUtils
 	{
 		
 	}
+	
+	public static Image loadImage(String attributeByName)
+	{
+		return new ImageIcon(TiledImageUtils.class.getResource(attributeByName)).getImage();
+	}
+	
+	public static Image scaleImage(Image img,float scale)
+	{
+		final ImageIcon scaledImg = new ImageIcon(img);
+		return scaledImg.getImage().getScaledInstance((int)(scale*img.getWidth(null)), (int)(scale*img.getHeight(null)), Image.SCALE_DEFAULT);
+	}
+	
+	
+	public static Image[] cropImage(Image img,int rows,int cols)
+	{
+		final Image[] imgs = new BufferedImage[rows*cols];
+		
+		final int sizeW = img.getWidth(null)/cols;
+		final int sizeH = img.getHeight(null)/rows;
+		
+		for (int i = 0; i < rows; i++)
+		{
+			for (int j = 0; j < cols; j++)
+			{
+				imgs[j + i*cols] = ((BufferedImage) img).getSubimage(j*sizeW, i*sizeH, sizeW, sizeH); 
+			}
+		}
+	return imgs;
+	}
 
-	public static BufferedImage loadImage(String attributeByName)
+	public static BufferedImage loadBufferedImage(String attributeByName)
 	{
 		try
 		{
@@ -26,7 +57,7 @@ public final class TiledImageUtils
 		}
 	}
 	
-	public static BufferedImage scaleImage(BufferedImage imageToScale,float scale)
+	public static BufferedImage scaleBufferedImage(BufferedImage imageToScale,float scale)
 	{
 		BufferedImage img = null;
 		
@@ -48,7 +79,7 @@ public final class TiledImageUtils
 		return img;
 	}
 	
-	public static BufferedImage scaleImage(BufferedImage imageToScale,int targetWidth,int targetHeight)
+	public static BufferedImage scaleBufferedImage(BufferedImage imageToScale,int targetWidth,int targetHeight)
 	{
 		BufferedImage img = null;
 		

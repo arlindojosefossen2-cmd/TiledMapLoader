@@ -1,4 +1,4 @@
-package br.com.ajf.tiledmap.dom.parser;
+package br.com.ajf.tiledmap.parser;
 
 import br.com.ajf.tiledmap.dom.TiledLayer;
 
