@@ -66,6 +66,11 @@ public final class TiledLayer implements Serializable
 	{
 		return data;
 	}
+	
+	public String getAttribute(String nameAttribute)
+	{
+		return attributes.get(nameAttribute);
+	}
 
 	public Map<String, String> getAttributes()
 	{

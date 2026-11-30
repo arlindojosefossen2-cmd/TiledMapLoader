@@ -9,22 +9,22 @@ import br.com.ajf.tiledmap.dom.TiledImageLayer;
 import br.com.ajf.tiledmap.dom.TiledTileSet;
 import br.com.ajf.tiledmap.dom.utils.TiledImageUtils;
 
-public final class TiledImageParsed implements Serializable
+public final class TiledImageParser implements Serializable
 {
 	private static final long serialVersionUID = 2641669239959698761L;
 	private final Image image;
 
-	public TiledImageParsed(TiledImage image)
+	public TiledImageParser(TiledImage image)
 	{
 		this.image = TiledImageUtils.loadImage(image.getAttributeByName("source").replace("..", ""));
 	}
 	
-	public TiledImageParsed(TiledTileSet tileset)
+	public TiledImageParser(TiledTileSet tileset)
 	{
 		this(tileset.getImage());
 	}
 	
-	public TiledImageParsed(TiledImageLayer imageLayer)
+	public TiledImageParser(TiledImageLayer imageLayer)
 	{
 		this(imageLayer.getImage());
 	}
@@ -32,7 +32,7 @@ public final class TiledImageParsed implements Serializable
 	@Override
 	public String toString()
 	{
-		return "TiledImageParsed [image=" + image + "]\n";
+		return "TiledImageParser [image=" + image + "]\n";
 	}
 
 	@Override

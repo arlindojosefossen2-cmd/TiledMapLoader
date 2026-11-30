@@ -10,16 +10,12 @@ import org.xml.sax.SAXException;
 import br.com.ajf.simplegamelibrary.model.core.Game;
 import br.com.ajf.simplegamelibrary.model.core.IGame;
 import br.com.ajf.simplegamelibrary.model.scenes.AbstractScene;
-import br.com.ajf.tiledmap.dom.parser.TiledImageParsed;
+import br.com.ajf.tiledmap.dom.parser.TiledImageParser;
+import br.com.ajf.tiledmap.dom.parser.TiledLayerDataParser;
 
-/**
-*@author Arlindo Jose Fossem . Date: Nov 30, 2026.
-*@version 1.0v.
-*@since 1.5v.
-**/
 public final class MainGameSceneTest extends AbstractScene
 {
-	TiledImageParsed image;
+	TiledImageParser image;
 	
 	public MainGameSceneTest(IGame game)
 	{
@@ -28,7 +24,7 @@ public final class MainGameSceneTest extends AbstractScene
 
 	public static void main(String[] args)
 	{
-		final IGame game = new Game("MainGameTestScene", 720, 576, 30);
+		final IGame game = new Game("MainGameTestScene", 800, 800, 30);
 		game.addScene(new MainGameSceneTest(game));
 		game.start();
 	}
@@ -36,24 +32,37 @@ public final class MainGameSceneTest extends AbstractScene
 	@Override
 	public void start()
 	{
-		final TiledMap map = new TiledMap();
+		
 		try
 		{
-			map.load("/maps/test.tmx");
-		} 
+			final TiledMap map = new TiledMapLoader().load("/maps/test.tmx");
+			
+			final TiledImageLayer imageLayer = map.getImagelayers().get(0);
+			
+			if(imageLayer != null)
+			{
+				image = new TiledImageParser(imageLayer);
+			}
+			
+			final TiledLayerDataParser dataParser = new TiledLayerDataParser();
+			final short[][] data = dataParser.parseDataToShortDoubleArray(map.getLayers().get(1));
+			
+			for (short[] aData : data)
+			{
+				for (short anAData : aData)
+				{
+					System.out.print(anAData+",");
+				}
+				System.out.println();
+			}
+			
+			
+			System.out.println(map);
+		}
 		catch (SAXException | IOException | ParserConfigurationException e)
 		{
 			e.printStackTrace();
 		}
-		
-		final TiledImageLayer imageLayer = map.getImagelayers().get(0);
-		
-		if(imageLayer != null)
-		{
-			image = new TiledImageParsed(imageLayer);
-		}
-		
-		System.out.println(map);
 	}
 
 	@Override
