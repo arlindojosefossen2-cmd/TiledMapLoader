@@ -33,7 +33,7 @@ public final class MainGameSceneTest extends AbstractScene
 	{
 		try
 		{
-			final TiledMap map = new TiledMapLoader().load("/maps/test.tmx");
+			final TiledMap map = new EmbebedTiledMapLoader().load("/maps/test.tmx");
 			
 			final TiledImageLayer imageLayer = map.getImagelayers().get(0);
 			
