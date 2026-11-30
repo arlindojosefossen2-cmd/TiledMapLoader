@@ -25,7 +25,7 @@ public final class TiledFrame implements Serializable
 	@Override
 	public String toString()
 	{
-		return "TiledAnimation [tileid=" + tileid + ", duration=" + duration + "]\n";
+		return "<frame tileid=" + tileid + ", duration=" + duration + " />\n";
 	}
 
 	@Override

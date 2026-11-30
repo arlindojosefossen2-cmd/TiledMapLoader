@@ -5,18 +5,20 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 
-public final class TiledMapGenericWriter 
+import br.com.ajf.tiledmap.dom.TiledMap;
+
+public final class TiledMapObjectWriter 
 {
-	public TiledMapGenericWriter()
+	public TiledMapObjectWriter()
 	{
 		
 	}
 
-	public <T> boolean writer(T object, String filePath)
+	public boolean writer(TiledMap map, String filePath)
 	{
 		try (final ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(new File(filePath))))
 		{
-			stream.writeObject(object);
+			stream.writeObject(map);
 			
 			return true;
 		}

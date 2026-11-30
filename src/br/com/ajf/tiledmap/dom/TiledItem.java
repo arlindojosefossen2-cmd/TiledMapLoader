@@ -5,10 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import static br.com.ajf.tiledmap.dom.utils.ConsoleColors.yellow;
-import static br.com.ajf.tiledmap.dom.utils.ConsoleColors.RESET;
-import static br.com.ajf.tiledmap.dom.utils.ConsoleColors.cyan;
-
 public final class TiledItem implements Serializable
 {
 	private static final long serialVersionUID = 4378996250469473326L;
@@ -34,8 +30,7 @@ public final class TiledItem implements Serializable
 	{
 		final StringBuilder sb = new StringBuilder();
 		
-		sb.append(String.format("<%sitem%s type=%s value=%s >%n", yellow,RESET,
-				cyan+type+RESET, cyan+value+RESET));
+		sb.append(String.format("<item type=%s value=%s >%n", type, value));
 
 		if(!this.itens.isEmpty())
 		{
@@ -44,7 +39,7 @@ public final class TiledItem implements Serializable
 				sb.append(this.itens.get(i).toString());
 			}
 		}
-		sb.append(String.format("</%sitem%s>%n",yellow,RESET));
+		sb.append("</item>%n");
 		return sb.toString();
 	}
 	

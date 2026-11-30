@@ -25,7 +25,18 @@ public final class TiledTileSet implements Serializable
 	@Override
 	public String toString()
 	{
-		return "TiledTileSet [attributes=" + attributes + ",\nimage=" + image + ",\ntiles=" + tiles + "]\n";
+		final StringBuilder sb = new StringBuilder();
+
+		sb.append("<tileset ");
+
+		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));	
+		sb.append(image.toString());
+		
+		tiles.forEach(tile -> sb.append(tile.toString()));
+
+		sb.append("</tileset>\n");
+
+		return sb.toString();
 	}
 
 	@Override

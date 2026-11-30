@@ -19,7 +19,15 @@ public final class TiledAnimation implements Serializable
 	@Override
 	public String toString()
 	{
-		return "TiledAnimation [frames=" + frames + "]\n";
+		final StringBuilder sb = new StringBuilder();
+
+		sb.append("<animation>\n");
+		
+		frames.forEach(frame -> sb.append(frame.toString()));
+		
+		sb.append("</animation>\n");
+
+		return sb.toString();
 	}
 
 	@Override

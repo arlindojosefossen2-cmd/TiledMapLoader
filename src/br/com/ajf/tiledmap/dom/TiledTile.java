@@ -28,7 +28,24 @@ public final class TiledTile implements Serializable
 	@Override
 	public String toString()
 	{
-		return "TiledTile [attributes=" + attributes + ",\nproperties=" + properties + ",\nanimation=" + animation + "]\n";
+		final StringBuilder sb = new StringBuilder();
+
+		sb.append("<tile ");
+
+		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));
+		
+		if(!properties.getProperties().isEmpty())
+		{
+			sb.append(">\n").append(properties.toString());		
+		}
+		if(animation != null)
+		{
+			sb.append(animation.toString());
+		}
+		
+		sb.append("</tile>\n");
+
+		return sb.toString();
 	}
 
 	@Override

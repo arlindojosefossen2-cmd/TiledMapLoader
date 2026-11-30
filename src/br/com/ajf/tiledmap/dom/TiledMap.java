@@ -1,5 +1,22 @@
 package br.com.ajf.tiledmap.dom;
 
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.ANIMATION;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.DATA;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.ENCODING;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.IMAGE;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.IMAGELAYER;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.ITEM;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.LAYER;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.NAME;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.OBJECT;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.OBJECTGROUP;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.PROPERTIES;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.PROPERTY;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.TILE;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.TILESET;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.TYPE;
+import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.VALUE;
+
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -18,8 +35,6 @@ import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
-import static br.com.ajf.tiledmap.dom.utils.TiledMapConstants.*;
-
 public final class TiledMap implements Serializable
 {
 	private static final long serialVersionUID = -4665045726125178441L;
@@ -35,12 +50,6 @@ public final class TiledMap implements Serializable
 	private final List<TiledLayer> layers = new ArrayList<>();
 	
 	private final List<TiledTileSet> tilesets = new ArrayList<>();
-
-	public static void main(String[] args)
-	{
-		final TiledMap map = new TiledMap("/maps/test.tmx");
-		System.out.println(map);
-	}
 
 	public TiledMap()
 	{
@@ -119,8 +128,16 @@ public final class TiledMap implements Serializable
 			{
 				if(TILE.equals(au.getNodeName()))
 				{
-					final NodeList child = au.getChildNodes();
+					final NodeList child = au.getChildNodes();	
 					final TiledTile tile = new TiledTile();
+					
+					final NamedNodeMap nmt = au.getAttributes();
+					
+					for (int t = 0; t < nmt.getLength(); t++)
+					{
+						tile.putAttribute(nmt.item(t).getNodeName(),
+								nmt.item(t).getNodeValue());
+					}
 					
 					for (int j = 0; j < child.getLength(); j++)
 					{
