@@ -14,17 +14,16 @@ import br.com.ajf.tiledmap.tiles.Tile;
 import br.com.ajf.tiledmap.tiles.TileAnimated;
 import br.com.ajf.tiledmap.utils.TiledImageUtils;
 
-public final class TiledTileParser implements Serializable
+public final class TiledTileSetParser implements Serializable
 {
 	private static final long serialVersionUID = -1927735951840876350L;
 	
 	private final List<ITile> tiles;
-	private final List<Image> images;
 	
-	public TiledTileParser(TiledTileSet tileSet)
+	public TiledTileSetParser(TiledTileSet tileSet)
 	{
 		this.tiles = new ArrayList<>();
-		this.images = new ArrayList<>();
+		final List<Image> images = new ArrayList<>();
 		
 		final TiledImageParser tp = new TiledImageParser(tileSet);
 		
@@ -40,12 +39,12 @@ public final class TiledTileParser implements Serializable
 			final Image[] imgs = TiledImageUtils.cropImage(img, imgh/th, imgw/tw);
 			for (Image img1 : imgs)
 			{
-				this.images.add(img1);
+				images.add(img1);
 			}
 		}
 		else
 		{
-			this.images.add(img);
+			images.add(img);
 		}
 		
 		final List<TiledTile> tiledTiles = tileSet.getTiles();
@@ -63,14 +62,14 @@ public final class TiledTileParser implements Serializable
 				frames.forEach(frame -> 
 				{
 					final float duration = Float.parseFloat(frame.getDuration());
-					ta.addFrame(this.images.get(id), duration);
+					ta.addFrame(images.get(id), duration);
 				});
 				
 				this.tiles.add(ta);
 			}
 			else
 			{
-				final Tile tile = new Tile(id, solid, this.images.get(id));
+				final Tile tile = new Tile(id, solid, images.get(id));
 				this.tiles.add(tile);
 			}
 		});
@@ -79,22 +78,17 @@ public final class TiledTileParser implements Serializable
 	@Override
 	public String toString()
 	{
-		return "TiledTileParser [tiles=" + tiles + ",\nimages=" + images + "]\n";
+		return "TiledTileSetParser [tiles=" + tiles + "]\n";
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return Objects.hash(images, tiles);
+		return Objects.hash(tiles);
 	}
 
 	public List<ITile> getTiles()
 	{
 		return tiles;
-	}
-
-	public List<Image> getImages()
-	{
-		return images;
 	}
 }

@@ -11,7 +11,7 @@ import org.xml.sax.SAXException;
 import br.com.ajf.simplegamelibrary.model.core.Game;
 import br.com.ajf.simplegamelibrary.model.core.IGame;
 import br.com.ajf.simplegamelibrary.model.scenes.AbstractScene;
-import br.com.ajf.tiledmap.parser.TiledTileParser;
+import br.com.ajf.tiledmap.parser.TiledTileSetParser;
 
 public final class MainGameSceneTest extends AbstractScene
 {
@@ -37,9 +37,9 @@ public final class MainGameSceneTest extends AbstractScene
 			final TiledMap map = new EmbebedTiledMapLoader().load("/maps/test.tmx");
 			final TiledTileSet tileSet = map.getTilesets().get(0);
 			
-			final TiledTileParser tparser = new TiledTileParser(tileSet);
+			final TiledTileSetParser tparser = new TiledTileSetParser(tileSet);
 			
-			image = tparser.getImages().get(0);
+			image = tparser.getTiles().get(0).getImage();
 			
 		}
 		catch (SAXException | IOException | ParserConfigurationException e)

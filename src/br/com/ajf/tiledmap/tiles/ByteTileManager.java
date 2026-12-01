@@ -1,0 +1,78 @@
+package br.com.ajf.tiledmap.tiles;
+
+import java.io.Serializable;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+import br.com.ajf.tiledmap.dom.TiledImageLayer;
+import br.com.ajf.tiledmap.dom.TiledLayer;
+import br.com.ajf.tiledmap.dom.TiledTileSet;
+
+import br.com.ajf.tiledmap.parser.TiledImageLayerParser;
+import br.com.ajf.tiledmap.parser.TiledLayerDataParser;
+import br.com.ajf.tiledmap.parser.TiledTileSetParser;
+
+public final class ByteTileManager implements Serializable
+{
+	private static final long serialVersionUID = 5043363083039590749L;
+	
+	private final List<ITile> tiles;
+	private final Map<Integer, byte[][]> datas;
+	private final List<TiledImageLayerParser> imageLayers = new ArrayList<>();
+	
+	public ByteTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers)
+	{
+		this.tiles = new ArrayList<>();
+		this.datas = new HashMap<>();
+		tilesets.stream().map(TiledTileSetParser::new).forEach(tsp -> this.tiles.addAll(tsp.getTiles()));
+		
+		layers.forEach(layer -> 
+		{
+			final TiledLayerDataParser tldp = new TiledLayerDataParser();
+			final byte[][] data = tldp.parseDataToByteDoubleArray(layer);
+			this.datas.put(Integer.parseInt(layer.getAttribute("id")), data);
+		});
+	}
+	
+	public ByteTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers,List<TiledImageLayer> imageLayers)
+	{
+		this.tiles = new ArrayList<>();
+		this.datas = new HashMap<>();
+		tilesets.stream().map(TiledTileSetParser::new).forEach(tsp -> this.tiles.addAll(tsp.getTiles()));
+		
+		layers.forEach(layer -> 
+		{
+			final TiledLayerDataParser tldp = new TiledLayerDataParser();
+			final byte[][] data = tldp.parseDataToByteDoubleArray(layer);
+			this.datas.put(Integer.parseInt(layer.getAttribute("id")), data);
+		});
+		
+		imageLayers.stream().map(TiledImageLayerParser::new).forEach(tilp -> this.imageLayers.add(tilp));
+	}
+
+	@Override
+	public String toString()
+	{
+		return "IntTileManager [tiles=" + tiles + ",\ndatas=" + datas + ",\nimageLayers=" + imageLayers + "]\n";
+	}
+
+	@Override
+	public int hashCode()
+	{
+		return Objects.hash(datas, imageLayers, tiles);
+	}
+
+	public List<ITile> getTiles()
+	{
+		return tiles;
+	}
+
+	public Map<Integer, byte[][]> getDatas()
+	{
+		return datas;
+	}
+}
