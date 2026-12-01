@@ -27,8 +27,9 @@ public final class EmbebedTiledMapLoader implements Serializable
 	
 	private Element getElementRoot(String tmxResorceFilePath) throws SAXException, IOException, ParserConfigurationException
 	{
-		final Document document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(new InputSource(this
-				.getClass().getResourceAsStream(tmxResorceFilePath)));
+		final Document document = DocumentBuilderFactory.newInstance()
+				.newDocumentBuilder().parse(new InputSource(this.getClass()
+				.getResourceAsStream(tmxResorceFilePath)));
 		document.normalize();
 		return document.getDocumentElement();
 	}
@@ -134,7 +135,22 @@ public final class EmbebedTiledMapLoader implements Serializable
 			
 			if (au.getNodeType() == Node.ELEMENT_NODE)
 			{
-				if(TILE.equals(au.getNodeName()))
+				if(PROPERTIES.equals(au.getNodeName()))
+				{
+					final NodeList p = au.getChildNodes();
+
+					for (int ii = 0; ii < p.getLength(); ii++)
+					{
+						final Node pn = p.item(ii);
+
+						if (pn.getNodeType() == Node.ELEMENT_NODE && PROPERTY.equals(pn.getNodeName()))
+						{
+							final Element e = (Element) pn;
+							tileset.addProperty(getProperty(e));
+						}
+					}
+				}
+				else if(TILE.equals(au.getNodeName()))
 				{
 					final NodeList child = au.getChildNodes();	
 					final TiledTile tile = new TiledTile();
@@ -164,20 +180,7 @@ public final class EmbebedTiledMapLoader implements Serializable
 									if (pn.getNodeType() == Node.ELEMENT_NODE && PROPERTY.equals(pn.getNodeName()))
 									{
 										final Element e = (Element) pn;
-
-										final TiledProperty tiledProperty = new TiledProperty(e.getAttribute(NAME), e.getAttribute(
-												TYPE), e.getAttribute(VALUE));
-
-										final NodeList itensNodes = e.getElementsByTagName(ITEM);
-
-										for (int jj = 0; jj < itensNodes.getLength(); jj++)
-										{
-											final Element item = (Element) itensNodes.item(jj);
-
-											tiledProperty.addItem(getItem(item));
-										}
-
-										tile.addProperty(tiledProperty);
+										tile.addProperty(getProperty(e));
 									}
 								}
 							}
@@ -224,6 +227,22 @@ public final class EmbebedTiledMapLoader implements Serializable
 		map.addTileSet(tileset);
 	}
 
+	private TiledProperty getProperty(final Element e)
+	{
+		final TiledProperty property = new TiledProperty(e.getAttribute(NAME), e.getAttribute(
+				TYPE), e.getAttribute(VALUE));
+
+		final NodeList itensNodes = e.getElementsByTagName(ITEM);
+
+		for (int j = 0; j < itensNodes.getLength(); j++)
+		{
+			final Element item = (Element) itensNodes.item(j);
+
+			property.addItem(getItem(item));
+		}
+		return property;
+	}
+
 	private void getLayers(TiledMap map,NodeList mapNodesList, int k)
 	{
 		final TiledLayer layer = new TiledLayer();
@@ -256,20 +275,7 @@ public final class EmbebedTiledMapLoader implements Serializable
 						if (pn.getNodeType() == Node.ELEMENT_NODE && PROPERTY.equals(pn.getNodeName()))
 						{
 							final Element e = (Element) pn;
-
-							final TiledProperty tiledProperty = new TiledProperty(e.getAttribute(NAME), e.getAttribute(
-									TYPE), e.getAttribute(VALUE));
-
-							final NodeList itensNodes = e.getElementsByTagName(ITEM);
-
-							for (int j = 0; j < itensNodes.getLength(); j++)
-							{
-								final Element item = (Element) itensNodes.item(j);
-
-								tiledProperty.addItem(getItem(item));
-							}
-
-							layer.addProperty(tiledProperty);
+							layer.addProperty(getProperty(e));
 						}
 					}
 				}
@@ -320,20 +326,7 @@ public final class EmbebedTiledMapLoader implements Serializable
 						if (pn.getNodeType() == Node.ELEMENT_NODE && PROPERTY.equals(pn.getNodeName()))
 						{
 							final Element e = (Element) pn;
-
-							final TiledProperty tiledProperty = new TiledProperty(e.getAttribute(NAME), e.getAttribute(
-									TYPE), e.getAttribute(VALUE));
-
-							final NodeList itensNodes = e.getElementsByTagName(ITEM);
-
-							for (int j = 0; j < itensNodes.getLength(); j++)
-							{
-								final Element item = (Element) itensNodes.item(j);
-
-								tiledProperty.addItem(getItem(item));
-							}
-
-							imageLayer.addProperty(tiledProperty);
+							imageLayer.addProperty(getProperty(e));
 						}
 					}
 				}
@@ -384,20 +377,7 @@ public final class EmbebedTiledMapLoader implements Serializable
 					if (pn.getNodeType() == Node.ELEMENT_NODE && PROPERTY.equals(pn.getNodeName()))
 					{
 						final Element e = (Element) pn;
-
-						final TiledProperty tiledProperty = new TiledProperty(e.getAttribute(NAME), e.getAttribute(
-								TYPE), e.getAttribute(VALUE));
-
-						final NodeList itensNodes = e.getElementsByTagName(ITEM);
-
-						for (int j = 0; j < itensNodes.getLength(); j++)
-						{
-							final Element item = (Element) itensNodes.item(j);
-
-							tiledProperty.addItem(getItem(item));
-						}
-
-						g.addProperty(tiledProperty);
+						g.addProperty(getProperty(e));
 					}
 				}
 			} 
@@ -428,20 +408,7 @@ public final class EmbebedTiledMapLoader implements Serializable
 							if (pn.getNodeType() == Node.ELEMENT_NODE && PROPERTY.equals(pn.getNodeName()))
 							{
 								final Element e = (Element) pn;
-
-								final TiledProperty tiledProperty = new TiledProperty(e.getAttribute(NAME), e
-										.getAttribute(TYPE), e.getAttribute(VALUE));
-
-								final NodeList itensNodes = e.getElementsByTagName(ITEM);
-
-								for (int j = 0; j < itensNodes.getLength(); j++)
-								{
-									final Element item = (Element) itensNodes.item(j);
-
-									tiledProperty.addItem(getItem(item));
-								}
-
-								obj.addProperty(tiledProperty);
+								obj.addProperty(getProperty(e));
 							}
 						}
 					}
@@ -464,19 +431,7 @@ public final class EmbebedTiledMapLoader implements Serializable
 			if (prop.getNodeType() == Node.ELEMENT_NODE && PROPERTY.equals(prop.getNodeName()))
 			{
 				final Element e = (Element) prop;
-
-				final TiledProperty tiledProperty = new TiledProperty(e.getAttribute(NAME), e.getAttribute(TYPE), e
-						.getAttribute(VALUE));
-
-				final NodeList itensNodes = e.getElementsByTagName(ITEM);
-
-				for (int j = 0; j < itensNodes.getLength(); j++)
-				{
-					final Element item = (Element) itensNodes.item(j);
-
-					tiledProperty.addItem(getItem(item));
-				}
-				map.addProperties(tiledProperty);
+				map.addProperties(getProperty(e));
 			}
 		}
 	}

@@ -16,7 +16,10 @@
   <property name="obj" value="Okee"/>
   <property name="scale" type="float" value="2"/>
  </properties>
- <tileset firstgid="1" name="tiles" tilewidth="16" tileheight="16" tilecount="90" columns="10">
+ <tileset firstgid="1" name="tiles" class="Tiles" tilewidth="16" tileheight="16" tilecount="90" columns="10">
+  <properties>
+   <property name="crop" type="bool" value="true"/>
+  </properties>
   <image source="../tiles/tiles.png" width="160" height="144"/>
   <tile id="0" type="World"/>
   <tile id="1" type="World">
@@ -279,7 +282,10 @@
   <tile id="88" type="World"/>
   <tile id="89" type="World"/>
  </tileset>
- <tileset firstgid="91" name="Okee" tilewidth="32" tileheight="32" tilecount="1" columns="1">
+ <tileset firstgid="91" name="Okee" class="Okee" tilewidth="32" tileheight="32" tilecount="1" columns="1">
+  <properties>
+   <property name="crop" type="bool" value="false"/>
+  </properties>
   <image source="../imgs/okee.png" width="32" height="32"/>
   <tile id="0" type="Okee"/>
  </tileset>

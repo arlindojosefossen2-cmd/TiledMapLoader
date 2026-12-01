@@ -1,6 +1,7 @@
 package br.com.ajf.tiledmap.dom;
 
 import java.awt.Graphics2D;
+import java.awt.Image;
 import java.io.IOException;
 
 import javax.xml.parsers.ParserConfigurationException;
@@ -10,11 +11,11 @@ import org.xml.sax.SAXException;
 import br.com.ajf.simplegamelibrary.model.core.Game;
 import br.com.ajf.simplegamelibrary.model.core.IGame;
 import br.com.ajf.simplegamelibrary.model.scenes.AbstractScene;
-import br.com.ajf.tiledmap.parser.TiledImageParser;
+import br.com.ajf.tiledmap.parser.TiledTileParser;
 
 public final class MainGameSceneTest extends AbstractScene
 {
-	TiledImageParser image;
+	Image image;
 	
 	public MainGameSceneTest(IGame game)
 	{
@@ -34,13 +35,12 @@ public final class MainGameSceneTest extends AbstractScene
 		try
 		{
 			final TiledMap map = new EmbebedTiledMapLoader().load("/maps/test.tmx");
+			final TiledTileSet tileSet = map.getTilesets().get(0);
 			
-			final TiledImageLayer imageLayer = map.getImagelayers().get(0);
+			final TiledTileParser tparser = new TiledTileParser(tileSet);
 			
-			if(imageLayer != null)
-			{
-				image = new TiledImageParser(imageLayer);
-			}
+			image = tparser.getImages().get(0);
+			
 		}
 		catch (SAXException | IOException | ParserConfigurationException e)
 		{
@@ -51,9 +51,9 @@ public final class MainGameSceneTest extends AbstractScene
 	@Override
 	public void draw(Graphics2D g2d)
 	{
-		if(image != null && image.getImage() != null)
+		if(image != null)
 		{
-			g2d.drawImage(image.getImage(), 0, 0, null);
+			g2d.drawImage(image, 200,200, null);
 		}
 	}
 

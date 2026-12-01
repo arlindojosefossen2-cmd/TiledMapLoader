@@ -53,6 +53,11 @@ public final class TiledTile implements Serializable
 	{
 		return Objects.hash(animation, attributes, properties);
 	}
+	
+	public String getAttribute(String name)
+	{
+		return this.attributes.get(name);
+	}
 
 	public void removeProperty(int propIndex)
 	{

@@ -12,6 +12,8 @@ public final class TiledTileSet implements Serializable
 	private static final long serialVersionUID = -652457360749646115L;
 
 	private final Map<String, String> attributes = new HashMap<>();
+	
+	private final TiledProperties properties = new TiledProperties();
 
 	private TiledImage image;
 	
@@ -30,7 +32,13 @@ public final class TiledTileSet implements Serializable
 		sb.append("<tileset ");
 
 		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));	
-		sb.append(image.toString());
+		
+		sb.append("\n").append(image.toString());
+		
+		if(!properties.getProperties().isEmpty())
+		{
+			sb.append(properties.toString());
+		}
 		
 		tiles.forEach(tile -> sb.append(tile.toString()));
 
@@ -38,11 +46,31 @@ public final class TiledTileSet implements Serializable
 
 		return sb.toString();
 	}
+	
+	public String getAttribute(String name)
+	{
+		return this.attributes.get(name);
+	}
 
 	@Override
 	public int hashCode()
 	{
 		return Objects.hash(attributes, image, tiles);
+	}
+	
+	public void addProperty(TiledProperty property)
+	{
+		this.properties.add(property);
+	}
+	
+	public void removeProperty(int propertyIndex)
+	{
+		this.properties.remove(propertyIndex);
+	}
+	
+	public void removeProperty(TiledProperty property)
+	{
+		this.properties.remove(property);
 	}
 
 	public void removeTile(int tileIndex)
@@ -88,5 +116,10 @@ public final class TiledTileSet implements Serializable
 	public List<TiledTile> getTiles()
 	{
 		return tiles;
+	}
+
+	public TiledProperties getProperties()
+	{
+		return properties;
 	}	
 }
