@@ -14,12 +14,27 @@ import br.com.ajf.tiledmap.tiles.Tile;
 import br.com.ajf.tiledmap.tiles.TileAnimated;
 import br.com.ajf.tiledmap.utils.TiledImageUtils;
 
+/**
+ * The Class TiledTileSetParser.
+ * <p>Class used to parse the all elements in the tileset tag</p>
+ * @author Arlindo Jose Fossem
+ * @version 1.2v
+ * @since 1.5v
+ * {@link Serializable}
+ */
 public final class TiledTileSetParser implements Serializable
 {
+	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = -1927735951840876350L;
 	
+	/** The tiles. */
 	private final List<ITile> tiles;
 	
+	/**
+	 * Instantiates a new tiled tile set parser.
+	 *
+	 * @param tileSet the tile set
+	 */
 	public TiledTileSetParser(TiledTileSet tileSet)
 	{
 		this.tiles = new ArrayList<>();
@@ -76,18 +91,33 @@ public final class TiledTileSetParser implements Serializable
 		});
 	}
 
+	/**
+	 * To string.
+	 *
+	 * @return the string
+	 */
 	@Override
 	public String toString()
 	{
 		return "TiledTileSetParser [tiles=" + tiles + "]\n";
 	}
 
+	/**
+	 * Hash code.
+	 *
+	 * @return the int
+	 */
 	@Override
 	public int hashCode()
 	{
 		return Objects.hash(tiles);
 	}
 
+	/**
+	 * Gets the tiles.
+	 *
+	 * @return the tiles
+	 */
 	public List<ITile> getTiles()
 	{
 		return tiles;

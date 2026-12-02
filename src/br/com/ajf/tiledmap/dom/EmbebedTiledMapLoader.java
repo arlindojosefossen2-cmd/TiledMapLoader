@@ -16,15 +16,36 @@ import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
+/**
+ * The Class EmbebedTiledMapLoader.
+ * <p>Used to Load a new TiledMap from tmx file</p>
+ * @author Arlindo Jose Fossem
+ * @version 1.2v
+ * @since 1.5v
+ * {@link Serializable}
+ */
 public final class EmbebedTiledMapLoader implements Serializable
 {
+	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = 3631471104557314073L;
 
+	/**
+	 * Instantiates a new embebed tiled map loader.
+	 */
 	public EmbebedTiledMapLoader()
 	{
 		
 	}
 	
+	/**
+	 * Gets the element root.
+	 *
+	 * @param tmxResorceFilePath the tmx resorce file path
+	 * @return the element root
+	 * @throws SAXException the SAX exception
+	 * @throws IOException Signals that an I/O exception has occurred.
+	 * @throws ParserConfigurationException the parser configuration exception
+	 */
 	private Element getElementRoot(String tmxResorceFilePath) throws SAXException, IOException, ParserConfigurationException
 	{
 		final Document document = DocumentBuilderFactory.newInstance()
@@ -34,6 +55,15 @@ public final class EmbebedTiledMapLoader implements Serializable
 		return document.getDocumentElement();
 	}
 	
+	/**
+	 * Load.
+	 *
+	 * @param tmxResorceFilePath the tmx resorce file path
+	 * @return the tiled map
+	 * @throws SAXException the SAX exception
+	 * @throws IOException Signals that an I/O exception has occurred.
+	 * @throws ParserConfigurationException the parser configuration exception
+	 */
 	public TiledMap load(String tmxResorceFilePath) throws SAXException, IOException, ParserConfigurationException
 	{
 		final TiledMap map = new TiledMap();
@@ -73,6 +103,18 @@ public final class EmbebedTiledMapLoader implements Serializable
 		return map;
 	}
 	
+	/**
+	 * Load.
+	 *
+	 * @param clazz the class of the TiledMap
+	 * @param tmxResorceFilePath the tmx resorce file path
+	 * @return the tiled map
+	 * @throws SAXException the SAX exception
+	 * @throws IOException Signals that an I/O exception has occurred.
+	 * @throws ParserConfigurationException the parser configuration exception
+	 * @throws InstantiationException the instantiation exception
+	 * @throws IllegalAccessException the illegal access exception
+	 */
 	public TiledMap load(Class<TiledMap> clazz,String tmxResorceFilePath) throws SAXException, IOException, ParserConfigurationException, InstantiationException, IllegalAccessException
 	{
 		final TiledMap map = clazz.newInstance();
@@ -113,6 +155,13 @@ public final class EmbebedTiledMapLoader implements Serializable
 		return map;
 	}
 	
+	/**
+	 * Gets the tile sets.
+	 *
+	 * @param map the map
+	 * @param mapNodesList the map nodes list
+	 * @param k the k
+	 */
 	private void getTileSets(TiledMap map,final NodeList mapNodesList, int k)
 	{
 		final TiledTileSet tileset = new TiledTileSet();
@@ -227,6 +276,12 @@ public final class EmbebedTiledMapLoader implements Serializable
 		map.addTileSet(tileset);
 	}
 
+	/**
+	 * Gets the property.
+	 *
+	 * @param e the e
+	 * @return the property
+	 */
 	private TiledProperty getProperty(final Element e)
 	{
 		final TiledProperty property = new TiledProperty(e.getAttribute(NAME), e.getAttribute(
@@ -243,6 +298,13 @@ public final class EmbebedTiledMapLoader implements Serializable
 		return property;
 	}
 
+	/**
+	 * Gets the layers.
+	 *
+	 * @param map the map
+	 * @param mapNodesList the map nodes list
+	 * @param k the k
+	 */
 	private void getLayers(TiledMap map,NodeList mapNodesList, int k)
 	{
 		final TiledLayer layer = new TiledLayer();
@@ -293,6 +355,13 @@ public final class EmbebedTiledMapLoader implements Serializable
 		map.addLayer(layer);
 	}
 
+	/**
+	 * Gets the image layers.
+	 *
+	 * @param map the map
+	 * @param mapNodesList the map nodes list
+	 * @param k the k
+	 */
 	private void getImageLayers(TiledMap map,final NodeList mapNodesList, int k)
 	{
 		final TiledImageLayer imageLayer = new TiledImageLayer();
@@ -349,6 +418,13 @@ public final class EmbebedTiledMapLoader implements Serializable
 		map.addImageLayer(imageLayer);
 	}
 
+	/**
+	 * Gets the object groups.
+	 *
+	 * @param map the map
+	 * @param mapNodesList the map nodes list
+	 * @param k the k
+	 */
 	private void getObjectGroups(TiledMap map,final NodeList mapNodesList, int k)
 	{
 		final TiledObjectGroup g = new TiledObjectGroup();
@@ -420,6 +496,13 @@ public final class EmbebedTiledMapLoader implements Serializable
 		map.addObjectGroup(g);
 	}
 
+	/**
+	 * Gets the map properties.
+	 *
+	 * @param map the map
+	 * @param mapNodesList the map nodes list
+	 * @param k the k
+	 */
 	private void getMapProperties(TiledMap map,final NodeList mapNodesList, int k)
 	{
 		final NodeList property = (mapNodesList).item(k).getChildNodes();
@@ -436,6 +519,12 @@ public final class EmbebedTiledMapLoader implements Serializable
 		}
 	}
 
+	/**
+	 * Gets the map attributes.
+	 *
+	 * @param map the map
+	 * @param root the root
+	 */
 	private void getMapAttributes(TiledMap map,final Element root)
 	{
 		final NamedNodeMap nnm = root.getAttributes();
@@ -451,6 +540,12 @@ public final class EmbebedTiledMapLoader implements Serializable
 		}
 	}
 	
+	/**
+	 * Gets the item.
+	 *
+	 * @param item the item
+	 * @return the item
+	 */
 	private TiledItem getItem(final Element item)
 	{
 		if (item == null || item.getNodeType() != Node.ELEMENT_NODE)

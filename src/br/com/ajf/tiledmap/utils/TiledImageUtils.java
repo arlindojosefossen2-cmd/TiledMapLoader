@@ -9,20 +9,45 @@ import java.io.Serializable;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
+/**
+ * The Class TiledImageUtils.
+ * <p>Class used to manipulate images resources</p>
+ * @author Arlindo Jose Fossem
+ * @version 1.2v
+ * @since 1.5v
+ * {@link Serializable}
+ */
 public final class TiledImageUtils implements Serializable
 {
+	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = -4076213731173792768L;
 
+	/**
+	 * Instantiates a new tiled image utils.
+	 */
 	private TiledImageUtils()
 	{
 		
 	}
 	
+	/**
+	 * Load image.
+	 *
+	 * @param attributeByName the attribute by name
+	 * @return the image
+	 */
 	public static Image loadImage(String attributeByName)
 	{
 		return new ImageIcon(TiledImageUtils.class.getResource(attributeByName)).getImage();
 	}
 	
+	/**
+	 * Scale image.
+	 *
+	 * @param img the img
+	 * @param scale the scale
+	 * @return the image
+	 */
 	public static Image scaleImage(Image img,float scale)
 	{
 		final ImageIcon scaledImg = new ImageIcon(img);
@@ -30,6 +55,14 @@ public final class TiledImageUtils implements Serializable
 	}
 	
 	
+	/**
+	 * Crop image.
+	 *
+	 * @param img the img
+	 * @param rows the rows
+	 * @param cols the cols
+	 * @return the image[]
+	 */
 	public static Image[] cropImage(Image img,int rows,int cols)
 	{
 		final Image[] imgs = new BufferedImage[rows*cols];
@@ -47,6 +80,12 @@ public final class TiledImageUtils implements Serializable
 	return imgs;
 	}
 
+	/**
+	 * Load buffered image.
+	 *
+	 * @param attributeByName the attribute by name
+	 * @return the buffered image
+	 */
 	public static BufferedImage loadBufferedImage(String attributeByName)
 	{
 		try
@@ -60,6 +99,13 @@ public final class TiledImageUtils implements Serializable
 		}
 	}
 	
+	/**
+	 * Scale buffered image.
+	 *
+	 * @param imageToScale the image to scale
+	 * @param scale the scale
+	 * @return the buffered image
+	 */
 	public static BufferedImage scaleBufferedImage(BufferedImage imageToScale,float scale)
 	{
 		BufferedImage img = null;
@@ -82,6 +128,14 @@ public final class TiledImageUtils implements Serializable
 		return img;
 	}
 	
+	/**
+	 * Scale buffered image.
+	 *
+	 * @param imageToScale the image to scale
+	 * @param targetWidth the target width
+	 * @param targetHeight the target height
+	 * @return the buffered image
+	 */
 	public static BufferedImage scaleBufferedImage(BufferedImage imageToScale,int targetWidth,int targetHeight)
 	{
 		BufferedImage img = null;
@@ -101,6 +155,16 @@ public final class TiledImageUtils implements Serializable
 		return img;
 	}
 	
+	/**
+	 * Scaled image down.
+	 *
+	 * @param imageToScale the image to scale
+	 * @param targetWidth the target width
+	 * @param targetHeight the target height
+	 * @param w the w
+	 * @param h the h
+	 * @return the buffered image
+	 */
 	private static BufferedImage scaledImageDown(BufferedImage imageToScale, int targetWidth, int targetHeight, int w,int h)
 	{
 		BufferedImage img;
@@ -132,6 +196,14 @@ public final class TiledImageUtils implements Serializable
 		return img;
 	}
 
+	/**
+	 * Scaled image up.
+	 *
+	 * @param imageToScale the image to scale
+	 * @param targetWidth the target width
+	 * @param targetHeight the target height
+	 * @return the buffered image
+	 */
 	private static BufferedImage scaledImageUp(BufferedImage imageToScale, int targetWidth, int targetHeight)
 	{
 		final BufferedImage img = new BufferedImage(targetWidth, targetHeight, BufferedImage.TYPE_INT_ARGB);
@@ -141,6 +213,14 @@ public final class TiledImageUtils implements Serializable
 		return img;
 	}
 	
+	/**
+	 * Crop buffered image.
+	 *
+	 * @param img the img
+	 * @param rows the rows
+	 * @param cols the cols
+	 * @return the buffered image[]
+	 */
 	public static BufferedImage[] cropBufferedImage(BufferedImage img,int rows,int cols)
 	{
 		final BufferedImage[] imgs = new BufferedImage[rows*cols];

@@ -1,4 +1,5 @@
-package br.com.ajf.tiledmap.dom;
+package main;
+
 
 import java.awt.Graphics2D;
 import java.io.IOException;
@@ -12,6 +13,8 @@ import org.xml.sax.SAXException;
 import br.com.ajf.simplegamelibrary.model.core.Game;
 import br.com.ajf.simplegamelibrary.model.core.IGame;
 import br.com.ajf.simplegamelibrary.model.scenes.AbstractScene;
+import br.com.ajf.tiledmap.dom.EmbebedTiledMapLoader;
+import br.com.ajf.tiledmap.dom.TiledMap;
 import br.com.ajf.tiledmap.parser.TiledImageLayerParser;
 import br.com.ajf.tiledmap.tiles.ITile;
 import br.com.ajf.tiledmap.tiles.IntTileManager;
@@ -49,30 +52,25 @@ public final class MainGameSceneTest extends AbstractScene
 		
 			final Map<Integer, int[][]> mad = intTileManager.getDatas();
 			 
-			for (int key : mad.keySet())
+			mad.keySet().stream().mapToInt(Integer::valueOf).forEach(key -> 
 			{
 				System.out.println("Map key: "+key);
-				int[][] d = mad.get(key);
+				final int[][] d = mad.get(key);
 				
-				for (int i = 0; i < d.length; i++)
+				for (int[] aD : d)
 				{
-					for (int j = 0; j < d[i].length; j++)
+					for (int anAD : aD)
 					{
-						System.out.print(d[i][j]+",");
+						System.out.print(anAD+",");
 					}
 					System.out.println();
 				}
 				
-			}
+			});
 			
 			final List<TiledImageLayerParser> imagesLayer = intTileManager.getImagelayer();
 			
-			for (TiledImageLayerParser p : imagesLayer)
-			{
-				System.out.println("id: "+p.getId() +", name: "+p.getName());
-			}
-			
-		
+			imagesLayer.forEach(p -> System.out.println("id: " + p.getId() + ", name: " + p.getName()));
 		}
 		catch (SAXException | IOException | ParserConfigurationException e)
 		{

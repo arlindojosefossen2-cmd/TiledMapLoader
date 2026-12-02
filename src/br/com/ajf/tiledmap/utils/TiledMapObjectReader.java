@@ -7,15 +7,33 @@ import java.io.Serializable;
 
 import br.com.ajf.tiledmap.dom.TiledMap;
 
+/**
+ * The Class TiledMapObjectReader.
+ * <p>Used to Read a TileMap from a Object file</p>
+ * @author Arlindo Jose Fossem
+ * @version 1.2v
+ * @since 1.5v
+ * {@link Serializable}
+ */
 public final class TiledMapObjectReader implements Serializable
 {
+	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = -8074672039617690537L;
 
+	/**
+	 * Instantiates a new tiled map object reader.
+	 */
 	public TiledMapObjectReader()
 	{
 	
 	}
 
+	/**
+	 * Reader.
+	 *
+	 * @param filePath the file path
+	 * @return the tiled map
+	 */
 	public TiledMap reader(String filePath)
 	{
 		try (final ObjectInputStream stream = new ObjectInputStream(new FileInputStream((filePath))))

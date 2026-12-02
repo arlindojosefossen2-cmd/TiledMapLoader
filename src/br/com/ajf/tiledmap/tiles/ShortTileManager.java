@@ -17,19 +17,46 @@ import br.com.ajf.tiledmap.parser.TiledImageLayerParser;
 import br.com.ajf.tiledmap.parser.TiledLayerDataParser;
 import br.com.ajf.tiledmap.parser.TiledTileSetParser;
 
+/**
+ * The Class ShortTileManager.
+ * <p>Class that parse all TiledMap basic elements: 
+ * <br>a list of ITile of all tile tag,
+ * a map of all data tag,a list of all imagelayer</p>
+ * @author Arlindo Jose Fossem
+ * @version 1.2v
+ * @since 1.5v
+ * {@link Serializable}
+ */
 public final class ShortTileManager implements Serializable
 {
+	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = -2273767249602655694L;
 	
+	/** The tiles. */
 	private final List<ITile> tiles;
+	
+	/** The datas. */
 	private final Map<Integer, short[][]> datas;
+	
+	/** The image layers. */
 	private final List<TiledImageLayerParser> imageLayers = new ArrayList<>();
 	
+	/**
+	 * Instantiates a new short tile manager.
+	 *
+	 * @param map the map
+	 */
 	public ShortTileManager(TiledMap map)
 	{
 		this(map.getTilesets(),map.getLayers(),map.getImagelayers());
 	}
 	
+	/**
+	 * Instantiates a new short tile manager.
+	 *
+	 * @param tilesets the tilesets
+	 * @param layers the layers
+	 */
 	public ShortTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers)
 	{
 		this.tiles = new ArrayList<>();
@@ -44,6 +71,13 @@ public final class ShortTileManager implements Serializable
 		});
 	}
 	
+	/**
+	 * Instantiates a new short tile manager.
+	 *
+	 * @param tilesets the tilesets
+	 * @param layers the layers
+	 * @param imageLayers the image layers
+	 */
 	public ShortTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers,List<TiledImageLayer> imageLayers)
 	{
 		this.tiles = new ArrayList<>();
@@ -60,28 +94,53 @@ public final class ShortTileManager implements Serializable
 		imageLayers.stream().map(TiledImageLayerParser::new).forEach(tilp -> this.imageLayers.add(tilp));
 	}
 
+	/**
+	 * To string.
+	 *
+	 * @return the string
+	 */
 	@Override
 	public String toString()
 	{
 		return "IntTileManager [tiles=" + tiles + ",\ndatas=" + datas + ",\nimageLayers=" + imageLayers + "]\n";
 	}
 
+	/**
+	 * Hash code.
+	 *
+	 * @return the int
+	 */
 	@Override
 	public int hashCode()
 	{
 		return Objects.hash(datas, imageLayers, tiles);
 	}
 
+	/**
+	 * Gets the image layers.
+	 *
+	 * @return the image layers
+	 */
 	public List<TiledImageLayerParser> getImageLayers()
 	{
 		return imageLayers;
 	}
 
+	/**
+	 * Gets the tiles.
+	 *
+	 * @return the tiles
+	 */
 	public List<ITile> getTiles()
 	{
 		return tiles;
 	}
 
+	/**
+	 * Gets the datas.
+	 *
+	 * @return the datas
+	 */
 	public Map<Integer, short[][]> getDatas()
 	{
 		return datas;
