@@ -10,6 +10,7 @@ import java.util.Objects;
 
 import br.com.ajf.tiledmap.dom.TiledImageLayer;
 import br.com.ajf.tiledmap.dom.TiledLayer;
+import br.com.ajf.tiledmap.dom.TiledMap;
 import br.com.ajf.tiledmap.dom.TiledTileSet;
 
 import br.com.ajf.tiledmap.parser.TiledImageLayerParser;
@@ -23,6 +24,11 @@ public final class ShortTileManager implements Serializable
 	private final List<ITile> tiles;
 	private final Map<Integer, short[][]> datas;
 	private final List<TiledImageLayerParser> imageLayers = new ArrayList<>();
+	
+	public ShortTileManager(TiledMap map)
+	{
+		this(map.getTilesets(),map.getLayers(),map.getImagelayers());
+	}
 	
 	public ShortTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers)
 	{
@@ -64,6 +70,11 @@ public final class ShortTileManager implements Serializable
 	public int hashCode()
 	{
 		return Objects.hash(datas, imageLayers, tiles);
+	}
+
+	public List<TiledImageLayerParser> getImageLayers()
+	{
+		return imageLayers;
 	}
 
 	public List<ITile> getTiles()

@@ -10,6 +10,7 @@ import java.util.Objects;
 
 import br.com.ajf.tiledmap.dom.TiledImageLayer;
 import br.com.ajf.tiledmap.dom.TiledLayer;
+import br.com.ajf.tiledmap.dom.TiledMap;
 import br.com.ajf.tiledmap.dom.TiledTileSet;
 
 import br.com.ajf.tiledmap.parser.TiledImageLayerParser;
@@ -23,6 +24,11 @@ public final class IntTileManager implements Serializable
 	private final List<ITile> tiles;
 	private final Map<Integer, int[][]> datas;
 	private final List<TiledImageLayerParser> imageLayers = new ArrayList<>();
+	
+	public IntTileManager(TiledMap map)
+	{
+		this(map.getTilesets(),map.getLayers(),map.getImagelayers());
+	}
 	
 	public IntTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers)
 	{
@@ -42,6 +48,7 @@ public final class IntTileManager implements Serializable
 	{
 		this.tiles = new ArrayList<>();
 		this.datas = new HashMap<>();
+		
 		tilesets.stream().map(TiledTileSetParser::new).forEach(tsp -> this.tiles.addAll(tsp.getTiles()));
 		
 		layers.forEach(layer -> 
@@ -52,6 +59,17 @@ public final class IntTileManager implements Serializable
 		});
 		
 		imageLayers.stream().map(TiledImageLayerParser::new).forEach(tilp -> this.imageLayers.add(tilp));
+	}
+	
+	public void update(float delta)
+	{
+		for (int i = 0; i < this.tiles.size(); i++)
+		{
+			if(this.tiles.get(i) instanceof TileAnimated)
+			{
+				((TileAnimated)this.tiles.get(i)).update(delta);
+			}
+		}
 	}
 
 	@Override
@@ -64,6 +82,11 @@ public final class IntTileManager implements Serializable
 	public int hashCode()
 	{
 		return Objects.hash(datas, imageLayers, tiles);
+	}
+	
+	public List<TiledImageLayerParser> getImagelayer()
+	{
+		return this.imageLayers;
 	}
 
 	public List<ITile> getTiles()

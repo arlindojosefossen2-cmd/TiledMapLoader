@@ -61,8 +61,9 @@ public final class TiledTileSetParser implements Serializable
 				
 				frames.forEach(frame -> 
 				{
+					final int tId = Integer.parseInt(frame.getTileid());
 					final float duration = Float.parseFloat(frame.getDuration());
-					ta.addFrame(images.get(id), duration);
+					ta.addFrame(images.get(tId), duration);
 				});
 				
 				this.tiles.add(ta);

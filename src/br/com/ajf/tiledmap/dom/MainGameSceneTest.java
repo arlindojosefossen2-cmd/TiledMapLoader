@@ -1,8 +1,9 @@
 package br.com.ajf.tiledmap.dom;
 
 import java.awt.Graphics2D;
-import java.awt.Image;
 import java.io.IOException;
+import java.util.List;
+import java.util.Map;
 
 import javax.xml.parsers.ParserConfigurationException;
 
@@ -11,12 +12,16 @@ import org.xml.sax.SAXException;
 import br.com.ajf.simplegamelibrary.model.core.Game;
 import br.com.ajf.simplegamelibrary.model.core.IGame;
 import br.com.ajf.simplegamelibrary.model.scenes.AbstractScene;
-import br.com.ajf.tiledmap.parser.TiledTileSetParser;
+import br.com.ajf.tiledmap.parser.TiledImageLayerParser;
+import br.com.ajf.tiledmap.tiles.ITile;
+import br.com.ajf.tiledmap.tiles.IntTileManager;
+import br.com.ajf.tiledmap.tiles.TileAnimated;
 
 public final class MainGameSceneTest extends AbstractScene
 {
-	Image image;
-	
+	private IntTileManager intTileManager;
+	TileAnimated anim;
+
 	public MainGameSceneTest(IGame game)
 	{
 		super(game);
@@ -34,13 +39,40 @@ public final class MainGameSceneTest extends AbstractScene
 	{
 		try
 		{
-			final TiledMap map = new EmbebedTiledMapLoader().load("/maps/test.tmx");
-			final TiledTileSet tileSet = map.getTilesets().get(0);
+			final TiledMap map = new EmbebedTiledMapLoader().load("/maps/world.tmx");
 			
-			final TiledTileSetParser tparser = new TiledTileSetParser(tileSet);
+			intTileManager = new IntTileManager(map);
 			
-			image = tparser.getTiles().get(0).getImage();
+			final List<ITile> tiles = intTileManager.getTiles();
 			
+			anim = (tiles.get(1) instanceof TileAnimated) ?  (TileAnimated) tiles.get(1) : null;
+		
+			final Map<Integer, int[][]> mad = intTileManager.getDatas();
+			 
+			for (int key : mad.keySet())
+			{
+				System.out.println("Map key: "+key);
+				int[][] d = mad.get(key);
+				
+				for (int i = 0; i < d.length; i++)
+				{
+					for (int j = 0; j < d[i].length; j++)
+					{
+						System.out.print(d[i][j]+",");
+					}
+					System.out.println();
+				}
+				
+			}
+			
+			final List<TiledImageLayerParser> imagesLayer = intTileManager.getImagelayer();
+			
+			for (TiledImageLayerParser p : imagesLayer)
+			{
+				System.out.println("id: "+p.getId() +", name: "+p.getName());
+			}
+			
+		
 		}
 		catch (SAXException | IOException | ParserConfigurationException e)
 		{
@@ -51,16 +83,13 @@ public final class MainGameSceneTest extends AbstractScene
 	@Override
 	public void draw(Graphics2D g2d)
 	{
-		if(image != null)
-		{
-			g2d.drawImage(image, 200,200, null);
-		}
+		g2d.drawImage(anim.getImage(), 220, 220,64,64, null);
 	}
 
 	@Override
 	public void update(float delta)
 	{
-		
+		anim.update(delta);
 	}
 
 	@Override
