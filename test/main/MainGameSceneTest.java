@@ -16,13 +16,13 @@ import br.com.ajf.simplegamelibrary.model.scenes.AbstractScene;
 import br.com.ajf.tiledmap.dom.EmbebedTiledMapLoader;
 import br.com.ajf.tiledmap.dom.TiledMap;
 import br.com.ajf.tiledmap.parser.TiledImageLayerParser;
+import br.com.ajf.tiledmap.tiles.ByteTileManager;
 import br.com.ajf.tiledmap.tiles.ITile;
-import br.com.ajf.tiledmap.tiles.IntTileManager;
 import br.com.ajf.tiledmap.tiles.TileAnimated;
 
 public final class MainGameSceneTest extends AbstractScene
 {
-	private IntTileManager intTileManager;
+	private ByteTileManager intTileManager;
 	TileAnimated anim;
 
 	public MainGameSceneTest(IGame game)
@@ -44,22 +44,22 @@ public final class MainGameSceneTest extends AbstractScene
 		{
 			final TiledMap map = new EmbebedTiledMapLoader().load("/maps/world.tmx");
 			
-			intTileManager = new IntTileManager(map);
+			intTileManager = new ByteTileManager(map);
 			
 			final List<ITile> tiles = intTileManager.getTiles();
 			
 			anim = (tiles.get(1) instanceof TileAnimated) ?  (TileAnimated) tiles.get(1) : null;
 		
-			final Map<Integer, int[][]> mad = intTileManager.getDatas();
+			final Map<Integer, byte[][]> mad = intTileManager.getDatas();
 			 
 			mad.keySet().stream().mapToInt(Integer::valueOf).forEach(key -> 
 			{
 				System.out.println("Map key: "+key);
-				final int[][] d = mad.get(key);
+				final byte[][] d = mad.get(key);
 				
-				for (int[] aD : d)
+				for (byte[] aD : d)
 				{
-					for (int anAD : aD)
+					for (byte anAD : aD)
 					{
 						System.out.print(anAD+",");
 					}
@@ -68,7 +68,7 @@ public final class MainGameSceneTest extends AbstractScene
 				
 			});
 			
-			final List<TiledImageLayerParser> imagesLayer = intTileManager.getImagelayer();
+			final List<TiledImageLayerParser> imagesLayer = intTileManager.getImageLayers();
 			
 			imagesLayer.forEach(p -> System.out.println("id: " + p.getId() + ", name: " + p.getName()));
 		}

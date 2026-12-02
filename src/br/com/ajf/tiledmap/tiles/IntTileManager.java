@@ -135,11 +135,11 @@ public final class IntTileManager implements Serializable
 	}
 	
 	/**
-	 * Gets the imagelayer.
+	 * Gets the imagelayers.
 	 *
-	 * @return the imagelayer
+	 * @return the imageLayers
 	 */
-	public List<TiledImageLayerParser> getImagelayer()
+	public List<TiledImageLayerParser> getImageLayers()
 	{
 		return this.imageLayers;
 	}
