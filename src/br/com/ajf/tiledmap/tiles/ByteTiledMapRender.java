@@ -1,0 +1,194 @@
+package br.com.ajf.tiledmap.tiles;
+
+import java.awt.Graphics2D;
+import java.io.Serializable;
+import java.util.List;
+
+import br.com.ajf.tiledmap.parser.TiledImageLayerParser;
+
+/**
+ * The Class ByteTiledMapRender.
+ * 
+ * <p>This class draw the TiledMap using the TiledMapMenager</p>
+ * @author Arlindo Jose Fossem . Date: Dec 3, 2026.
+ * @version 1.0v.
+ * @since 1.5v.
+ * {@link Serializable}
+ */
+public final class ByteTiledMapRender implements Serializable
+{
+	/** The Constant serialVersionUID. */
+	private static final long serialVersionUID = 3761908155930093918L;
+
+	/** The tiles. */
+	private final List<ITile> tiles;
+	
+	/** The datas. */
+	private final List<byte[][]> datas;
+	
+	/** The image layers. */
+	@SuppressWarnings("unused")
+	private final List<TiledImageLayerParser> imageLayers;
+	
+	/** The tile size width. */
+	private final int tileWidth;
+	
+	/** The tile size height. */
+	private final int tileHeight;
+
+	/**
+	 * Instantiates a new byte tiled map render.
+	 *
+	 * @param tileManager the tile manager
+	 */
+	ByteTiledMapRender(ByteTileManager tileManager)
+	{
+		this(tileManager.getTiles(), tileManager.getDatas(), tileManager.getImageLayers());
+	}
+
+	/**
+	 * Instantiates a new byte tiled map render.
+	 *
+	 * @param tiles the tiles
+	 * @param datas the datas
+	 * @param imageLayers the image layers
+	 */
+	ByteTiledMapRender(List<ITile> tiles, List<byte[][]> datas, List<TiledImageLayerParser> imageLayers)
+	{
+		this.tiles = tiles;
+		this.datas = datas;
+		this.imageLayers = imageLayers;
+		this.tileWidth = this.tiles.get(0).getImage().getWidth(null);
+		this.tileHeight = this.tiles.get(0).getImage().getHeight(null);
+	}
+
+	/**
+	 * Update.
+	 *
+	 * @param delta the delta
+	 */
+	public void update(float delta)
+	{
+		this.tiles.stream().filter(tile -> tile instanceof TileAnimated).forEach(tile -> ((TileAnimated) tile).update(
+				delta));
+	}
+
+	/**
+	 * Render.
+	 *
+	 * @param g2d the g 2 d
+	 * @param playerOffsetX the player offset X
+	 * @param playerOffsetY the player offset Y
+	 * @param playerScreenX the player screen X
+	 * @param playerScreenY the player screen Y
+	 */
+	public void render(Graphics2D g2d, int playerOffsetX, int playerOffsetY, int playerScreenX, int playerScreenY)
+	{
+		for (byte[][] data : this.datas)
+		{
+			for (int row = 0; row < data.length; row++)
+			{
+				for (int col = 0; col < data[row].length; col++)
+				{
+					final int tileIndex = data[row][col] - 1;
+
+					if (tileIndex == -1)
+					{
+						continue;
+					}
+
+					final int worldX = (col * tileWidth);
+					final int worldY = (row * tileHeight);
+
+					final int screenX = (worldX - playerOffsetX + playerScreenX);
+					final int screenY = (worldY - playerOffsetY + playerScreenY);
+
+					if (isPlayerOnScreen(worldX, worldY, playerOffsetX, playerOffsetY, playerScreenX, playerScreenY))
+					{
+						g2d.drawImage(this.tiles.get(tileIndex).getImage(), screenX, screenY, null);
+					}
+				}
+			}
+		}
+	}
+
+	/**
+	 * Render.
+	 *
+	 * @param g2d the g 2 d
+	 * @param playerOffsetX the player offset X
+	 * @param playerOffsetY the player offset Y
+	 * @param playerScreenX the player screen X
+	 * @param playerScreenY the player screen Y
+	 * @param layerIndexArray the layer index array
+	 */
+	public void render(Graphics2D g2d, int playerOffsetX, int playerOffsetY, int playerScreenX, int playerScreenY,int[] layerIndexArray)
+	{
+		for (int layerIndex = 0; layerIndex < layerIndexArray.length; layerIndex++)
+		{
+			if (layerIndex < layerIndexArray.length && layerIndex == layerIndexArray[layerIndex])
+			{
+				render(g2d, playerOffsetX, playerOffsetY, playerScreenX, playerScreenY, layerIndex);
+			}
+		}
+	}
+
+	/**
+	 * Render.
+	 *
+	 * @param g2d the g 2 d
+	 * @param playerOffsetX the player offset X
+	 * @param playerOffsetY the player offset Y
+	 * @param playerScreenX the player screen X
+	 * @param playerScreenY the player screen Y
+	 * @param layerIndex the layer index
+	 */
+	public void render(Graphics2D g2d, int playerOffsetX, int playerOffsetY, int playerScreenX, int playerScreenY,int layerIndex)
+	{
+		final byte[][] data = datas.get(layerIndex);
+
+		for (int row = 0; row < data.length; row++)
+		{
+			for (int col = 0; col < data[row].length; col++)
+			{
+				final int tileIndex = data[row][col] - 1;
+
+				if (tileIndex == -1)
+				{
+					continue;
+				}
+
+				final int worldX = (col * tileWidth);
+				final int worldY = (row * tileHeight);
+
+				final int screenX = (worldX - playerOffsetX + playerScreenX);
+				final int screenY = (worldY - playerOffsetY + playerScreenY);
+
+				if (isPlayerOnScreen(worldX, worldY, playerOffsetX, playerOffsetY, playerScreenX, playerScreenY))
+				{
+					g2d.drawImage(this.tiles.get(tileIndex).getImage(), screenX, screenY, null);
+				}
+			}
+		}
+	}
+
+	/**
+	 * Checks if is player on screen.
+	 *
+	 * @param worldX the world X
+	 * @param worldY the world Y
+	 * @param playerOffsetX the player offset X
+	 * @param playerOffsetY the player offset Y
+	 * @param playerScreenX the player screen X
+	 * @param playerScreenY the player screen Y
+	 * @return true, if is player on screen
+	 */
+	private boolean isPlayerOnScreen(int worldX, int worldY, int playerOffsetX, int playerOffsetY, int playerScreenX,
+			int playerScreenY)
+	{
+		return (worldX + tileWidth > playerOffsetX - playerScreenX && 
+				worldX - tileWidth < playerOffsetX + playerScreenX &&
+				worldY + tileHeight > playerOffsetY - playerScreenY &&
+				worldY - tileHeight < playerOffsetY + playerScreenY);
+	}
+}

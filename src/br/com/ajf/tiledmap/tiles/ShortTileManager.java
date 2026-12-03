@@ -3,9 +3,7 @@ package br.com.ajf.tiledmap.tiles;
 import java.io.Serializable;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 
 import br.com.ajf.tiledmap.dom.TiledImageLayer;
@@ -36,7 +34,7 @@ public final class ShortTileManager implements Serializable
 	private final List<ITile> tiles;
 	
 	/** The datas. */
-	private final Map<Integer, short[][]> datas;
+	private final List<short[][]> datas;
 	
 	/** The image layers. */
 	private final List<TiledImageLayerParser> imageLayers = new ArrayList<>();
@@ -60,14 +58,14 @@ public final class ShortTileManager implements Serializable
 	public ShortTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers)
 	{
 		this.tiles = new ArrayList<>();
-		this.datas = new HashMap<>();
+		this.datas = new ArrayList<>();
 		tilesets.stream().map(TiledTileSetParser::new).forEach(tsp -> this.tiles.addAll(tsp.getTiles()));
 		
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
 			final short[][] data = tldp.parseDataToShortDoubleArray(layer);
-			this.datas.put(Integer.parseInt(layer.getAttribute("id")), data);
+			this.datas.add(data);
 		});
 	}
 	
@@ -81,14 +79,14 @@ public final class ShortTileManager implements Serializable
 	public ShortTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers,List<TiledImageLayer> imageLayers)
 	{
 		this.tiles = new ArrayList<>();
-		this.datas = new HashMap<>();
+		this.datas = new ArrayList<>();
 		tilesets.stream().map(TiledTileSetParser::new).forEach(tsp -> this.tiles.addAll(tsp.getTiles()));
 		
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
 			final short[][] data = tldp.parseDataToShortDoubleArray(layer);
-			this.datas.put(Integer.parseInt(layer.getAttribute("id")), data);
+			this.datas.add(data);
 		});
 		
 		imageLayers.stream().map(TiledImageLayerParser::new).forEach(tilp -> this.imageLayers.add(tilp));
@@ -141,8 +139,18 @@ public final class ShortTileManager implements Serializable
 	 *
 	 * @return the datas
 	 */
-	public Map<Integer, short[][]> getDatas()
+	public List<short[][]> getDatas()
 	{
 		return datas;
+	}
+	
+	/**
+	 * Creates the tiled map render.
+	 *
+	 * @return the short tiled map render
+	 */
+	public ShortTiledMapRender createTiledMapRender()
+	{
+		return new ShortTiledMapRender(this);
 	}
 }

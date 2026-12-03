@@ -1,10 +1,11 @@
 package main;
 
 
+import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.Rectangle;
+import java.awt.event.KeyEvent;
 import java.io.IOException;
-import java.util.List;
-import java.util.Map;
 
 import javax.xml.parsers.ParserConfigurationException;
 
@@ -12,22 +13,37 @@ import org.xml.sax.SAXException;
 
 import br.com.ajf.simplegamelibrary.model.core.Game;
 import br.com.ajf.simplegamelibrary.model.core.IGame;
+import br.com.ajf.simplegamelibrary.model.inputs.GameAction;
 import br.com.ajf.simplegamelibrary.model.scenes.AbstractScene;
 import br.com.ajf.tiledmap.dom.EmbebedTiledMapLoader;
 import br.com.ajf.tiledmap.dom.TiledMap;
-import br.com.ajf.tiledmap.parser.TiledImageLayerParser;
 import br.com.ajf.tiledmap.tiles.ByteTileManager;
-import br.com.ajf.tiledmap.tiles.ITile;
-import br.com.ajf.tiledmap.tiles.TileAnimated;
+import br.com.ajf.tiledmap.tiles.ByteTiledMapRender;
 
+@SuppressWarnings("serial")
 public final class MainGameSceneTest extends AbstractScene
 {
-	private ByteTileManager intTileManager;
-	TileAnimated anim;
+	private  final int PLAYERX;
+	private  final int PLAYERY;
+	private ByteTiledMapRender tiledMapRender;
+	
+	int x;
+	int y;
+	
+	Rectangle rect = new Rectangle(32, 32);
+	
+	GameAction up = new GameAction("up");
+	GameAction down = new GameAction("down");
+	GameAction left = new GameAction("left");
+	GameAction right = new GameAction("right");
 
 	public MainGameSceneTest(IGame game)
 	{
 		super(game);
+		PLAYERX = game.getScreenWidth()/2-32/2;
+		PLAYERY = game.getScreenHieght()/2-32/2;
+		rect.x= PLAYERX;
+		rect.y = PLAYERX;
 	}
 
 	public static void main(String[] args)
@@ -40,54 +56,62 @@ public final class MainGameSceneTest extends AbstractScene
 	@Override
 	public void start()
 	{
+		this.inputs.mapToKey(up, KeyEvent.VK_UP);
+		this.inputs.mapToKey(down, KeyEvent.VK_DOWN);
+		this.inputs.mapToKey(left, KeyEvent.VK_LEFT);
+		this.inputs.mapToKey(right, KeyEvent.VK_RIGHT);
+		
+		x = PLAYERX;
+		y = PLAYERY;
+		
 		try
 		{
 			final TiledMap map = new EmbebedTiledMapLoader().load("/maps/world.tmx");
 			
-			intTileManager = new ByteTileManager(map);
+			final ByteTileManager byteTileManager = new ByteTileManager(map);
 			
-			final List<ITile> tiles = intTileManager.getTiles();
+			tiledMapRender = byteTileManager.createTiledMapRender(); 
 			
-			anim = (tiles.get(1) instanceof TileAnimated) ?  (TileAnimated) tiles.get(1) : null;
 		
-			final Map<Integer, byte[][]> mad = intTileManager.getDatas();
-			 
-			mad.keySet().stream().mapToInt(Integer::valueOf).forEach(key -> 
-			{
-				System.out.println("Map key: "+key);
-				final byte[][] d = mad.get(key);
-				
-				for (byte[] aD : d)
-				{
-					for (byte anAD : aD)
-					{
-						System.out.print(anAD+",");
-					}
-					System.out.println();
-				}
-				
-			});
-			
-			final List<TiledImageLayerParser> imagesLayer = intTileManager.getImageLayers();
-			
-			imagesLayer.forEach(p -> System.out.println("id: " + p.getId() + ", name: " + p.getName()));
 		}
 		catch (SAXException | IOException | ParserConfigurationException e)
 		{
 			e.printStackTrace();
 		}
 	}
-
+	
 	@Override
 	public void draw(Graphics2D g2d)
 	{
-		g2d.drawImage(anim.getImage(), 220, 220,64,64, null);
+		this.tiledMapRender.render(g2d, x, y, PLAYERX, PLAYERY);
+		
+	
+		g2d.setColor(Color.red);
+		g2d.fillRect(rect.x, rect.y, rect.width, rect.height);
+		
 	}
 
 	@Override
 	public void update(float delta)
 	{
-		anim.update(delta);
+		if(up.ispressed())
+		{
+			y -= 10;
+		}
+		else if(down.ispressed())
+		{
+			y += 10;
+		}
+		else if(left.ispressed())
+		{
+			x -= 10;
+		}
+		else if(right.ispressed())
+		{
+			x += 10;
+		}
+		
+		this.tiledMapRender.update(delta);
 	}
 
 	@Override

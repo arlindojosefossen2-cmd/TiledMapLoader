@@ -3,9 +3,7 @@ package br.com.ajf.tiledmap.tiles;
 import java.io.Serializable;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 
 import br.com.ajf.tiledmap.dom.TiledImageLayer;
@@ -19,6 +17,7 @@ import br.com.ajf.tiledmap.parser.TiledTileSetParser;
 
 /**
  * The Class ByteTileManager.
+ * 
  * <p>Class that parse all TiledMap basic elements: 
  * <br>a list of ITile of all tile tag,
  * a map of all data tag,a list of all imagelayer</p>
@@ -36,7 +35,7 @@ public final class ByteTileManager implements Serializable
 	private final List<ITile> tiles;
 	
 	/** The datas. */
-	private final Map<Integer, byte[][]> datas;
+	private final List<byte[][]> datas;
 	
 	/** The image layers. */
 	private final List<TiledImageLayerParser> imageLayers = new ArrayList<>();
@@ -60,14 +59,14 @@ public final class ByteTileManager implements Serializable
 	public ByteTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers)
 	{
 		this.tiles = new ArrayList<>();
-		this.datas = new HashMap<>();
+		this.datas = new ArrayList<>();
 		tilesets.stream().map(TiledTileSetParser::new).forEach(tsp -> this.tiles.addAll(tsp.getTiles()));
 		
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
 			final byte[][] data = tldp.parseDataToByteDoubleArray(layer);
-			this.datas.put(Integer.parseInt(layer.getAttribute("id")), data);
+			this.datas.add(data);
 		});
 	}
 	
@@ -81,14 +80,14 @@ public final class ByteTileManager implements Serializable
 	public ByteTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers,List<TiledImageLayer> imageLayers)
 	{
 		this.tiles = new ArrayList<>();
-		this.datas = new HashMap<>();
+		this.datas = new ArrayList<>();
 		tilesets.stream().map(TiledTileSetParser::new).forEach(tsp -> this.tiles.addAll(tsp.getTiles()));
 		
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
 			final byte[][] data = tldp.parseDataToByteDoubleArray(layer);
-			this.datas.put(Integer.parseInt(layer.getAttribute("id")), data);
+			this.datas.add(data);
 		});
 		
 		imageLayers.stream().map(TiledImageLayerParser::new).forEach(tilp -> this.imageLayers.add(tilp));
@@ -102,7 +101,7 @@ public final class ByteTileManager implements Serializable
 	@Override
 	public String toString()
 	{
-		return "IntTileManager [tiles=" + tiles + ",\ndatas=" + datas + ",\nimageLayers=" + imageLayers + "]\n";
+		return "ByteTileManager [tiles=" + tiles + ",\ndatas=" + datas + ",\nimageLayers=" + imageLayers + "]\n";
 	}
 
 	/**
@@ -141,8 +140,18 @@ public final class ByteTileManager implements Serializable
 	 *
 	 * @return the datas
 	 */
-	public Map<Integer, byte[][]> getDatas()
+	public List<byte[][]> getDatas()
 	{
 		return datas;
+	}
+
+	/**
+	 * Creates the tiled map render.
+	 *
+	 * @return the byte tiled map render
+	 */
+	public ByteTiledMapRender createTiledMapRender()
+	{
+		return new ByteTiledMapRender(this);
 	}
 }
