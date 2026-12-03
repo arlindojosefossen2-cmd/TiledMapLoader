@@ -18,6 +18,7 @@ import org.xml.sax.SAXException;
 
 /**
  * The Class EmbebedTiledMapLoader.
+ * 
  * <p>Used to Load a new TiledMap from tmx file</p>
  * @author Arlindo Jose Fossem
  * @version 1.2v
@@ -247,7 +248,7 @@ public final class EmbebedTiledMapLoader implements Serializable
 										final Element e = (Element)n;
 										
 										final TiledFrame frame = new TiledFrame(
-												e.getAttribute("tileid"),e.getAttribute("duration"));
+												e.getAttribute(TILE_FRAME_ID),e.getAttribute(DURATION));
 										animation.addFrame(frame);
 									}
 								}

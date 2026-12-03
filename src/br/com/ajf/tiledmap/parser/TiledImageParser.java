@@ -9,9 +9,11 @@ import br.com.ajf.tiledmap.dom.TiledImageLayer;
 import br.com.ajf.tiledmap.dom.TiledTileSet;
 import br.com.ajf.tiledmap.utils.TiledImageUtils;
 
+import static br.com.ajf.tiledmap.utils.TiledMapConstants.SOURCE;
+
 /**
  * The Class TiledImageParser.
- * The Class TiledTileSetParser.
+ *
  * <p>Class used to parse the all elements in the image tag</p>
  * @author Arlindo Jose Fossem
  * @version 1.2v
@@ -34,7 +36,7 @@ public final class TiledImageParser implements Serializable
 	 */
 	public TiledImageParser(TiledImage image)
 	{
-		this.image = TiledImageUtils.loadBufferedImage(image.getAttributeByName("source").replace("..", ""));
+		this.image = TiledImageUtils.loadBufferedImage(image.getAttributeByName(SOURCE).replace("..", ""));
 	}
 	
 	/**

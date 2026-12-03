@@ -66,6 +66,30 @@ public final class TiledMapConstants implements Serializable
 	/** The Constant ENCODING. */
 	public static final String ENCODING = "encoding";
 	
+	/** The Constant TILE_WIDTH. */
+	public static final String TILE_WIDTH = "tilewidth";
+	
+	/** The Constant TILE_HEIGHT. */
+	public static final String TILE_HEIGHT = "tileheight";
+	
+	/** The Constant TILE_ID. */
+	public static final String TILE_ID = "id";
+	
+	/** The Constant SOURCE. */
+	public static final String SOURCE = "source";
+	
+	/** The Constant TILE_WIDTH. */
+	public static final String WIDTH = "width";
+	
+	/** The Constant TILE_HEIGHT. */
+	public static final String HEIGHT = "height";
+	
+	/** The Constant TILE_FRAME_ID. */
+	public static final String TILE_FRAME_ID = "tileid";
+	
+	/** The Constant DURATION. */
+	public static final String DURATION = "duration";
+	
 	/**
 	 * Instantiates a new tiled map constants.
 	 */

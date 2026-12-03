@@ -1,6 +1,7 @@
 package br.com.ajf.tiledmap.parser;
 
 import java.awt.Image;
+import java.awt.image.BufferedImage;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +15,10 @@ import br.com.ajf.tiledmap.tiles.Tile;
 import br.com.ajf.tiledmap.tiles.TileAnimated;
 import br.com.ajf.tiledmap.utils.TiledImageUtils;
 
+import static br.com.ajf.tiledmap.utils.TiledMapConstants.TILE_WIDTH;
+import static br.com.ajf.tiledmap.utils.TiledMapConstants.TILE_HEIGHT;
+import static br.com.ajf.tiledmap.utils.TiledMapConstants.TILE_ID;
+
 /**
  * The Class TiledTileSetParser.
  * <p>Class used to parse the all elements in the tileset tag</p>
@@ -24,6 +29,9 @@ import br.com.ajf.tiledmap.utils.TiledImageUtils;
  */
 public final class TiledTileSetParser implements Serializable
 {
+	/** The Constant MIN_SCALE_1F. */
+	private static final float MIN_SCALE_1F = 1f;
+
 	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = -1927735951840876350L;
 	
@@ -46,8 +54,8 @@ public final class TiledTileSetParser implements Serializable
 		final int imgh = tp.getHeight();
 		final Image img = tp.getImage();
 		
-		final int tw = Integer.parseInt(tileSet.getAttribute("tilewidth"));
-		final int th = Integer.parseInt(tileSet.getAttribute("tileheight"));
+		final int tw = Integer.parseInt(tileSet.getAttribute(TILE_WIDTH));
+		final int th = Integer.parseInt(tileSet.getAttribute(TILE_HEIGHT));
 		
 		if(imgw > tw || imgh > th)
 		{
@@ -66,7 +74,75 @@ public final class TiledTileSetParser implements Serializable
 		
 		tiledTiles.forEach(t -> 
 		{
-			final int id = Integer.parseInt(t.getAttribute("id"));
+			final int id = Integer.parseInt(t.getAttribute(TILE_ID));
+			final boolean solid = false;
+		
+			if(t.getAnimation() != null)
+			{
+				final List<TiledFrame> frames = t.getAnimation().getFrames();	
+				final TileAnimated ta = new TileAnimated(id, solid);
+				
+				frames.forEach(frame -> 
+				{
+					final int tId = Integer.parseInt(frame.getTileid());
+					final float duration = Float.parseFloat(frame.getDuration());
+					ta.addFrame(images.get(tId), duration);
+				});
+				
+				this.tiles.add(ta);
+			}
+			else
+			{
+				final Tile tile = new Tile(id, solid, images.get(id));
+				this.tiles.add(tile);
+			}
+		});
+	}
+	
+	/**
+	 * Instantiates a new tiled tile set parser.
+	 *
+	 * @param tileSet the tile set
+	 * @param scale the factor to scale tileset image
+	 */
+	public TiledTileSetParser(TiledTileSet tileSet,float scale)
+	{
+		this.tiles = new ArrayList<>();
+		final List<Image> images = new ArrayList<>();
+		
+		final TiledImageParser tp = new TiledImageParser(tileSet);
+		
+		Image img = tp.getImage();
+		
+		if(scale > MIN_SCALE_1F)
+		{
+			img = TiledImageUtils.scaleBufferedImage((BufferedImage) img, scale);
+		}
+	
+		final int imgw =  img.getWidth(null);
+		final int imgh =  img.getHeight(null);
+		
+		final int tw = (int) (Integer.parseInt(tileSet.getAttribute(TILE_WIDTH))*scale);
+		final int th = (int) (Integer.parseInt(tileSet.getAttribute(TILE_HEIGHT))*scale);
+		
+		if(imgw > tw || imgh > th)
+		{
+			final Image[] imgs = TiledImageUtils.cropImage(img, imgh/th, imgw/tw);
+			for (Image img1 : imgs)
+			{
+				images.add(img1);
+			}
+		}
+		else
+		{
+			images.add(img);
+		}
+		
+		final List<TiledTile> tiledTiles = tileSet.getTiles();
+		
+		tiledTiles.forEach(t -> 
+		{
+			final int id = Integer.parseInt(t.getAttribute(TILE_ID));
 			final boolean solid = false;
 		
 			if(t.getAnimation() != null)

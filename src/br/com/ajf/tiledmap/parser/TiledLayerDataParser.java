@@ -4,9 +4,12 @@ import java.io.Serializable;
 
 import br.com.ajf.tiledmap.dom.TiledLayer;
 
+import static br.com.ajf.tiledmap.utils.TiledMapConstants.WIDTH;
+import static br.com.ajf.tiledmap.utils.TiledMapConstants.HEIGHT;
+
 /**
  * The Class TiledLayerDataParser.
- * The Class TiledTileSetParser.
+ * 
  * <p>Class used to parse the all elements in the data tag</p>
  * @author Arlindo Jose Fossem
  * @version 1.2v
@@ -34,8 +37,8 @@ public final class TiledLayerDataParser implements Serializable
 	 */
 	public int[][] parseDataToIntDoubleArray(TiledLayer layer)
 	{
-		final int columns = Integer.parseInt(layer.getAttribute("width"));
-		final int rows = Integer.parseInt(layer.getAttribute("height"));
+		final int columns = Integer.parseInt(layer.getAttribute(WIDTH));
+		final int rows = Integer.parseInt(layer.getAttribute(HEIGHT));
 		
 		final String[] data = layer.getData().getData().replaceAll("\n", "").split(",");
 		
@@ -62,8 +65,8 @@ public final class TiledLayerDataParser implements Serializable
 	 */
 	public short[][] parseDataToShortDoubleArray(TiledLayer layer)
 	{
-		final int columns = Integer.parseInt(layer.getAttribute("width"));
-		final int rows = Integer.parseInt(layer.getAttribute("height"));
+		final int columns = Integer.parseInt(layer.getAttribute(WIDTH));
+		final int rows = Integer.parseInt(layer.getAttribute(HEIGHT));
 		
 		final String[] data = layer.getData().getData().replaceAll("\n", "").split(",");
 		
@@ -90,8 +93,8 @@ public final class TiledLayerDataParser implements Serializable
 	 */
 	public byte[][] parseDataToByteDoubleArray(TiledLayer layer)
 	{
-		final int columns = Integer.parseInt(layer.getAttribute("width"));
-		final int rows = Integer.parseInt(layer.getAttribute("height"));
+		final int columns = Integer.parseInt(layer.getAttribute(WIDTH));
+		final int rows = Integer.parseInt(layer.getAttribute(HEIGHT));
 		
 		final String[] data = layer.getData().getData().replaceAll("\n", "").split(",");
 		

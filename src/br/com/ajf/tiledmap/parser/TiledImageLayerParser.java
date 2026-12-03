@@ -7,7 +7,7 @@ import br.com.ajf.tiledmap.dom.TiledImageLayer;
 
 /**
  * The Class TiledImageLayerParser.
- * The Class TiledTileSetParser.
+ *
  * <p>Class used to parse the all elements in the imagelayer tag</p>
  * @author Arlindo Jose Fossem
  * @version 1.2v
@@ -26,28 +26,25 @@ public final class TiledImageLayerParser implements Serializable
 	private final int id;
 	
 	/** The offsetx. */
-	private final float offsetx;
+	private float offsetx;
 
 	/** The offsety. */
-	private final float offsety;
+	private float offsety;
 	
 	/** The parallaxx. */
-	private final float parallaxx;
+	private float parallaxx;
 
 	/** The parallaxy. */
-	private final float parallaxy;
+	private float parallaxy;
 	
 	/** The repeatx. */
-	private final float repeatx;
+	private float repeatx;
 
 	/** The repeaty. */
-	private final float repeaty;
+	private float repeaty;
 	
 	/** The name. */
-	private final String name;
-
-	/** The clazz. */
-	private final String clazz;
+	private String name;
 	
 	/**
 	 * Instantiates a new tiled image layer parser.
@@ -89,10 +86,6 @@ public final class TiledImageLayerParser implements Serializable
 		aux = imageLayers.getAttributeByName("name");
 		
 		this.name = aux;
-		
-		aux = imageLayers.getAttributeByName("class");
-		
-		this.clazz = aux;
 	}
 
 	/**
@@ -105,7 +98,7 @@ public final class TiledImageLayerParser implements Serializable
 	{
 		return "TiledImageLayerParser [image=" + image + ",\nid=" + id + ", offsetx=" + offsetx + ", offsety=" + offsety
 				+ ", parallaxx=" + parallaxx + ", parallaxy=" + parallaxy + ", repeatx=" + repeatx + ", repeaty="
-				+ repeaty + ", name=" + name + ", clazz=" + clazz + "]\n";
+				+ repeaty + ", name=" + name + "]\n";
 	}
 
 	/**
@@ -116,8 +109,78 @@ public final class TiledImageLayerParser implements Serializable
 	@Override
 	public int hashCode()
 	{
-		return Objects.hash(clazz, Integer.valueOf(id), image, name, Float.valueOf(offsetx), Float.valueOf(offsety),
+		return Objects.hash(Integer.valueOf(id), image, name, Float.valueOf(offsetx), Float.valueOf(offsety),
 				Float.valueOf(parallaxx), Float.valueOf(parallaxy), Float.valueOf(repeatx), Float.valueOf(repeaty));
+	}
+
+	/**
+	 * Sets the offsetx.
+	 *
+	 * @param offsetx the new offsetx
+	 */
+	public void setOffsetx(float offsetx)
+	{
+		this.offsetx = offsetx;
+	}
+
+	/**
+	 * Sets the offsety.
+	 *
+	 * @param offsety the new offsety
+	 */
+	public void setOffsety(float offsety)
+	{
+		this.offsety = offsety;
+	}
+
+	/**
+	 * Sets the parallaxx.
+	 *
+	 * @param parallaxx the new parallaxx
+	 */
+	public void setParallaxx(float parallaxx)
+	{
+		this.parallaxx = parallaxx;
+	}
+
+	/**
+	 * Sets the parallaxy.
+	 *
+	 * @param parallaxy the new parallaxy
+	 */
+	public void setParallaxy(float parallaxy)
+	{
+		this.parallaxy = parallaxy;
+	}
+
+	/**
+	 * Sets the repeatx.
+	 *
+	 * @param repeatx the new repeatx
+	 */
+	public void setRepeatx(float repeatx)
+	{
+		this.repeatx = repeatx;
+	}
+
+	/**
+	 * Sets the repeaty.
+	 *
+	 * @param repeaty the new repeaty
+	 */
+	public void setRepeaty(float repeaty)
+	{
+		this.repeaty = repeaty;
+	}
+
+	/**
+	 * Sets the name.
+	 *
+	 * @param name the new name
+	 */
+	public void setName(String name)
+	{
+		this.name = name;
 	}
 
 	/**
@@ -208,15 +271,5 @@ public final class TiledImageLayerParser implements Serializable
 	public String getName()
 	{
 		return name;
-	}
-
-	/**
-	 * Gets the clazz.
-	 *
-	 * @return the clazz
-	 */
-	public String getClazz()
-	{
-		return clazz;
 	}
 }

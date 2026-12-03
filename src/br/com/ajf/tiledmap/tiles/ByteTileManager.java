@@ -53,6 +53,17 @@ public final class ByteTileManager implements Serializable
 	/**
 	 * Instantiates a new byte tile manager.
 	 *
+	 * @param map the map
+	 * @param scale the scale factor for tileset
+	 */
+	public ByteTileManager(TiledMap map,float scale)
+	{
+		this(map.getTilesets(),map.getLayers(),map.getImagelayers(),scale);
+	}
+	
+	/**
+	 * Instantiates a new byte tile manager.
+	 *
 	 * @param tilesets the tilesets
 	 * @param layers the layers
 	 */
@@ -69,7 +80,26 @@ public final class ByteTileManager implements Serializable
 			this.datas.add(data);
 		});
 	}
-	
+	/**
+	 * Instantiates a new byte tile manager.
+	 *
+	 * @param tilesets the tilesets
+	 * @param layers the layers
+	 * @param scale the factor of scale for tilesets
+	 */
+	public ByteTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers,float scale)
+	{
+		this.tiles = new ArrayList<>();
+		this.datas = new ArrayList<>();
+		tilesets.stream().map(ts -> new TiledTileSetParser(ts, scale)).forEach(tsp -> this.tiles.addAll(tsp.getTiles()));
+		
+		layers.forEach(layer -> 
+		{
+			final TiledLayerDataParser tldp = new TiledLayerDataParser();
+			final byte[][] data = tldp.parseDataToByteDoubleArray(layer);
+			this.datas.add(data);
+		});
+	}
 	/**
 	 * Instantiates a new byte tile manager.
 	 *
@@ -92,7 +122,32 @@ public final class ByteTileManager implements Serializable
 		
 		imageLayers.stream().map(TiledImageLayerParser::new).forEach(tilp -> this.imageLayers.add(tilp));
 	}
-
+	
+	/**
+	 * Instantiates a new byte tile manager.
+	 *
+	 * @param tilesets the tilesets
+	 * @param layers the layers
+	 * @param imageLayers the image layers
+	 * @param scale the scale factor for tilesets
+	 */
+	public ByteTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers,List<TiledImageLayer> imageLayers,float scale)
+	{
+		this.tiles = new ArrayList<>();
+		this.datas = new ArrayList<>();
+		
+		tilesets.stream().map(ts -> new TiledTileSetParser(ts, scale)).forEach(tsp -> this.tiles.addAll(tsp.getTiles()));
+		
+		layers.forEach(layer -> 
+		{
+			final TiledLayerDataParser tldp = new TiledLayerDataParser();
+			final byte[][] data = tldp.parseDataToByteDoubleArray(layer);
+			this.datas.add(data);
+		});
+		
+		imageLayers.stream().map(TiledImageLayerParser::new).forEach(tilp -> this.imageLayers.add(tilp));
+	}
+	
 	/**
 	 * To string.
 	 *

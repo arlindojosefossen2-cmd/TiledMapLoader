@@ -68,7 +68,7 @@ public final class MainGameSceneTest extends AbstractScene
 		{
 			final TiledMap map = new EmbebedTiledMapLoader().load("/maps/world.tmx");
 			
-			final ByteTileManager byteTileManager = new ByteTileManager(map);
+			final ByteTileManager byteTileManager = new ByteTileManager(map,2f);
 			
 			tiledMapRender = byteTileManager.createTiledMapRender(); 
 			

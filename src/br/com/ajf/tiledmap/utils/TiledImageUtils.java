@@ -42,20 +42,6 @@ public final class TiledImageUtils implements Serializable
 	}
 	
 	/**
-	 * Scale image.
-	 *
-	 * @param img the img
-	 * @param scale the scale
-	 * @return the image
-	 */
-	public static Image scaleImage(Image img,float scale)
-	{
-		final ImageIcon scaledImg = new ImageIcon(img);
-		return scaledImg.getImage().getScaledInstance((int)(scale*img.getWidth(null)), (int)(scale*img.getHeight(null)), Image.SCALE_DEFAULT);
-	}
-	
-	
-	/**
 	 * Crop image.
 	 *
 	 * @param img the img

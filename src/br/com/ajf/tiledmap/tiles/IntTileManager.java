@@ -26,7 +26,6 @@ import br.com.ajf.tiledmap.parser.TiledTileSetParser;
  */
 public final class IntTileManager implements Serializable
 {
-	
 	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = -3907579373896732153L;
 
@@ -52,6 +51,17 @@ public final class IntTileManager implements Serializable
 	/**
 	 * Instantiates a new int tile manager.
 	 *
+	 * @param map the map
+	 * @param scale the scale factor for tileset images
+	 */
+	public IntTileManager(TiledMap map,float scale)
+	{
+		this(map.getTilesets(),map.getLayers(),map.getImagelayers(),scale);
+	}
+	
+	/**
+	 * Instantiates a new int tile manager.
+	 *
 	 * @param tilesets the tilesets
 	 * @param layers the layers
 	 */
@@ -68,7 +78,26 @@ public final class IntTileManager implements Serializable
 			this.datas.add(data);
 		});
 	}
-	
+	/**
+	 * Instantiates a new int tile manager.
+	 *
+	 * @param tilesets the tilesets
+	 * @param layers the layers
+	 * @param scale the factor of scale for tilesets
+	 */
+	public IntTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers,float scale)
+	{
+		this.tiles = new ArrayList<>();
+		this.datas = new ArrayList<>();
+		tilesets.stream().map(ts -> new TiledTileSetParser(ts, scale)).forEach(tsp -> this.tiles.addAll(tsp.getTiles()));
+		
+		layers.forEach(layer -> 
+		{
+			final TiledLayerDataParser tldp = new TiledLayerDataParser();
+			final int[][] data = tldp.parseDataToIntDoubleArray(layer);
+			this.datas.add(data);
+		});
+	}
 	/**
 	 * Instantiates a new int tile manager.
 	 *
@@ -80,7 +109,6 @@ public final class IntTileManager implements Serializable
 	{
 		this.tiles = new ArrayList<>();
 		this.datas = new ArrayList<>();
-		
 		tilesets.stream().map(TiledTileSetParser::new).forEach(tsp -> this.tiles.addAll(tsp.getTiles()));
 		
 		layers.forEach(layer -> 
@@ -94,19 +122,28 @@ public final class IntTileManager implements Serializable
 	}
 	
 	/**
-	 * Update.
+	 * Instantiates a new int tile manager.
 	 *
-	 * @param delta the delta
+	 * @param tilesets the tilesets
+	 * @param layers the layers
+	 * @param imageLayers the image layers
+	 * @param scale the scale factor for tilesets
 	 */
-	public void update(float delta)
+	public IntTileManager(final List<TiledTileSet> tilesets,List<TiledLayer> layers,List<TiledImageLayer> imageLayers,float scale)
 	{
-		for (int i = 0; i < this.tiles.size(); i++)
+		this.tiles = new ArrayList<>();
+		this.datas = new ArrayList<>();
+		
+		tilesets.stream().map(ts -> new TiledTileSetParser(ts, scale)).forEach(tsp -> this.tiles.addAll(tsp.getTiles()));
+		
+		layers.forEach(layer -> 
 		{
-			if(this.tiles.get(i) instanceof TileAnimated)
-			{
-				((TileAnimated)this.tiles.get(i)).update(delta);
-			}
-		}
+			final TiledLayerDataParser tldp = new TiledLayerDataParser();
+			final int[][] data = tldp.parseDataToIntDoubleArray(layer);
+			this.datas.add(data);
+		});
+		
+		imageLayers.stream().map(TiledImageLayerParser::new).forEach(tilp -> this.imageLayers.add(tilp));
 	}
 
 	/**

@@ -186,9 +186,9 @@ public final class ShortTiledMapRender implements Serializable
 	private boolean isPlayerOnScreen(int worldX, int worldY, int playerOffsetX, int playerOffsetY, int playerScreenX,
 			int playerScreenY)
 	{
-		return (worldX + tileWidth > playerOffsetX - playerScreenX && 
-				worldX - tileWidth < playerOffsetX + playerScreenX &&
-				worldY + tileHeight > playerOffsetY - playerScreenY &&
-				worldY - tileHeight < playerOffsetY + playerScreenY);
+		return (worldX + 5*tileWidth > playerOffsetX - playerScreenX && 
+				worldX - 5*tileWidth < playerOffsetX + playerScreenX &&
+				worldY + 5*tileHeight > playerOffsetY - playerScreenY &&
+				worldY - 5*tileHeight < playerOffsetY + playerScreenY);
 	}
 }
