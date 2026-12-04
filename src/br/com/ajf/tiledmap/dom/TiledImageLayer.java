@@ -49,8 +49,8 @@ public final class TiledImageLayer implements Serializable
 		sb.append("<imagelayer ");
 
 		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));
-		sb.append(">\n").append(properties.toString());		
-		sb.append(image.toString());
+		sb.append(">\n").append("\t").append(properties.toString());		
+		sb.append("\t").append(image.toString());
 
 		sb.append("</imagelayer>\n");
 

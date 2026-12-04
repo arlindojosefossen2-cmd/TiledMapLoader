@@ -48,7 +48,7 @@ public final class TiledObject implements Serializable
 
 		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));
 
-		sb.append(">\n").append(properties.toString());
+		sb.append(">\n").append("\t").append(properties.toString());
 
 		sb.append("</object>\n");
 

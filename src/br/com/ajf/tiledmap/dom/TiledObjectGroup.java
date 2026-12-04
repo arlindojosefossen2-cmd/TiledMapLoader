@@ -106,11 +106,11 @@ public final class TiledObjectGroup implements Serializable
 
 		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));
 
-		sb.append(">\n").append(properties.toString());
+		sb.append(">\n").append("\t").append(properties.toString());
 		
 		for (int i = 0; i < this.objects.size(); i++)
 		{
-			sb.append(this.objects.get(i).toString());
+			sb.append("\t").append(this.objects.get(i).toString());
 		}
 
 		sb.append("</objectgroup>\n");

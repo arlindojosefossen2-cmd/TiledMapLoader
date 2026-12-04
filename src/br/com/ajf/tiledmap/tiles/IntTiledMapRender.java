@@ -5,6 +5,7 @@ import java.io.Serializable;
 import java.util.List;
 
 import br.com.ajf.tiledmap.parser.TiledImageLayerParser;
+import br.com.ajf.tiledmap.utils.TiledObjectTileRect;
 
 /**
  * The Class IntTiledMapRender.
@@ -69,6 +70,12 @@ public final class IntTiledMapRender implements Serializable
 	 */
 	public void update(float delta)
 	{
+		this.imageLayers.forEach(tip ->
+		{
+			tip.setOffsetx(tip.getOffsetx()+tip.getParallaxx()*delta);
+			tip.setOffsety(tip.getOffsety()+tip.getParallaxy()*delta);
+		});
+		
 		this.tiles.stream().filter(tile -> tile instanceof TileAnimated).forEach(tile -> ((TileAnimated) tile).update(
 				delta));
 	}
@@ -82,11 +89,41 @@ public final class IntTiledMapRender implements Serializable
 	 */
 	public void renderImageLayer(Graphics2D g2d,int playerX,int playerY)
 	{
-		this.imageLayers.forEach(tip ->
-		g2d.drawImage(tip.getImage().getImage(), (int) tip.getOffsetx()+playerX,
-				(int) tip.getOffsety()+playerY, null));
+		this.imageLayers.forEach(tilp ->
+		{
+			for (int r = 0; r < tilp.getRepeatx(); r++)
+			{
+				for (int c = 0; c < tilp.getRepeaty(); c++)
+				{
+					g2d.drawImage(tilp.getImage().getImage(),
+							(int)tilp.getOffsetx()+tilp.getImage().getWidth()*c+playerX,
+							(int)tilp.getOffsety()+tilp.getImage().getHeight()*r+playerY, null);
+				}
+			}
+		});
 	}
 
+	/**
+	 * Render object from tile list.
+	 *
+	 * @param g2d the g 2 d
+	 * @param totr the totr
+	 * @param playerX the player X
+	 * @param playerY the player Y
+	 */
+	public void renderObjectFromTileList(Graphics2D g2d,TiledObjectTileRect totr,int playerX,int playerY)
+	{
+		final int index = totr.getGid()-1;
+		
+		if(index < 0 || index >= this.tiles.size())
+		{
+			return;
+		}
+		
+		g2d.drawImage(this.tiles.get(index).getImage(),(int)totr.getxPos()+playerX,
+				(int)totr.getyPos() +playerY, null);
+	}
+	
 	/**
 	 * Render.
 	 *

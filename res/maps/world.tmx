@@ -642,7 +642,7 @@
    </properties>
   </object>
  </objectgroup>
- <imagelayer id="7" name="Nimbus" class="Nimbus">
+ <imagelayer id="7" name="Nimbus" class="Nimbus" repeatx="2" repeaty="2">
   <image source="../imgs/nimbus.png" width="800" height="800"/>
   <properties>
    <property name="layer" type="int" value="2"/>

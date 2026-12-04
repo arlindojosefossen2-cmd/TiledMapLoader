@@ -16,10 +16,13 @@ import br.com.ajf.simplegamelibrary.model.core.Game;
 import br.com.ajf.simplegamelibrary.model.core.IGame;
 import br.com.ajf.simplegamelibrary.model.inputs.GameAction;
 import br.com.ajf.simplegamelibrary.model.scenes.AbstractScene;
+
 import br.com.ajf.tiledmap.dom.EmbebedTiledMapLoader;
 import br.com.ajf.tiledmap.dom.TiledMap;
+
 import br.com.ajf.tiledmap.tiles.ByteTileManager;
 import br.com.ajf.tiledmap.tiles.ByteTiledMapRender;
+
 import br.com.ajf.tiledmap.utils.TiledObjectTileRect;
 import br.com.ajf.tiledmap.utils.TiledPoint;
 import br.com.ajf.tiledmap.utils.TiledRectangle;
@@ -89,7 +92,6 @@ public final class MainGameSceneTest extends AbstractScene
 			transitions = map.getTransitions("Transition", 2f);
 			
 			okees = map.getObjectTileRects("Okee", 2);
-		
 		}
 		catch (SAXException | IOException | ParserConfigurationException e)
 		{

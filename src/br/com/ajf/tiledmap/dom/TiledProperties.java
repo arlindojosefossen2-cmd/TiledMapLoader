@@ -45,7 +45,7 @@ public final class TiledProperties implements Serializable
 		{	
 			for (int i = 0; i < this.properties.size(); i++)
 			{
-				sb.append(this.properties.get(i).toString());
+				sb.append("\t").append(this.properties.get(i).toString());
 			}
 		}
 		

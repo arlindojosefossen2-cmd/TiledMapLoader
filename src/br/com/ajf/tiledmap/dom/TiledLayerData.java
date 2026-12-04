@@ -62,7 +62,7 @@ public final class TiledLayerData implements Serializable
 	@Override
 	public String toString()
 	{
-		return "TiledLayerData [encoding=" + encoding + ",\ndata=" + data + "]\n";
+		return "<data encoding=" + encoding + " >\n" + data + "</data>\n";
 	}
 
 	/**

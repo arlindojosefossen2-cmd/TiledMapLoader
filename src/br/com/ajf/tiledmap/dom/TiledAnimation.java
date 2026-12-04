@@ -42,7 +42,7 @@ public final class TiledAnimation implements Serializable
 
 		sb.append("<animation>\n");
 		
-		frames.forEach(frame -> sb.append(frame.toString()));
+		frames.forEach(frame -> sb.append("\t").append(frame.toString()));
 		
 		sb.append("</animation>\n");
 

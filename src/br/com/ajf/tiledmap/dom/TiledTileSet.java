@@ -55,14 +55,14 @@ public final class TiledTileSet implements Serializable
 
 		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));	
 		
-		sb.append("\n").append(image.toString());
+		sb.append("\n").append("\t").append(image.toString());
 		
 		if(!properties.getProperties().isEmpty())
 		{
-			sb.append(properties.toString());
+			sb.append("\t").append(properties.toString());
 		}
 		
-		tiles.forEach(tile -> sb.append(tile.toString()));
+		tiles.forEach(tile -> sb.append("\t").append(tile.toString()));
 
 		sb.append("</tileset>\n");
 

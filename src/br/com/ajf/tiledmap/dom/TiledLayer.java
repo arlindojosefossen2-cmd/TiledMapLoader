@@ -44,7 +44,19 @@ public final class TiledLayer implements Serializable
 	@Override
 	public String toString()
 	{
-		return "TiledLayer [attributes=" + attributes + ",\ndata=" + data + ",\nproperties=" + properties + "]\n";
+		final StringBuilder sb = new StringBuilder();
+
+		sb.append("<layer ");
+
+		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));
+
+		sb.append(">\n").append("\t").append(properties.toString());
+		
+		sb.append("\n\t").append(data.toString());
+
+		sb.append("</layer>\n");
+
+		return sb.toString();
 	}
 
 	/**

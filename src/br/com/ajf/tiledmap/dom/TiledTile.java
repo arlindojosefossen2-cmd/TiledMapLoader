@@ -62,11 +62,11 @@ public final class TiledTile implements Serializable
 		
 		if(!properties.getProperties().isEmpty())
 		{
-			sb.append(">\n").append(properties.toString());		
+			sb.append(">\n").append("\t").append(properties.toString());		
 		}
 		if(animation != null)
 		{
-			sb.append(animation.toString());
+			sb.append("\t").append(animation.toString());
 		}
 		
 		sb.append("</tile>\n");

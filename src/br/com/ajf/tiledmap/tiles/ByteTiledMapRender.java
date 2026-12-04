@@ -87,9 +87,18 @@ public final class ByteTiledMapRender implements Serializable
 	 */
 	public void renderImageLayer(Graphics2D g2d,int playerX,int playerY)
 	{
-		this.imageLayers.forEach(tip ->
-		g2d.drawImage(tip.getImage().getImage(), (int) tip.getOffsetx()+playerX,
-				(int) tip.getOffsety()+playerY, null));
+		this.imageLayers.forEach(tilp -> 
+		{
+			for (int r = 0; r < tilp.getRepeatx(); r++)
+			{
+				for (int c = 0; c < tilp.getRepeaty(); c++)
+				{
+					g2d.drawImage(tilp.getImage().getImage(),
+							(int)tilp.getOffsetx()+tilp.getImage().getWidth()*c+playerX,
+							(int)tilp.getOffsety()+tilp.getImage().getHeight()*r+playerY, null);
+				}
+			}
+		});
 	}
 	
 	/**
