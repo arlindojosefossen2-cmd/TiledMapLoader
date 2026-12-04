@@ -28,7 +28,6 @@ import br.com.ajf.tiledmap.utils.TiledPoint;
 import br.com.ajf.tiledmap.utils.TiledRectangle;
 import br.com.ajf.tiledmap.utils.TiledTransition;
 
-@SuppressWarnings("serial")
 public final class MainGameSceneTest extends AbstractScene
 {
 	private  final int PLAYERX;
