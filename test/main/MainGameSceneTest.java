@@ -6,6 +6,7 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
+import java.util.List;
 
 import javax.xml.parsers.ParserConfigurationException;
 
@@ -19,6 +20,10 @@ import br.com.ajf.tiledmap.dom.EmbebedTiledMapLoader;
 import br.com.ajf.tiledmap.dom.TiledMap;
 import br.com.ajf.tiledmap.tiles.ByteTileManager;
 import br.com.ajf.tiledmap.tiles.ByteTiledMapRender;
+import br.com.ajf.tiledmap.utils.TiledObjectTileRect;
+import br.com.ajf.tiledmap.utils.TiledPoint;
+import br.com.ajf.tiledmap.utils.TiledRectangle;
+import br.com.ajf.tiledmap.utils.TiledTransition;
 
 @SuppressWarnings("serial")
 public final class MainGameSceneTest extends AbstractScene
@@ -36,6 +41,11 @@ public final class MainGameSceneTest extends AbstractScene
 	GameAction down = new GameAction("down");
 	GameAction left = new GameAction("left");
 	GameAction right = new GameAction("right");
+	
+	private List<TiledPoint> points;
+	private List<TiledRectangle> rects;
+	private List<TiledTransition> transitions;
+	private List<TiledObjectTileRect> okees;
 
 	public MainGameSceneTest(IGame game)
 	{
@@ -72,6 +82,13 @@ public final class MainGameSceneTest extends AbstractScene
 			
 			tiledMapRender = byteTileManager.createTiledMapRender(); 
 			
+			points = map.getPoints("Position", 2f);
+			
+			rects = map.getRects("Rectangle", 2f);
+			
+			transitions = map.getTransitions("Transition", 2f);
+			
+			okees = map.getObjectTileRects("Okee", 2);
 		
 		}
 		catch (SAXException | IOException | ParserConfigurationException e)
@@ -84,11 +101,35 @@ public final class MainGameSceneTest extends AbstractScene
 	public void draw(Graphics2D g2d)
 	{
 		this.tiledMapRender.render(g2d, x, y, PLAYERX, PLAYERY);
-		
 	
 		g2d.setColor(Color.red);
 		g2d.fillRect(rect.x, rect.y, rect.width, rect.height);
 		
+		g2d.setColor(Color.GREEN);
+		if(!points.isEmpty())
+		{
+			points.forEach(p -> p.draw(g2d, -x + PLAYERX, -y + PLAYERY));
+		}
+		
+		g2d.setColor(Color.blue);
+		if(!rects.isEmpty())
+		{
+			rects.forEach(r -> r.draw(g2d, -x + PLAYERX, -y + PLAYERY));
+		}
+		g2d.setColor(Color.YELLOW);
+		if(!transitions.isEmpty())
+		{
+			transitions.forEach(t -> t.draw(g2d, -x + PLAYERX, -y + PLAYERY));
+		}
+		
+		g2d.setColor(Color.BLACK);
+		if(!okees.isEmpty())
+		{
+			okees.forEach(t -> t.draw(g2d, -x + PLAYERX, -y + PLAYERY));
+			okees.forEach(tr -> this.tiledMapRender.renderObjectFromTileList(g2d, tr, -x + PLAYERX, -y + PLAYERY));
+		}
+		
+		this.tiledMapRender.renderImageLayer(g2d,-x+PLAYERX,-y+PLAYERY);
 	}
 
 	@Override

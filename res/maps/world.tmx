@@ -511,74 +511,74 @@
  <objectgroup id="6" name="Transitions" class="Transitions">
   <object id="39" name="Transition" type="Transition" x="441.273" y="90.0606" width="61.0909" height="13.4545">
    <properties>
-    <property name="name" value="transition"/>
+    <property name="layer" type="int" value="0"/>
    </properties>
   </object>
   <object id="40" name="Transition" type="Transition" x="440.242" y="138.727" width="61.0909" height="13.4545">
    <properties>
-    <property name="name" value="transition"/>
+    <property name="layer" type="int" value="1"/>
    </properties>
   </object>
   <object id="41" name="Transition" type="Transition" x="313.871" y="61.3561" width="61.0909" height="13.4545">
    <properties>
-    <property name="name" value="transition"/>
+    <property name="layer" type="int" value="0"/>
    </properties>
   </object>
   <object id="42" name="Transition" type="Transition" x="313.705" y="105.523" width="61.0909" height="13.4545">
    <properties>
-    <property name="name" value="transition"/>
+    <property name="layer" type="int" value="1"/>
    </properties>
   </object>
   <object id="43" name="Transition" type="Transition" x="541.212" y="50.6818" width="137.341" height="18.1818">
    <properties>
-    <property name="name" value="transition"/>
+    <property name="layer" type="int" value="0"/>
    </properties>
   </object>
   <object id="44" name="Transition" type="Transition" x="561.33" y="76.9091" width="93.0077" height="18.1818">
    <properties>
-    <property name="name" value="transition"/>
+    <property name="layer" type="int" value="1"/>
    </properties>
   </object>
   <object id="45" name="Transition" type="Transition" x="542.33" y="153.576" width="20.341" height="19.5151">
    <properties>
-    <property name="name" value="transition"/>
+    <property name="layer" type="int" value="1"/>
    </properties>
   </object>
   <object id="46" name="Transition" type="Transition" x="542.08" y="195.409" width="34.2501" height="18.1818">
    <properties>
-    <property name="name" value="transition"/>
+    <property name="layer" type="int" value="0"/>
    </properties>
   </object>
   <object id="47" name="Transition" type="Transition" x="624.148" y="196.364" width="34.2501" height="18.1818">
    <properties>
-    <property name="name" value="transition"/>
+    <property name="layer" type="int" value="0"/>
    </properties>
   </object>
   <object id="48" name="Transition" type="Transition" x="525.542" y="217.576" width="53.9168" height="18.1818">
    <properties>
-    <property name="name" value="transition"/>
+    <property name="layer" type="int" value="1"/>
    </properties>
   </object>
   <object id="49" name="Transition" type="Transition" x="622.875" y="217.909" width="51.2501" height="18.1818">
    <properties>
-    <property name="name" value="transition"/>
+    <property name="layer" type="int" value="1"/>
    </properties>
   </object>
  </objectgroup>
  <objectgroup id="5" name="Positions" class="Positions">
-  <object id="14" name="Position" type="Position" x="66" y="719.333">
+  <object id="14" name="Position" type="Position" x="134" y="718">
    <properties>
     <property name="name" value="Player"/>
    </properties>
    <point/>
   </object>
-  <object id="15" name="Position" type="Position" x="46.6667" y="625.333">
+  <object id="15" name="Position" type="Position" x="98.6667" y="460">
    <properties>
     <property name="name" value="enemy"/>
    </properties>
    <point/>
   </object>
-  <object id="16" name="Position" type="Position" x="223.333" y="762">
+  <object id="16" name="Position" type="Position" x="318" y="770">
    <properties>
     <property name="name" value="enemy"/>
    </properties>
@@ -596,7 +596,7 @@
    </properties>
    <point/>
   </object>
-  <object id="19" name="Position" type="Position" x="85.3333" y="409.333">
+  <object id="19" name="Position" type="Position" x="86.6666" y="250.666">
    <properties>
     <property name="name" value="entity"/>
    </properties>
@@ -608,19 +608,19 @@
    </properties>
    <point/>
   </object>
-  <object id="21" name="Position" type="Position" x="234.667" y="596">
+  <object id="21" name="Position" type="Position" x="312" y="624">
    <properties>
     <property name="name" value="entity"/>
    </properties>
    <point/>
   </object>
-  <object id="22" name="Position" type="Position" x="298.667" y="164">
+  <object id="22" name="Position" type="Position" x="357.334" y="168">
    <properties>
     <property name="name" value="entity"/>
    </properties>
    <point/>
   </object>
-  <object id="23" x="597.333" y="70.6667">
+  <object id="23" name="Position" type="Position" x="597.333" y="70.6667">
    <properties>
     <property name="name" value="entity"/>
    </properties>

@@ -27,7 +27,7 @@ public final class TiledImageParser implements Serializable
 	private static final long serialVersionUID = 2641669239959698761L;
 	
 	/** The image. */
-	private final Image image;
+	private Image image;
 
 	/**
 	 * Instantiates a new tiled image parser.

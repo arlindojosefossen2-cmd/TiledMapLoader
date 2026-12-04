@@ -1,5 +1,6 @@
 package br.com.ajf.tiledmap.utils;
 
+import java.awt.Graphics2D;
 import java.util.Objects;
 
 /**
@@ -44,6 +45,22 @@ public final class TiledTransition extends TiledRectangle
 		this.layer = layer;
 	}
 
+	/**
+	 * Draw.
+	 *
+	 * @param g2d the g 2 d
+	 * @param playerX the player X
+	 * @param playerY the player Y
+	 */
+	public void draw(Graphics2D g2d,int playerX,int playerY)
+	{
+		g2d.setFont(g2d.getFont().deriveFont(16));
+		g2d.drawString(String .format("%s(x= %s ,y= %s, width= %s, height= %s,layer= %s)", 
+				getName(),  getxPos(), getyPos(),getWidth(),getHeight(),getLayer())
+				,(int)getxPos()-4+playerX,(int)getyPos()-4+playerY);
+		g2d.drawRect((int)getxPos()+playerX,  (int)getyPos()+playerY, (int)getWidth(),(int)getHeight());
+	}
+	
 	/**
 	 * To string.
 	 *

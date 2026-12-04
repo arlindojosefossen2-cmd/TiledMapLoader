@@ -7,6 +7,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import br.com.ajf.tiledmap.parser.TiledObjectParser;
+import br.com.ajf.tiledmap.utils.TiledObjectTileRect;
+import br.com.ajf.tiledmap.utils.TiledPoint;
+import br.com.ajf.tiledmap.utils.TiledRectangle;
+import br.com.ajf.tiledmap.utils.TiledTransition;
+
 /**
  * The Class TiledObjectGroup.
  * 
@@ -36,6 +42,54 @@ public final class TiledObjectGroup implements Serializable
 	public TiledObjectGroup()
 	{
 
+	}
+	
+	/**
+	 * Gets the object tile rects.
+	 *
+	 * @param name the name
+	 * @param scale the scale
+	 * @return the rects
+	 */
+	public List<TiledObjectTileRect> getObjectTileRects(String name,float scale)
+	{
+		return new TiledObjectParser().parseToTiledObjectTileRect(objects, name, scale);
+	}
+	
+	/**
+	 * Gets the transitions.
+	 *
+	 * @param name the name
+	 * @param scale the scale
+	 * @return the rects
+	 */
+	public List<TiledTransition> getTransitions(String name,float scale)
+	{
+		return new TiledObjectParser().parseToTiledTransition(objects, name, scale);
+	}
+	
+	/**
+	 * Gets the rects.
+	 *
+	 * @param name the name
+	 * @param scale the scale
+	 * @return the rects
+	 */
+	public List<TiledRectangle> getRects(String name,float scale)
+	{
+		return new TiledObjectParser().parseToTiledRectangle(objects, name, scale);
+	}
+	
+	/**
+	 * Gets the points.
+	 *
+	 * @param name the name
+	 * @param scale the scale
+	 * @return the points
+	 */
+	public List<TiledPoint> getPoints(String name, float scale)
+	{
+		return new TiledObjectParser().parseToTiledPoint(objects, name, scale);
 	}
 	
 	/**

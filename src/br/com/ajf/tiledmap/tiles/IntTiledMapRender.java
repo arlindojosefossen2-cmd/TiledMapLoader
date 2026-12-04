@@ -72,6 +72,20 @@ public final class IntTiledMapRender implements Serializable
 		this.tiles.stream().filter(tile -> tile instanceof TileAnimated).forEach(tile -> ((TileAnimated) tile).update(
 				delta));
 	}
+	
+	/**
+	 * Render image layer.
+	 *
+	 * @param g2d the g 2 d
+	 * @param playerX the player X
+	 * @param playerY the player Y
+	 */
+	public void renderImageLayer(Graphics2D g2d,int playerX,int playerY)
+	{
+		this.imageLayers.forEach(tip ->
+		g2d.drawImage(tip.getImage().getImage(), (int) tip.getOffsetx()+playerX,
+				(int) tip.getOffsety()+playerY, null));
+	}
 
 	/**
 	 * Render.

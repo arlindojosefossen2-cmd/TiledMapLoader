@@ -1,5 +1,6 @@
 package br.com.ajf.tiledmap.utils;
 
+import java.awt.Graphics2D;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -55,6 +56,20 @@ public class TiledPoint implements Serializable
 		this.yPos = yPos;
 		this.name = name;
 		this.type = type;
+	}
+	
+	/**
+	 * Draw.
+	 *
+	 * @param g2d the g 2 d
+	 * @param playerX the player X
+	 * @param playerY the player Y
+	 */
+	public void draw(Graphics2D g2d,int playerX,int playerY)
+	{
+		g2d.setFont(g2d.getFont().deriveFont(16));
+		g2d.drawString(String .format("%s(x= %s ,y= %s)", name,  xPos, yPos),(int)getxPos()-4+playerX,(int)getyPos()-4+playerY);
+		g2d.drawRect((int)getxPos()+playerX,  (int)getyPos()+playerY, 4,4);
 	}
 
 	/**

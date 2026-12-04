@@ -6,6 +6,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import br.com.ajf.tiledmap.utils.TiledObjectTileRect;
+import br.com.ajf.tiledmap.utils.TiledPoint;
+import br.com.ajf.tiledmap.utils.TiledRectangle;
+import br.com.ajf.tiledmap.utils.TiledTransition;
+
 /**
  * The Class TiledMap.
  * 
@@ -46,6 +51,66 @@ public final class TiledMap implements Serializable
 	TiledMap()
 	{
 
+	}
+	
+	/**
+	 * Gets the object tile rects.
+	 *
+	 * @param name the name
+	 * @param scale the scale
+	 * @return the transitions
+	 */
+	public List<TiledObjectTileRect> getObjectTileRects(String name,float scale)
+	{
+		final List<TiledObjectTileRect> points = new ArrayList<>();
+		
+		this.groups.stream().map(group -> group.getObjectTileRects(name, scale)).filter(ps -> !ps.isEmpty()).forEach(points::addAll);
+		return points;
+	}
+	
+	/**
+	 * Gets the transitions.
+	 *
+	 * @param name the name
+	 * @param scale the scale
+	 * @return the transitions
+	 */
+	public List<TiledTransition> getTransitions(String name,float scale)
+	{
+		final List<TiledTransition> points = new ArrayList<>();
+		
+		this.groups.stream().map(group -> group.getTransitions(name, scale)).filter(ps -> !ps.isEmpty()).forEach(points::addAll);
+		return points;
+	}
+	
+	/**
+	 * Gets the rects.
+	 *
+	 * @param name the name
+	 * @param scale the scale
+	 * @return the rects
+	 */
+	public List<TiledRectangle> getRects(String name,float scale)
+	{
+		final List<TiledRectangle> points = new ArrayList<>();
+		
+		this.groups.stream().map(group -> group.getRects(name, scale)).filter(ps -> !ps.isEmpty()).forEach(points::addAll);
+		return points;
+	}
+	
+	/**
+	 * Gets the points.
+	 *
+	 * @param name the name
+	 * @param scale the scale
+	 * @return the points
+	 */
+	public List<TiledPoint> getPoints(String name,float scale)
+	{
+		final List<TiledPoint> points = new ArrayList<>();
+		
+		this.groups.stream().map(group -> group.getPoints(name, scale)).filter(ps -> !ps.isEmpty()).forEach(points::addAll);
+		return points;
 	}
 
 	/**

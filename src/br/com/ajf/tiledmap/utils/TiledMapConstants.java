@@ -90,6 +90,12 @@ public final class TiledMapConstants implements Serializable
 	/** The Constant DURATION. */
 	public static final String DURATION = "duration";
 	
+	/** The Constant X_POS. */
+	public static final String X_POS = "x";
+	
+	/** The Constant Y_POS. */
+	public static final String Y_POS = "y";
+	
 	/**
 	 * Instantiates a new tiled map constants.
 	 */

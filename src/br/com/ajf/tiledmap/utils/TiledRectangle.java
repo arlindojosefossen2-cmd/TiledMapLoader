@@ -1,5 +1,6 @@
 package br.com.ajf.tiledmap.utils;
 
+import java.awt.Graphics2D;
 import java.util.Objects;
 
 /**
@@ -46,7 +47,28 @@ public class TiledRectangle extends TiledPoint
 		this.width = width;
 		this.height = height;
 	}
+	
+	/**
+	 * Draw.
+	 *
+	 * @param g2d the g 2 d
+	 * @param playerX the player X
+	 * @param playerY the player Y
+	 */
+	public void draw(Graphics2D g2d,int playerX,int playerY)
+	{
+		g2d.setFont(g2d.getFont().deriveFont(16));
+		g2d.drawString(String .format("%s(x= %s ,y= %s, width= %s, height= %s)", 
+				getName(),  getxPos(), getyPos(),getWidth(),getHeight())
+				,(int)getxPos()-4+playerX,(int)getyPos()-4+playerY);
+		g2d.drawRect((int)getxPos()+playerX,  (int)getyPos()+playerY, (int)getWidth(),(int)getHeight());
+	}
 
+	/**
+	 * To string.
+	 *
+	 * @return the string
+	 */
 	@Override
 	public String toString()
 	{
@@ -55,6 +77,11 @@ public class TiledRectangle extends TiledPoint
 				+ getyPos() + ", getName()=" + getName() + ", getType()=" + getType() + "]";
 	}
 
+	/**
+	 * Hash code.
+	 *
+	 * @return the int
+	 */
 	@Override
 	public int hashCode()
 	{
