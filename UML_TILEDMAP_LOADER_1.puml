@@ -1,0 +1,767 @@
+@startuml
+class br.com.ajf.tiledmap.parser.TiledObjectParser {
+- {static} long serialVersionUID
++ <<Create>> TiledObjectParser()
++ List<TiledObjectTileRect> parseToTiledObjectTileRect(List<TiledObject>,String,float)
++ List<TiledTransition> parseToTiledTransition(List<TiledObject>,String,float)
++ List<TiledRectangle> parseToTiledRectangle(List<TiledObject>,String,float)
++ List<TiledPoint> parseToTiledPoint(List<TiledObject>,String,float)
+}
+
+
+class br.com.ajf.tiledmap.utils.TiledTransition {
+- {static} long serialVersionUID
+- int layer
++ <<Create>> TiledTransition()
++ <<Create>> TiledTransition(int,float,float,float,float,String,String,int)
++ void draw(Graphics2D,int,int)
++ String toString()
++ int hashCode()
++ int getLayer()
++ void setLayer(int)
+}
+
+
+class br.com.ajf.tiledmap.parser.TiledImageLayerParser {
+- {static} long serialVersionUID
+- TiledImageParser image
+- int id
+- float offsetx
+- float offsety
+- float parallaxx
+- float parallaxy
+- float repeatx
+- float repeaty
+- String name
++ <<Create>> TiledImageLayerParser(TiledImageLayer)
++ String toString()
++ int hashCode()
++ void setOffsetx(float)
++ void setOffsety(float)
++ void setParallaxx(float)
++ void setParallaxy(float)
++ void setRepeatx(float)
++ void setRepeaty(float)
++ void setName(String)
++ TiledImageParser getImage()
++ int getId()
++ float getOffsetx()
++ float getOffsety()
++ float getParallaxx()
++ float getParallaxy()
++ float getRepeatx()
++ float getRepeaty()
++ String getName()
+}
+
+
+class br.com.ajf.tiledmap.tiles.ByteTileManager {
+- {static} long serialVersionUID
+- List<ITile> tiles
+- List<byte[][]> datas
+- List<TiledImageLayerParser> imageLayers
++ <<Create>> ByteTileManager(TiledMap)
++ <<Create>> ByteTileManager(TiledMap,float)
++ <<Create>> ByteTileManager(List<TiledTileSet>,List<TiledLayer>)
++ <<Create>> ByteTileManager(List<TiledTileSet>,List<TiledLayer>,float)
++ <<Create>> ByteTileManager(List<TiledTileSet>,List<TiledLayer>,List<TiledImageLayer>)
++ <<Create>> ByteTileManager(List<TiledTileSet>,List<TiledLayer>,List<TiledImageLayer>,float)
++ String toString()
++ int hashCode()
++ List<TiledImageLayerParser> getImageLayers()
++ List<ITile> getTiles()
++ List<byte[][]> getDatas()
++ ByteTiledMapRender createTiledMapRender()
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledTile {
+- {static} long serialVersionUID
+- Map<String,String> attributes
+- TiledProperties properties
+- TiledAnimation animation
++ <<Create>> TiledTile()
++ <<Create>> TiledTile(TiledAnimation)
++ String toString()
++ int hashCode()
++ String getAttribute(String)
++ void removeProperty(int)
++ void removeProperty(TiledProperty)
++ void removeAttribute(String)
++ void addProperty(TiledProperty)
++ void putAttribute(String,String)
++ void addAnimation(TiledAnimation)
++ Map<String,String> getAttributes()
++ TiledProperties getProperties()
++ TiledAnimation getAnimation()
+}
+
+
+interface br.com.ajf.tiledmap.tiles.ITile {
+~ int getId()
+~ boolean isSolid()
+~ Image getImage()
+}
+
+class br.com.ajf.tiledmap.dom.TiledLayerData {
+- {static} long serialVersionUID
+- String encoding
+- String data
++ <<Create>> TiledLayerData()
++ <<Create>> TiledLayerData(String,String)
++ int hashCode()
++ String toString()
++ String getEncoding()
++ void setEncoding(String)
++ String getData()
++ void setData(String)
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledAnimation {
+- {static} long serialVersionUID
+- List<TiledFrame> frames
++ <<Create>> TiledAnimation()
++ String toString()
++ int hashCode()
++ void removeFrame(int)
++ void removeFrame(TiledFrame)
++ void addFrame(TiledFrame)
++ List<TiledFrame> getFrames()
+}
+
+
+class br.com.ajf.tiledmap.parser.TiledLayerDataParser {
+- {static} long serialVersionUID
++ <<Create>> TiledLayerDataParser()
++ int[][] parseDataToIntDoubleArray(TiledLayer)
++ short[][] parseDataToShortDoubleArray(TiledLayer)
++ byte[][] parseDataToByteDoubleArray(TiledLayer)
+}
+
+
+class br.com.ajf.tiledmap.dom.EmbebedTiledMapLoader {
+- {static} long serialVersionUID
++ <<Create>> EmbebedTiledMapLoader()
+- Element getElementRoot(String)
++ TiledMap load(String)
++ TiledMap load(Class<TiledMap>,String)
+- void getTileSets(TiledMap,NodeList,int)
+- TiledProperty getProperty(Element)
+- void getLayers(TiledMap,NodeList,int)
+- void getImageLayers(TiledMap,NodeList,int)
+- void getObjectGroups(TiledMap,NodeList,int)
+- void getMapProperties(TiledMap,NodeList,int)
+- void getMapAttributes(TiledMap,Element)
+- TiledItem getItem(Element)
+}
+
+
+class br.com.ajf.tiledmap.utils.TiledObjectTileRect {
+- {static} long serialVersionUID
+- int gid
++ <<Create>> TiledObjectTileRect()
++ <<Create>> TiledObjectTileRect(int,float,float,float,float,String,String,int)
++ void draw(Graphics2D,int,int)
++ int hashCode()
++ String toString()
++ int getGid()
++ void setGid(int)
+}
+
+
+class br.com.ajf.tiledmap.utils.TiledMapConstants {
+- {static} long serialVersionUID
++ {static} String OBJECT
++ {static} String TYPE
++ {static} String VALUE
++ {static} String NAME
++ {static} String IMAGE
++ {static} String ITEM
++ {static} String PROPERTY
++ {static} String TILESET
++ {static} String LAYER
++ {static} String IMAGELAYER
++ {static} String OBJECTGROUP
++ {static} String PROPERTIES
++ {static} String DATA
++ {static} String TILE
++ {static} String ANIMATION
++ {static} String FRAME
++ {static} String ENCODING
++ {static} String TILE_WIDTH
++ {static} String TILE_HEIGHT
++ {static} String TILE_ID
++ {static} String SOURCE
++ {static} String WIDTH
++ {static} String HEIGHT
++ {static} String TILE_FRAME_ID
++ {static} String DURATION
++ {static} String X_POS
++ {static} String Y_POS
+- <<Create>> TiledMapConstants()
+}
+
+
+class br.com.ajf.tiledmap.tiles.ShortTileManager {
+- {static} long serialVersionUID
+- List<ITile> tiles
+- List<short[][]> datas
+- List<TiledImageLayerParser> imageLayers
++ <<Create>> ShortTileManager(TiledMap)
++ <<Create>> ShortTileManager(TiledMap,float)
++ <<Create>> ShortTileManager(List<TiledTileSet>,List<TiledLayer>)
++ <<Create>> ShortTileManager(List<TiledTileSet>,List<TiledLayer>,float)
++ <<Create>> ShortTileManager(List<TiledTileSet>,List<TiledLayer>,List<TiledImageLayer>)
++ <<Create>> ShortTileManager(List<TiledTileSet>,List<TiledLayer>,List<TiledImageLayer>,float)
++ String toString()
++ int hashCode()
++ List<TiledImageLayerParser> getImageLayers()
++ List<ITile> getTiles()
++ List<short[][]> getDatas()
++ ShortTiledMapRender createTiledMapRender()
+}
+
+
+class br.com.ajf.tiledmap.tiles.IntTiledMapRender {
+- {static} long serialVersionUID
+- List<ITile> tiles
+- List<int[][]> datas
+- List<TiledImageLayerParser> imageLayers
+- int tileWidth
+- int tileHeight
+~ <<Create>> IntTiledMapRender(IntTileManager)
+~ <<Create>> IntTiledMapRender(List<ITile>,List<int[][]>,List<TiledImageLayerParser>)
++ void update(float)
++ void renderImageLayer(Graphics2D,int,int)
++ void renderObjectFromTileList(Graphics2D,TiledObjectTileRect,int,int)
++ void render(Graphics2D,int,int,int,int)
++ void render(Graphics2D,int,int,int,int,int[])
++ void render(Graphics2D,int,int,int,int,int)
+- boolean isPlayerOnScreen(int,int,int,int,int,int)
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledObjectGroup {
+- {static} long serialVersionUID
+- Map<String,String> attributes
+- TiledProperties properties
+- List<TiledObject> objects
++ <<Create>> TiledObjectGroup()
++ List<TiledObjectTileRect> getObjectTileRects(String,float)
++ List<TiledTransition> getTransitions(String,float)
++ List<TiledRectangle> getRects(String,float)
++ List<TiledPoint> getPoints(String,float)
++ String toString()
++ int hashCode()
++ TiledObject getObject(int)
++ TiledProperty getProperty(int)
++ TiledProperty getObjectPropertyByValue(String)
++ List<TiledProperty> getObjectPropertiesByValue(String)
++ List<TiledObject> getObjectByPropertyValue(String)
++ TiledProperty getObjectPropertyByType(String)
++ List<TiledProperty> getObjectPropertiesByType(String)
++ List<TiledObject> getObjectByPropertyType(String)
++ TiledProperty getObjectProperty(String)
++ List<TiledProperty> getObjectProperties(String)
++ List<TiledObject> getObjectBy(String)
++ List<TiledProperty> getProperties(String)
++ List<TiledProperty> getPropertiesByType(String)
++ List<TiledProperty> getPropertiesByValue(String)
++ TiledProperty getProperty(String)
++ TiledProperty getPropertyByType(String)
++ TiledProperty getPropertyByValue(String)
++ String getAttributeByName(String)
++ void addProperty(TiledProperty)
++ void addObject(TiledObject)
++ void removeObject(int)
++ void removeObject(TiledObject)
++ void putAttribute(String,String)
++ void removeAttribute(String)
++ void removeProperty(int)
++ void removeProperty(TiledProperty)
++ Map<String,String> getAttributes()
++ List<TiledObject> getObjects()
++ TiledProperties getProperties()
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledTileSet {
+- {static} long serialVersionUID
+- Map<String,String> attributes
+- TiledProperties properties
+- TiledImage image
+- List<TiledTile> tiles
++ <<Create>> TiledTileSet()
++ String toString()
++ String getAttribute(String)
++ int hashCode()
++ void addProperty(TiledProperty)
++ void removeProperty(int)
++ void removeProperty(TiledProperty)
++ void removeTile(int)
++ void removeTile(TiledTile)
++ void addTile(TiledTile)
++ void removeAttribute(String)
++ void addTiledImage(TiledImage)
++ void putAttribute(String,String)
++ Map<String,String> getAttributes()
++ TiledImage getImage()
++ List<TiledTile> getTiles()
++ TiledProperties getProperties()
+}
+
+
+class br.com.ajf.tiledmap.tiles.TileAnimated {
+- {static} long serialVersionUID
+- int id
+- boolean solid
+- TileAnimation animation
++ <<Create>> TileAnimated(int,boolean)
++ void update(float)
++ TileAnimated addFrame(Image,float)
++ int getId()
++ boolean isSolid()
++ Image getImage()
+}
+
+
+class br.com.ajf.tiledmap.utils.TiledMapObjectWriter {
+- {static} long serialVersionUID
++ <<Create>> TiledMapObjectWriter()
++ boolean writer(TiledMap,String)
+}
+
+
+class br.com.ajf.tiledmap.utils.TiledImageUtils {
+- {static} long serialVersionUID
+- <<Create>> TiledImageUtils()
++ {static} Image loadImage(String)
++ {static} Image[] cropImage(Image,int,int)
++ {static} BufferedImage loadBufferedImage(String)
++ {static} BufferedImage scaleBufferedImage(BufferedImage,float)
++ {static} BufferedImage scaleBufferedImage(BufferedImage,int,int)
+- {static} BufferedImage scaledImageDown(BufferedImage,int,int,int,int)
+- {static} BufferedImage scaledImageUp(BufferedImage,int,int)
++ {static} BufferedImage[] cropBufferedImage(BufferedImage,int,int)
+}
+
+
+class br.com.ajf.tiledmap.utils.FrameAnimation {
+- {static} long serialVersionUID
++ float endTime
++ Image image
++ <<Create>> FrameAnimation(Image,float)
+}
+
+
+class br.com.ajf.tiledmap.tiles.ByteTiledMapRender {
+- {static} long serialVersionUID
+- List<ITile> tiles
+- List<byte[][]> datas
+- List<TiledImageLayerParser> imageLayers
+- int tileWidth
+- int tileHeight
+~ <<Create>> ByteTiledMapRender(ByteTileManager)
+~ <<Create>> ByteTiledMapRender(List<ITile>,List<byte[][]>,List<TiledImageLayerParser>)
++ void update(float)
++ void renderImageLayer(Graphics2D,int,int)
++ void renderObjectFromTileList(Graphics2D,TiledObjectTileRect,int,int)
++ void render(Graphics2D,int,int,int,int)
++ void render(Graphics2D,int,int,int,int,int[])
++ void render(Graphics2D,int,int,int,int,int)
+- boolean isPlayerOnScreen(int,int,int,int,int,int)
+}
+
+
+class br.com.ajf.tiledmap.utils.TiledPoint {
+- {static} long serialVersionUID
+- int id
+- float xPos
+- float yPos
+- String name
+- String type
++ <<Create>> TiledPoint()
++ <<Create>> TiledPoint(int,float,float,String,String)
++ void draw(Graphics2D,int,int)
++ String toString()
++ int hashCode()
++ int getId()
++ void setId(int)
++ float getxPos()
++ void setxPos(float)
++ float getyPos()
++ void setyPos(float)
++ String getName()
++ void setName(String)
++ String getType()
++ void setType(String)
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledMap {
+- {static} long serialVersionUID
+- Map<String,String> attributes
+- TiledProperties properties
+- List<TiledObjectGroup> groups
+- List<TiledImageLayer> imagelayers
+- List<TiledLayer> layers
+- List<TiledTileSet> tilesets
+~ <<Create>> TiledMap()
++ List<TiledObjectTileRect> getObjectTileRects(String,float)
++ List<TiledTransition> getTransitions(String,float)
++ List<TiledRectangle> getRects(String,float)
++ List<TiledPoint> getPoints(String,float)
++ void addTileSet(TiledTileSet)
++ void removeTileSet(int)
++ void removeTileSet(TiledTileSet)
++ void addLayer(TiledLayer)
++ void removeLayer(int)
++ void removeLayer(TiledLayer)
++ void addImageLayer(TiledImageLayer)
++ void removeImageLayer(int)
++ void removeImageLayer(TiledImageLayer)
++ void addObjectGroup(TiledObjectGroup)
++ void removeObjectGroup(int)
++ void removeObjectGroup(TiledObjectGroup)
++ void addProperties(TiledProperty)
++ void removeProperties(int)
++ void removeProperties(TiledProperty)
++ void putAttribute(String,String)
++ void removeAttribute(String)
++ String toString()
++ String getAttribute(String)
++ Map<String,String> getAttributes()
++ List<TiledImageLayer> getImagelayers()
++ List<TiledLayer> getLayers()
++ List<TiledTileSet> getTilesets()
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledProperty {
+- {static} long serialVersionUID
+- String name
+- String type
+- String value
+- List<TiledItem> itens
++ <<Create>> TiledProperty()
++ <<Create>> TiledProperty(String,String,String)
++ String toString()
++ TiledItem getItemByIndex(int)
++ List<TiledItem> getItensByTypeAndValue(String,String)
++ List<TiledItem> getItensByValue(String)
++ List<TiledItem> getItensByType(String)
++ int hashCode()
++ void addItem(TiledItem)
++ void removeItem(int)
++ void removeItem(TiledItem)
++ List<TiledItem> getItens()
++ String getName()
++ void setName(String)
++ String getType()
++ void setType(String)
++ String getValue()
++ void setValue(String)
+}
+
+
+class br.com.ajf.tiledmap.utils.TiledMapObjectReader {
+- {static} long serialVersionUID
++ <<Create>> TiledMapObjectReader()
++ TiledMap reader(String)
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledObject {
+- {static} long serialVersionUID
+- Map<String,String> attributes
+- TiledProperties properties
++ <<Create>> TiledObject()
++ String toString()
++ int hashCode()
++ List<TiledProperty> getProperties(String)
++ List<TiledProperty> getPropertiesByType(String)
++ List<TiledProperty> getPropertiesByValue(String)
++ TiledProperty getProperty(String)
++ TiledProperty getPropertyByType(String)
++ TiledProperty getPropertyByValue(String)
++ String getAttributeByName(String)
++ void removeProperty(int)
++ void removeProperty(TiledProperty)
++ void removeAttribute(String)
++ void addProperty(TiledProperty)
++ void putAttribute(String,String)
++ Map<String,String> getAttributes()
++ TiledProperties getProperties()
+}
+
+
+class br.com.ajf.tiledmap.parser.TiledImageParser {
+- {static} long serialVersionUID
+- Image image
++ <<Create>> TiledImageParser(TiledImage)
++ <<Create>> TiledImageParser(TiledTileSet)
++ <<Create>> TiledImageParser(TiledImageLayer)
++ String toString()
++ int hashCode()
++ Image getImage()
++ int getWidth()
++ int getHeight()
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledFrame {
+- {static} long serialVersionUID
+- String tileid
+- String duration
++ <<Create>> TiledFrame()
++ <<Create>> TiledFrame(String,String)
++ String toString()
++ int hashCode()
++ String getTileid()
++ void setTileid(String)
++ String getDuration()
++ void setDuration(String)
+}
+
+
+class br.com.ajf.tiledmap.tiles.Tile {
+- {static} long serialVersionUID
+- int id
+- boolean solid
+- Image image
++ <<Create>> Tile(int,boolean,Image)
++ int getId()
++ boolean isSolid()
++ Image getImage()
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledProperties {
+- {static} long serialVersionUID
+- List<TiledProperty> properties
++ <<Create>> TiledProperties()
++ String toString()
++ void add(TiledProperty)
++ void remove(TiledProperty)
++ void remove(int)
++ TiledProperty getProperty(String)
++ List<TiledProperty> getProperties(String)
++ TiledProperty getPropertyByType(String)
++ List<TiledProperty> getPropertiesByType(String)
++ TiledProperty getPropertyByValue(String)
++ List<TiledProperty> getPropertiesByValue(String)
++ List<TiledProperty> getProperties()
++ TiledProperty getProperty(int)
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledItem {
+- {static} long serialVersionUID
+- String type
+- String value
+- List<TiledItem> itens
++ <<Create>> TiledItem()
++ <<Create>> TiledItem(String,String)
++ String toString()
++ TiledItem getItem(int)
++ boolean equals(String,String)
++ boolean equalsValue(String)
++ boolean equalsType(String)
++ int hashCode()
++ void addItem(TiledItem)
++ void removeItem(int)
++ void removeItem(TiledItem)
++ List<TiledItem> getItens()
++ String getType()
++ void setType(String)
++ String getValue()
++ void setValue(String)
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledImageLayer {
+- {static} long serialVersionUID
+- TiledImage image
+- Map<String,String> attributes
+- TiledProperties properties
++ <<Create>> TiledImageLayer()
++ String toString()
++ String getAttributeByName(String)
++ List<TiledProperty> getProperties(String)
++ List<TiledProperty> getPropertiesByType(String)
++ List<TiledProperty> getPropertiesByValue(String)
++ TiledProperty getProperty(String)
++ TiledProperty getPropertyByType(String)
++ TiledProperty getPropertyByValue(String)
++ void removeProperty(int)
++ void removeProperty(TiledProperty)
++ void removeAttribute(String)
++ void addTiledImage(TiledImage)
++ void addProperty(TiledProperty)
++ void putAttribute(String,String)
++ Map<String,String> getAttributes()
++ TiledProperties getProperties()
++ TiledImage getImage()
+}
+
+
+class br.com.ajf.tiledmap.utils.TileAnimation {
+- {static} long serialVersionUID
+- List<FrameAnimation> frames
+- int currentFrameIndex
+- float animeTime
+- float totalDuration
++ <<Create>> TileAnimation()
++ void update(float)
+- FrameAnimation getFrame(int)
++ Image getImage()
++ void addFrame(Image,float)
++ int getWidth()
++ int getHeight()
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledLayer {
+- {static} long serialVersionUID
+- Map<String,String> attributes
+- TiledLayerData data
+- TiledProperties properties
++ <<Create>> TiledLayer()
++ String toString()
++ int hashCode()
++ void addData(TiledLayerData)
++ void addProperty(TiledProperty)
++ void removeproperty(int)
++ void removeproperty(TiledProperty)
++ void putAttribute(String,String)
++ void removeAttribute(String)
++ TiledLayerData getData()
++ String getAttribute(String)
++ Map<String,String> getAttributes()
++ TiledProperties getProperties()
+}
+
+
+class br.com.ajf.tiledmap.dom.TiledImage {
+- {static} long serialVersionUID
+- Map<String,String> attributes
++ <<Create>> TiledImage()
++ String toString()
++ String getAttributeByName(String)
++ int hashCode()
++ void putAttribute(String,String)
++ void removeAttribute(String)
++ Map<String,String> getAttributes()
+}
+
+
+class br.com.ajf.tiledmap.tiles.ShortTiledMapRender {
+- {static} long serialVersionUID
+- List<ITile> tiles
+- List<short[][]> datas
+- List<TiledImageLayerParser> imageLayers
+- int tileWidth
+- int tileHeight
+~ <<Create>> ShortTiledMapRender(ShortTileManager)
+~ <<Create>> ShortTiledMapRender(List<ITile>,List<short[][]>,List<TiledImageLayerParser>)
++ void update(float)
++ void renderImageLayer(Graphics2D,int,int)
++ void renderObjectFromTileList(Graphics2D,TiledObjectTileRect,int,int)
++ void render(Graphics2D,int,int,int,int)
++ void render(Graphics2D,int,int,int,int,int[])
++ void render(Graphics2D,int,int,int,int,int)
+- boolean isPlayerOnScreen(int,int,int,int,int,int)
+}
+
+
+class br.com.ajf.tiledmap.utils.TiledRectangle {
+- {static} long serialVersionUID
+- float width
+- float height
++ <<Create>> TiledRectangle()
++ <<Create>> TiledRectangle(int,float,float,float,float,String,String)
++ void draw(Graphics2D,int,int)
++ String toString()
++ int hashCode()
++ float getHeight()
++ void setHeight(float)
++ float getWidth()
++ void setWidth(float)
+}
+
+
+class br.com.ajf.tiledmap.parser.TiledTileSetParser {
+- {static} float MIN_SCALE_1F
+- {static} long serialVersionUID
+- List<ITile> tiles
++ <<Create>> TiledTileSetParser(TiledTileSet)
++ <<Create>> TiledTileSetParser(TiledTileSet,float)
++ String toString()
++ int hashCode()
++ List<ITile> getTiles()
+}
+
+
+class br.com.ajf.tiledmap.tiles.IntTileManager {
+- {static} long serialVersionUID
+- List<ITile> tiles
+- List<int[][]> datas
+- List<TiledImageLayerParser> imageLayers
++ <<Create>> IntTileManager(TiledMap)
++ <<Create>> IntTileManager(TiledMap,float)
++ <<Create>> IntTileManager(List<TiledTileSet>,List<TiledLayer>)
++ <<Create>> IntTileManager(List<TiledTileSet>,List<TiledLayer>,float)
++ <<Create>> IntTileManager(List<TiledTileSet>,List<TiledLayer>,List<TiledImageLayer>)
++ <<Create>> IntTileManager(List<TiledTileSet>,List<TiledLayer>,List<TiledImageLayer>,float)
++ String toString()
++ int hashCode()
++ List<TiledImageLayerParser> getImageLayers()
++ List<ITile> getTiles()
++ List<int[][]> getDatas()
++ IntTiledMapRender createTiledMapRender()
+}
+
+
+
+
+java.io.Serializable <|.. br.com.ajf.tiledmap.parser.TiledObjectParser
+br.com.ajf.tiledmap.utils.TiledRectangle <|-- br.com.ajf.tiledmap.utils.TiledTransition
+java.io.Serializable <|.. br.com.ajf.tiledmap.parser.TiledImageLayerParser
+java.io.Serializable <|.. br.com.ajf.tiledmap.tiles.ByteTileManager
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledTile
+java.io.Serializable <|-- br.com.ajf.tiledmap.tiles.ITile
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledLayerData
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledAnimation
+java.io.Serializable <|.. br.com.ajf.tiledmap.parser.TiledLayerDataParser
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.EmbebedTiledMapLoader
+br.com.ajf.tiledmap.utils.TiledRectangle <|-- br.com.ajf.tiledmap.utils.TiledObjectTileRect
+java.io.Serializable <|.. br.com.ajf.tiledmap.utils.TiledMapConstants
+java.io.Serializable <|.. br.com.ajf.tiledmap.tiles.ShortTileManager
+java.io.Serializable <|.. br.com.ajf.tiledmap.tiles.IntTiledMapRender
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledObjectGroup
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledTileSet
+br.com.ajf.tiledmap.tiles.ITile <|.. br.com.ajf.tiledmap.tiles.TileAnimated
+java.io.Serializable <|.. br.com.ajf.tiledmap.utils.TiledMapObjectWriter
+java.io.Serializable <|.. br.com.ajf.tiledmap.utils.TiledImageUtils
+java.io.Serializable <|.. br.com.ajf.tiledmap.utils.FrameAnimation
+java.io.Serializable <|.. br.com.ajf.tiledmap.tiles.ByteTiledMapRender
+java.io.Serializable <|.. br.com.ajf.tiledmap.utils.TiledPoint
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledMap
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledProperty
+java.io.Serializable <|.. br.com.ajf.tiledmap.utils.TiledMapObjectReader
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledObject
+java.io.Serializable <|.. br.com.ajf.tiledmap.parser.TiledImageParser
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledFrame
+br.com.ajf.tiledmap.tiles.ITile <|.. br.com.ajf.tiledmap.tiles.Tile
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledProperties
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledItem
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledImageLayer
+java.io.Serializable <|.. br.com.ajf.tiledmap.utils.TileAnimation
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledLayer
+java.io.Serializable <|.. br.com.ajf.tiledmap.dom.TiledImage
+java.io.Serializable <|.. br.com.ajf.tiledmap.tiles.ShortTiledMapRender
+br.com.ajf.tiledmap.utils.TiledPoint <|-- br.com.ajf.tiledmap.utils.TiledRectangle
+java.io.Serializable <|.. br.com.ajf.tiledmap.parser.TiledTileSetParser
+java.io.Serializable <|.. br.com.ajf.tiledmap.tiles.IntTileManager
+@enduml
