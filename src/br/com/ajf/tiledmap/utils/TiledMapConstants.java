@@ -60,9 +60,6 @@ public final class TiledMapConstants implements Serializable
 	/** The Constant ANIMATION. */
 	public static final String ANIMATION = "animation";
 	
-	/** The Constant FRAME. */
-	public static final String FRAME = "frame";
-	
 	/** The Constant ENCODING. */
 	public static final String ENCODING = "encoding";
 	

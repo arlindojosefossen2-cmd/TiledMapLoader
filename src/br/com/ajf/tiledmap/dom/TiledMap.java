@@ -14,8 +14,8 @@ import br.com.ajf.tiledmap.utils.TiledTransition;
 /**
  * The Class TiledMap.
  * 
- * <p>Class that contains all data of a object in the tmx file</p>
- * <p>Can't be create by call one constructor: 
+ * <p>Class that contains all data of an object in the tmx file</p>
+ * <p>Can't be created by call one constructor:
  * <br>you need load a tmx file using the TiledMapLoader Object</p>
  * @author Arlindo Jose Fossem
  * @version 1.2v
@@ -36,8 +36,8 @@ public final class TiledMap implements Serializable
 	/** The groups. */
 	private final List<TiledObjectGroup> groups = new ArrayList<>();
 
-	/** The imagelayers. */
-	private final List<TiledImageLayer> imagelayers = new ArrayList<>();
+	/** The imageLayers. */
+	private final List<TiledImageLayer> imageLayers = new ArrayList<>();
 	
 	/** The layers. */
 	private final List<TiledLayer> layers = new ArrayList<>();
@@ -180,7 +180,7 @@ public final class TiledMap implements Serializable
 	 */
 	public void addImageLayer(final TiledImageLayer imageLayer)
 	{
-		this.imagelayers.add(imageLayer);
+		this.imageLayers.add(imageLayer);
 	}
 	
 	/**
@@ -190,7 +190,7 @@ public final class TiledMap implements Serializable
 	 */
 	public void removeImageLayer(final int imageLayerIndex)
 	{
-		this.imagelayers.remove(imageLayerIndex);
+		this.imageLayers.remove(imageLayerIndex);
 	}
 	
 	/**
@@ -200,7 +200,7 @@ public final class TiledMap implements Serializable
 	 */
 	public void removeImageLayer(final TiledImageLayer imageLayer)
 	{
-		this.imagelayers.remove(imageLayer);
+		this.imageLayers.remove(imageLayer);
 	}
 
 	/**
@@ -298,27 +298,27 @@ public final class TiledMap implements Serializable
 
 		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));
 
-		sb.append(">\n").append(properties.toString());
-
-		for (int i = 0; i < this.tilesets.size(); i++)
-		{
-			sb.append(this.tilesets.get(i).toString());
-		}
-		
-		for (int i = 0; i < this.groups.size(); i++)
-		{
-			sb.append(this.groups.get(i).toString());
-		}
-
-		for (int i = 0; i < this.imagelayers.size(); i++)
-		{
-			sb.append(this.imagelayers.get(i).toString());
-		}
-		
-		for (int i = 0; i < this.layers.size(); i++)
-		{
-			sb.append(this.layers.get(i).toString());
-		}
+		sb.append(">\n").append(properties);
+        
+        for (TiledTileSet tileset : this.tilesets)
+        {
+            sb.append(tileset.toString());
+        }
+        
+        for (TiledObjectGroup group : this.groups)
+        {
+            sb.append(group.toString());
+        }
+        
+        for (TiledImageLayer imageLayer : this.imageLayers)
+        {
+            sb.append(imageLayer.toString());
+        }
+        
+        for (TiledLayer layer : this.layers)
+        {
+            sb.append(layer.toString());
+        }
 
 		sb.append("</map>\n");
 
@@ -347,13 +347,13 @@ public final class TiledMap implements Serializable
 	}
 
 	/**
-	 * Gets the imagelayers.
+	 * Gets the imageLayers.
 	 *
-	 * @return the imagelayers
+	 * @return the imageLayers
 	 */
-	public List<TiledImageLayer> getImagelayers()
+	public List<TiledImageLayer> getImageLayers()
 	{
-		return imagelayers;
+		return imageLayers;
 	}
 
 	/**

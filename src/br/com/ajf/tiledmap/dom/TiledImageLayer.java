@@ -7,8 +7,8 @@ import java.util.Map;
 
 /**
  * The Class TiledImageLayer.
- * <p>Used to Create a new TiledImagelayer from tmx file
- * <br>and contains all attributes and properties of the imagelayer tag</p>
+ * <p>Used to Create a new TiledImageLayer from tmx file
+ * <br>and contains all attributes and properties of the imageLayer tag</p>
  * @author Arlindo Jose Fossem
  * @version 1.2v
  * @since 1.5v
@@ -46,13 +46,13 @@ public final class TiledImageLayer implements Serializable
 	{
 		final StringBuilder sb = new StringBuilder();
 
-		sb.append("<imagelayer ");
+		sb.append("<imageLayer ");
 
 		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));
-		sb.append(">\n").append("\t").append(properties.toString());		
+		sb.append(">\n").append("\t").append(properties);
 		sb.append("\t").append(image.toString());
 
-		sb.append("</imagelayer>\n");
+		sb.append("</imageLayer>\n");
 
 		return sb.toString();
 	}

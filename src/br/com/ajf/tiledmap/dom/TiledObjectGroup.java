@@ -16,7 +16,7 @@ import br.com.ajf.tiledmap.utils.TiledTransition;
 /**
  * The Class TiledObjectGroup.
  * 
- * <p>Class that contains all data of a object group of tmx file</p>
+ * <p>Class that contains all data of an object group of tmx file</p>
  * @author Arlindo Jose Fossem
  * @version 1.2v
  * @since 1.5v
@@ -106,12 +106,12 @@ public final class TiledObjectGroup implements Serializable
 
 		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));
 
-		sb.append(">\n").append("\t").append(properties.toString());
-		
-		for (int i = 0; i < this.objects.size(); i++)
-		{
-			sb.append("\t").append(this.objects.get(i).toString());
-		}
+		sb.append(">\n").append("\t").append(properties);
+        
+        for (TiledObject object : this.objects)
+        {
+            sb.append("\t").append(object.toString());
+        }
 
 		sb.append("</objectgroup>\n");
 

@@ -1,15 +1,16 @@
 package br.com.ajf.tiledmap.utils;
 
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 import br.com.ajf.tiledmap.dom.TiledMap;
 
 /**
  * The Class TiledMapObjectReader.
- * <p>Used to Read a TileMap from a Object file</p>
+ * <p>Used to Read a TileMap from an Object file</p>
  * @author Arlindo Jose Fossem
  * @version 1.2v
  * @since 1.5v
@@ -36,7 +37,7 @@ public final class TiledMapObjectReader implements Serializable
 	 */
 	public TiledMap reader(String filePath)
 	{
-		try (final ObjectInputStream stream = new ObjectInputStream(new FileInputStream((filePath))))
+		try (final ObjectInputStream stream = new ObjectInputStream(Files.newInputStream(Paths.get(filePath))))
 		{
 			return (TiledMap) stream.readObject();
 		}

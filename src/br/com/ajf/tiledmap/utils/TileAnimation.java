@@ -83,7 +83,7 @@ public final class TileAnimation implements Serializable
 	 */
 	public synchronized Image getImage()
 	{
-		return (frames.size() == 0) ? null : getFrame(currentFrameIndex).image;
+		return (frames.isEmpty()) ? null : getFrame(currentFrameIndex).image;
 	}
 
 	/**

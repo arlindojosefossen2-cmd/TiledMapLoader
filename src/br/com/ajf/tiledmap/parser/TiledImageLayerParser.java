@@ -109,8 +109,7 @@ public final class TiledImageLayerParser implements Serializable
 	@Override
 	public int hashCode()
 	{
-		return Objects.hash(Integer.valueOf(id), image, name, Float.valueOf(offsetx), Float.valueOf(offsety),
-				Float.valueOf(parallaxx), Float.valueOf(parallaxy), Float.valueOf(repeatx), Float.valueOf(repeaty));
+		return Objects.hash(id, image, name, offsetx, offsety, parallaxx, parallaxy, repeatx, repeaty);
 	}
 
 	/**

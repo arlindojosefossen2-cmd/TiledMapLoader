@@ -1,16 +1,16 @@
 package br.com.ajf.tiledmap.utils;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
+import java.nio.file.Files;
 
 import br.com.ajf.tiledmap.dom.TiledMap;
 
 /**
  * The Class TiledMapObjectWriter.
- * <p>Used to Write a TiledMap as a Object file</p>
+ * <p>Used to Write a TiledMap as an Object file</p>
  * @author Arlindo Jose Fossem
  * @version 1.2v
  * @since 1.5v
@@ -38,7 +38,7 @@ public final class TiledMapObjectWriter implements Serializable
 	 */
 	public boolean writer(TiledMap map, String filePath)
 	{
-		try (final ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(new File(filePath))))
+		try (final ObjectOutputStream stream = new ObjectOutputStream(Files.newOutputStream(new File(filePath).toPath())))
 		{
 			stream.writeObject(map);
 			

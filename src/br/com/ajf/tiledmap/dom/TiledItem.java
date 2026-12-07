@@ -62,10 +62,10 @@ public final class TiledItem implements Serializable
 
 		if(!this.itens.isEmpty())
 		{
-			for (int i = 0; i < this.itens.size(); i++)
-			{
-				sb.append("\t").append(this.itens.get(i).toString());
-			}
+            for (TiledItem iten : this.itens)
+            {
+                sb.append("\t").append(iten.toString());
+            }
 		}
 		sb.append("</item>%n");
 		return sb.toString();

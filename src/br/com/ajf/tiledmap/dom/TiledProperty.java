@@ -70,11 +70,11 @@ public final class TiledProperty implements Serializable
 		else
 		{
 			sb.append(String.format("<property name=%s type=%s value=%s >%n", name, type, value));
-			
-			for (int i = 0; i < this.itens.size(); i++)
-			{
-				sb.append("\t").append(this.itens.get(i).toString());
-			}
+            
+            for (TiledItem iten : this.itens)
+            {
+                sb.append("\t").append(iten.toString());
+            }
 			sb.append("</property>\n");
 		}
 		
@@ -102,16 +102,14 @@ public final class TiledProperty implements Serializable
 	public List<TiledItem> getItensByTypeAndValue(String type,String value)
 	{
 		final List<TiledItem> itens = new ArrayList<>();
-		
-		for (int i = 0; i < this.itens.size(); i++)
-		{
-			final TiledItem it = this.itens.get(i);
-			
-			if(it.equals(type,value))
-			{
-				itens.add(it);
-			}
-		}
+        
+        for (final TiledItem it : this.itens)
+        {
+            if (it.equals(type, value))
+            {
+                itens.add(it);
+            }
+        }
 		
 		return itens;
 	}
@@ -125,16 +123,14 @@ public final class TiledProperty implements Serializable
 	public List<TiledItem> getItensByValue(String value)
 	{
 		final List<TiledItem> itens = new ArrayList<>();
-		
-		for (int i = 0; i < this.itens.size(); i++)
-		{
-			final TiledItem it = this.itens.get(i);
-			
-			if(it.equalsValue(value))
-			{
-				itens.add(it);
-			}
-		}
+        
+        for (final TiledItem it : this.itens)
+        {
+            if (it.equalsValue(value))
+            {
+                itens.add(it);
+            }
+        }
 		
 		return itens;
 	}
@@ -148,16 +144,14 @@ public final class TiledProperty implements Serializable
 	public List<TiledItem> getItensByType(String type)
 	{
 		final List<TiledItem> itens = new ArrayList<>();
-		
-		for (int i = 0; i < this.itens.size(); i++)
-		{
-			final TiledItem it = this.itens.get(i);
-			
-			if(it.equalsType(type))
-			{
-				itens.add(it);
-			}
-		}
+        
+        for (final TiledItem it : this.itens)
+        {
+            if (it.equalsType(type))
+            {
+                itens.add(it);
+            }
+        }
 		
 		return itens;
 	}

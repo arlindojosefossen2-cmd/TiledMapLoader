@@ -59,7 +59,7 @@ public final class TiledTileSet implements Serializable
 		
 		if(!properties.getProperties().isEmpty())
 		{
-			sb.append("\t").append(properties.toString());
+			sb.append("\t").append(properties);
 		}
 		
 		tiles.forEach(tile -> sb.append("\t").append(tile.toString()));

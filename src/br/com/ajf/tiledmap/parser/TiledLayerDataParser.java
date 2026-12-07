@@ -40,7 +40,7 @@ public final class TiledLayerDataParser implements Serializable
 		final int columns = Integer.parseInt(layer.getAttribute(WIDTH));
 		final int rows = Integer.parseInt(layer.getAttribute(HEIGHT));
 		
-		final String[] data = layer.getData().getData().replaceAll("\n", "").split(",");
+		final String[] data = layer.getData().getData().replace("\n", "").split(",");
 		
 		final int[][] datadoubleArray = new int[rows][columns];
 		
@@ -68,7 +68,7 @@ public final class TiledLayerDataParser implements Serializable
 		final int columns = Integer.parseInt(layer.getAttribute(WIDTH));
 		final int rows = Integer.parseInt(layer.getAttribute(HEIGHT));
 		
-		final String[] data = layer.getData().getData().replaceAll("\n", "").split(",");
+		final String[] data = layer.getData().getData().replace("\n", "").split(",");
 		
 		final short[][] datadoubleArray = new short[rows][columns];
 		
@@ -96,7 +96,7 @@ public final class TiledLayerDataParser implements Serializable
 		final int columns = Integer.parseInt(layer.getAttribute(WIDTH));
 		final int rows = Integer.parseInt(layer.getAttribute(HEIGHT));
 		
-		final String[] data = layer.getData().getData().replaceAll("\n", "").split(",");
+		final String[] data = layer.getData().getData().replace("\n", "").split(",");
 		
 		final byte[][] datadoubleArray = new byte[rows][columns];
 		

@@ -1,6 +1,6 @@
 package br.com.ajf.tiledmap.utils;
 
-import java.awt.Graphics2D;
+import java.awt.*;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -67,7 +67,7 @@ public class TiledPoint implements Serializable
 	 */
 	public void draw(Graphics2D g2d,int playerX,int playerY)
 	{
-		g2d.setFont(g2d.getFont().deriveFont(16));
+		g2d.setFont(g2d.getFont().deriveFont(Font.BOLD,16));
 		g2d.drawString(String .format("%s(x= %s ,y= %s)", name,  xPos, yPos),(int)getxPos()-4+playerX,(int)getyPos()-4+playerY);
 		g2d.drawRect((int)getxPos()+playerX,  (int)getyPos()+playerY, 4,4);
 	}
@@ -91,7 +91,7 @@ public class TiledPoint implements Serializable
 	@Override
 	public int hashCode()
 	{
-		return Objects.hash(Integer.valueOf(id), name, type, Float.valueOf(xPos), Float.valueOf(yPos));
+		return Objects.hash(id, name, type, xPos, yPos);
 	}
 
 	/**

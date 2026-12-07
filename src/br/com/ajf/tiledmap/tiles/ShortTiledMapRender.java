@@ -177,7 +177,7 @@ public final class ShortTiledMapRender implements Serializable
 	{
 		for (int layerIndex = 0; layerIndex < layerIndexArray.length; layerIndex++)
 		{
-			if (layerIndex < layerIndexArray.length && layerIndex == layerIndexArray[layerIndex])
+			if (layerIndex == layerIndexArray[layerIndex])
 			{
 				render(g2d, playerOffsetX, playerOffsetY, playerScreenX, playerScreenY, layerIndex);
 			}

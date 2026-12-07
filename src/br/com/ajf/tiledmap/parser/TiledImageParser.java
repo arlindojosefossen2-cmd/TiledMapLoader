@@ -1,6 +1,6 @@
 package br.com.ajf.tiledmap.parser;
 
-import java.awt.Image;
+import java.awt.image.*;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -27,7 +27,7 @@ public final class TiledImageParser implements Serializable
 	private static final long serialVersionUID = 2641669239959698761L;
 	
 	/** The image. */
-	private Image image;
+	private final BufferedImage image;
 
 	/**
 	 * Instantiates a new tiled image parser.
@@ -86,7 +86,7 @@ public final class TiledImageParser implements Serializable
 	 *
 	 * @return the image
 	 */
-	public Image getImage()
+	public BufferedImage getImage()
 	{
 		return image;
 	}

@@ -1,13 +1,12 @@
 package br.com.ajf.tiledmap.utils;
 
 import java.awt.Graphics2D;
-import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.Serializable;
+import java.util.Objects;
 
 import javax.imageio.ImageIO;
-import javax.swing.ImageIcon;
 
 /**
  * The Class TiledImageUtils.
@@ -29,42 +28,6 @@ public final class TiledImageUtils implements Serializable
 	{
 		
 	}
-	
-	/**
-	 * Load image.
-	 *
-	 * @param attributeByName the attribute by name
-	 * @return the image
-	 */
-	public static Image loadImage(String attributeByName)
-	{
-		return new ImageIcon(TiledImageUtils.class.getResource(attributeByName)).getImage();
-	}
-	
-	/**
-	 * Crop image.
-	 *
-	 * @param img the img
-	 * @param rows the rows
-	 * @param cols the cols
-	 * @return the image[]
-	 */
-	public static Image[] cropImage(Image img,int rows,int cols)
-	{
-		final Image[] imgs = new BufferedImage[rows*cols];
-		
-		final int sizeW = img.getWidth(null)/cols;
-		final int sizeH = img.getHeight(null)/rows;
-		
-		for (int i = 0; i < rows; i++)
-		{
-			for (int j = 0; j < cols; j++)
-			{
-				imgs[j + i*cols] = ((BufferedImage) img).getSubimage(j*sizeW, i*sizeH, sizeW, sizeH); 
-			}
-		}
-	return imgs;
-	}
 
 	/**
 	 * Load buffered image.
@@ -76,7 +39,7 @@ public final class TiledImageUtils implements Serializable
 	{
 		try
 		{
-			return ImageIO.read(TiledImageUtils.class.getResourceAsStream(attributeByName));
+			return ImageIO.read(Objects.requireNonNull(TiledImageUtils.class.getResourceAsStream(attributeByName)));
 		} 
 		catch (IOException e)
 		{
@@ -94,7 +57,7 @@ public final class TiledImageUtils implements Serializable
 	 */
 	public static BufferedImage scaleBufferedImage(BufferedImage imageToScale,float scale)
 	{
-		BufferedImage img = null;
+		BufferedImage img;
 		
 		final int width = imageToScale.getWidth();
 		final int height = imageToScale.getHeight();
@@ -124,7 +87,7 @@ public final class TiledImageUtils implements Serializable
 	 */
 	public static BufferedImage scaleBufferedImage(BufferedImage imageToScale,int targetWidth,int targetHeight)
 	{
-		BufferedImage img = null;
+		BufferedImage img;
 		
 		final int w = imageToScale.getWidth();
 		final int h = imageToScale.getHeight();
@@ -209,7 +172,7 @@ public final class TiledImageUtils implements Serializable
 	 */
 	public static BufferedImage[] cropBufferedImage(BufferedImage img,int rows,int cols)
 	{
-		final BufferedImage[] imgs = new BufferedImage[rows*cols];
+		final BufferedImage[] images = new BufferedImage[rows*cols];
 		
 		final int sizeW = img.getWidth()/cols;
 		final int sizeH = img.getHeight()/rows;
@@ -218,9 +181,9 @@ public final class TiledImageUtils implements Serializable
 		{
 			for (int j = 0; j < cols; j++)
 			{
-				imgs[j + i*cols] = img.getSubimage(j*sizeW, i*sizeH, sizeW, sizeH); 
+				images[j + i*cols] = img.getSubimage(j*sizeW, i*sizeH, sizeW, sizeH);
 			}
 		}
-	return imgs;
+	return images;
 	}
 }

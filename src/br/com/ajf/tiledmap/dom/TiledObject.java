@@ -9,7 +9,7 @@ import java.util.Objects;
 /**
  * The Class TiledObject.
  * 
- * <p>Class that contains all data of a object of tmx file</p>
+ * <p>Class that contains all data of an object of tmx file</p>
  * @author Arlindo Jose Fossem
  * @version 1.2v
  * @since 1.5v
@@ -48,7 +48,7 @@ public final class TiledObject implements Serializable
 
 		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));
 
-		sb.append(">\n").append("\t").append(properties.toString());
+		sb.append(">\n").append("\t").append(properties);
 
 		sb.append("</object>\n");
 

@@ -50,7 +50,7 @@ public final class TiledLayer implements Serializable
 
 		attributes.keySet().forEach(key -> sb.append(key).append("=").append(attributes.get(key)).append(" "));
 
-		sb.append(">\n").append("\t").append(properties.toString());
+		sb.append(">\n").append("\t").append(properties);
 		
 		sb.append("\n\t").append(data.toString());
 
@@ -91,21 +91,21 @@ public final class TiledLayer implements Serializable
 	}
 	
 	/**
-	 * Removeproperty.
+	 * RemoveProperty.
 	 *
 	 * @param propertyIndex the property index
 	 */
-	public void removeproperty(int propertyIndex)
+	public void removeProperty(int propertyIndex)
 	{
 		this.properties.remove(propertyIndex);
 	}
 	
 	/**
-	 * Removeproperty.
+	 * RemoveProperty.
 	 *
 	 * @param property the property
 	 */
-	public void removeproperty(TiledProperty property)
+	public void removeProperty(TiledProperty property)
 	{
 		this.properties.remove(property);
 	}

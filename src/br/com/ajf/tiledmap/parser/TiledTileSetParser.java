@@ -1,6 +1,5 @@
 package br.com.ajf.tiledmap.parser;
 
-import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -46,21 +45,21 @@ public final class TiledTileSetParser implements Serializable
 	public TiledTileSetParser(TiledTileSet tileSet)
 	{
 		this.tiles = new ArrayList<>();
-		final List<Image> images = new ArrayList<>();
+		final List<BufferedImage> images = new ArrayList<>();
 		
 		final TiledImageParser tp = new TiledImageParser(tileSet);
 		
 		final int imgw = tp.getWidth();
 		final int imgh = tp.getHeight();
-		final Image img = tp.getImage();
+		final BufferedImage img = tp.getImage();
 		
 		final int tw = Integer.parseInt(tileSet.getAttribute(TILE_WIDTH));
 		final int th = Integer.parseInt(tileSet.getAttribute(TILE_HEIGHT));
 		
 		if(imgw > tw || imgh > th)
 		{
-			final Image[] imgs = TiledImageUtils.cropImage(img, imgh/th, imgw/tw);
-			for (Image img1 : imgs)
+			final BufferedImage[] imgs = TiledImageUtils.cropBufferedImage(img, imgh/th, imgw/tw);
+			for (BufferedImage img1 : imgs)
 			{
 				images.add(img1);
 			}
@@ -108,11 +107,11 @@ public final class TiledTileSetParser implements Serializable
 	public TiledTileSetParser(TiledTileSet tileSet,float scale)
 	{
 		this.tiles = new ArrayList<>();
-		final List<Image> images = new ArrayList<>();
+		final List<BufferedImage> images = new ArrayList<>();
 		
 		final TiledImageParser tp = new TiledImageParser(tileSet);
 		
-		Image img = tp.getImage();
+		BufferedImage img = tp.getImage();
 		
 		if(scale > MIN_SCALE_1F)
 		{
@@ -127,8 +126,8 @@ public final class TiledTileSetParser implements Serializable
 		
 		if(imgw > tw || imgh > th)
 		{
-			final Image[] imgs = TiledImageUtils.cropImage(img, imgh/th, imgw/tw);
-			for (Image img1 : imgs)
+			final BufferedImage[] imgs = TiledImageUtils.cropBufferedImage(img, imgh/th, imgw/tw);
+			for (BufferedImage img1 : imgs)
 			{
 				images.add(img1);
 			}

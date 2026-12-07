@@ -47,7 +47,7 @@ public final class ByteTileManager implements Serializable
 	 */
 	public ByteTileManager(TiledMap map)
 	{
-		this(map.getTilesets(),map.getLayers(),map.getImagelayers());
+		this(map.getTilesets(),map.getLayers(),map.getImageLayers());
 	}
 	
 	/**
@@ -58,7 +58,7 @@ public final class ByteTileManager implements Serializable
 	 */
 	public ByteTileManager(TiledMap map,float scale)
 	{
-		this(map.getTilesets(),map.getLayers(),map.getImagelayers(),scale);
+		this(map.getTilesets(),map.getLayers(),map.getImageLayers(),scale);
 	}
 	
 	/**
@@ -120,7 +120,7 @@ public final class ByteTileManager implements Serializable
 			this.datas.add(data);
 		});
 		
-		imageLayers.stream().map(TiledImageLayerParser::new).forEach(tilp -> this.imageLayers.add(tilp));
+		imageLayers.stream().map(TiledImageLayerParser::new).forEach(this.imageLayers::add);
 	}
 	
 	/**
@@ -145,7 +145,7 @@ public final class ByteTileManager implements Serializable
 			this.datas.add(data);
 		});
 		
-		imageLayers.stream().map(TiledImageLayerParser::new).forEach(tilp -> this.imageLayers.add(tilp));
+		imageLayers.stream().map(TiledImageLayerParser::new).forEach(this.imageLayers::add);
 	}
 	
 	/**

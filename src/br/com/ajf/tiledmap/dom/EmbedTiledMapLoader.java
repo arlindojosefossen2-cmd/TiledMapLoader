@@ -17,7 +17,7 @@ import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
 /**
- * The Class EmbebedTiledMapLoader.
+ * The Class EmbedTiledMapLoader.
  * 
  * <p>Used to Load a new TiledMap from tmx file</p>
  * @author Arlindo Jose Fossem
@@ -25,15 +25,15 @@ import org.xml.sax.SAXException;
  * @since 1.5v
  * {@link Serializable}
  */
-public final class EmbebedTiledMapLoader implements Serializable
+public final class EmbedTiledMapLoader implements Serializable
 {
 	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = 3631471104557314073L;
 
 	/**
-	 * Instantiates a new embebed tiled map loader.
+	 * Instantiates a new embed tiled map loader.
 	 */
-	public EmbebedTiledMapLoader()
+	public EmbedTiledMapLoader()
 	{
 		
 	}
@@ -41,17 +41,17 @@ public final class EmbebedTiledMapLoader implements Serializable
 	/**
 	 * Gets the element root.
 	 *
-	 * @param tmxResorceFilePath the tmx resorce file path
+	 * @param tmxResourceFilePath the tmx resource file path
 	 * @return the element root
 	 * @throws SAXException the SAX exception
 	 * @throws IOException Signals that an I/O exception has occurred.
 	 * @throws ParserConfigurationException the parser configuration exception
 	 */
-	private Element getElementRoot(String tmxResorceFilePath) throws SAXException, IOException, ParserConfigurationException
+	private Element getElementRoot(String tmxResourceFilePath) throws SAXException, IOException, ParserConfigurationException
 	{
 		final Document document = DocumentBuilderFactory.newInstance()
 				.newDocumentBuilder().parse(new InputSource(this.getClass()
-				.getResourceAsStream(tmxResorceFilePath)));
+				.getResourceAsStream(tmxResourceFilePath)));
 		document.normalize();
 		return document.getDocumentElement();
 	}
@@ -59,16 +59,16 @@ public final class EmbebedTiledMapLoader implements Serializable
 	/**
 	 * Load.
 	 *
-	 * @param tmxResorceFilePath the tmx resorce file path
+	 * @param tmxResourceFilePath the tmx resource file path
 	 * @return the tiled map
 	 * @throws SAXException the SAX exception
 	 * @throws IOException Signals that an I/O exception has occurred.
 	 * @throws ParserConfigurationException the parser configuration exception
 	 */
-	public TiledMap load(String tmxResorceFilePath) throws SAXException, IOException, ParserConfigurationException
+	public TiledMap load(String tmxResourceFilePath) throws SAXException, IOException, ParserConfigurationException
 	{
 		final TiledMap map = new TiledMap();
-		final Element root = getElementRoot(tmxResorceFilePath);
+		final Element root = getElementRoot(tmxResourceFilePath);
 
 		getMapAttributes(map,root);
 
@@ -108,7 +108,7 @@ public final class EmbebedTiledMapLoader implements Serializable
 	 * Load.
 	 *
 	 * @param clazz the class of the TiledMap
-	 * @param tmxResorceFilePath the tmx resorce file path
+	 * @param tmxResourceFilePath the tmx resource file path
 	 * @return the tiled map
 	 * @throws SAXException the SAX exception
 	 * @throws IOException Signals that an I/O exception has occurred.
@@ -116,11 +116,11 @@ public final class EmbebedTiledMapLoader implements Serializable
 	 * @throws InstantiationException the instantiation exception
 	 * @throws IllegalAccessException the illegal access exception
 	 */
-	public TiledMap load(Class<TiledMap> clazz,String tmxResorceFilePath) throws SAXException, IOException, ParserConfigurationException, InstantiationException, IllegalAccessException
+	public TiledMap load(Class<TiledMap> clazz,String tmxResourceFilePath) throws SAXException, IOException, ParserConfigurationException, InstantiationException, IllegalAccessException
 	{
 		final TiledMap map = clazz.newInstance();
 		
-		final Element root = getElementRoot(tmxResorceFilePath);
+		final Element root = getElementRoot(tmxResourceFilePath);
 
 		getMapAttributes(map,root);
 
@@ -202,7 +202,7 @@ public final class EmbebedTiledMapLoader implements Serializable
 				}
 				else if(TILE.equals(au.getNodeName()))
 				{
-					final NodeList child = au.getChildNodes();	
+					final NodeList child = au.getChildNodes();
 					final TiledTile tile = new TiledTile();
 					
 					final NamedNodeMap nmt = au.getAttributes();
@@ -237,7 +237,7 @@ public final class EmbebedTiledMapLoader implements Serializable
 							else if(ANIMATION.equals(no.getNodeName()))
 							{
 								final TiledAnimation animation = new TiledAnimation();
-								final NodeList frameNodes = no.getChildNodes(); 
+								final NodeList frameNodes = no.getChildNodes();
 								
 								for (int l = 0; l < frameNodes.getLength(); l++)
 								{
@@ -561,7 +561,7 @@ public final class EmbebedTiledMapLoader implements Serializable
 		for (int i = 0; i < l.getLength(); i++)
 		{
 			final Node item3 = l.item(i);
-			if (item3.getNodeType() == Node.ELEMENT_NODE && item3.getNodeName() != null && item3.getNodeValue() != null)
+			if (item3.getNodeType() == Node.ELEMENT_NODE && item3.getNodeValue() != null)
 			{
 				item2.addItem(getItem((Element) l));
 			}
