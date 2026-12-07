@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="50" height="50" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="1">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="50" height="50" tilewidth="16" tileheight="16" infinite="0" nextlayerid="6" nextobjectid="13">
  <tileset firstgid="1" name="grass" tilewidth="16" tileheight="16" tilecount="90" columns="10">
   <image source="../tiles/tiles.png" width="160" height="144"/>
   <tile id="0" type="Tiles">
@@ -507,6 +507,66 @@
 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 </data>
  </layer>
+ <objectgroup id="3" name="Collision">
+  <properties>
+   <property name="name" value="Collision"/>
+  </properties>
+  <object id="10" name="Collision" type="Collision" x="464.727" y="295.455" width="46.5455" height="31.4545">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="11" name="Collision" type="Collision" x="352.409" y="359.455" width="46.5455" height="31.4545">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+  <object id="12" name="Collision" type="Collision" x="208.614" y="296.091" width="46.5455" height="31.4545">
+   <properties>
+    <property name="name" value="Collisor"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="4" name="Transition">
+  <object id="3" name="Transition" type="Transition" x="195" y="275.917" width="76.5" height="22">
+   <properties>
+    <property name="layer" type="int" value="0"/>
+   </properties>
+  </object>
+  <object id="4" name="Transition" type="Transition" x="336.75" y="339.083" width="76.5" height="22.5">
+   <properties>
+    <property name="layer" type="int" value="0"/>
+   </properties>
+  </object>
+  <object id="5" name="Transition" type="Transition" x="451.25" y="277.25" width="76.5" height="20.5">
+   <properties>
+    <property name="layer" type="int" value="0"/>
+   </properties>
+  </object>
+  <object id="6" name="Transition" type="Transition" x="197.75" y="323.083" width="76.5" height="25.1667">
+   <properties>
+    <property name="layer" type="int" value="1"/>
+   </properties>
+  </object>
+  <object id="7" name="Transition" type="Transition" x="340.417" y="385.417" width="76.5" height="25.1667">
+   <properties>
+    <property name="layer" type="int" value="1"/>
+   </properties>
+  </object>
+  <object id="8" name="Transition" type="Transition" x="452.417" y="318.75" width="76.5" height="25.1667">
+   <properties>
+    <property name="layer" type="int" value="1"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="5" name="Position">
+  <object id="1" name="Position" type="Position" x="362" y="250">
+   <properties>
+    <property name="name" value="Player"/>
+   </properties>
+   <point/>
+  </object>
+ </objectgroup>
  <layer id="2" name="fence" class="fence" width="50" height="50">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,

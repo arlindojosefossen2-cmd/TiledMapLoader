@@ -240,4 +240,21 @@ public final class ByteTiledMapRender implements Serializable
 				worldY + 5*tileHeight > playerOffsetY - playerScreenY &&
 				worldY - 5*tileHeight < playerOffsetY + playerScreenY);
 	}
+
+	/**
+	 * Gets the layers.
+	 *
+	 * @return the layers
+	 */
+	public int[] getLayers()
+	{
+		final int[] layers = new int[this.datas.size()];
+		
+		for (int i = 0; i < layers.length; i++)
+		{
+			layers[i] = i;
+		}
+		
+		return layers;
+	}
 }

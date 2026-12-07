@@ -1,45 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="fbf2fe4c-09cf-45d8-b755-594d20e4ce66" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/br/com/ajf/tiledmap/dom/EmbebedTiledMapLoader.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/br/com/ajf/tiledmap/dom/EmbebedTiledMapLoader.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/br/com/ajf/tiledmap/dom/class-use/EmbebedTiledMapLoader.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/br/com/ajf/tiledmap/dom/class-use/EmbebedTiledMapLoader.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/serialized-form.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/serialized-form.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/map.obj" beforeDir="false" afterPath="$PROJECT_DIR$/map.obj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/EmbebedTiledMapLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/EmbedTiledMapLoader.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledImageLayer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledImageLayer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledLayer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledLayer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledMap.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledObject.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledObjectGroup.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledObjectGroup.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledProperties.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledProperties.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledProperty.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledProperty.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledTile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledTile.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledTileSet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/dom/TiledTileSet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/parser/TiledImageLayerParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/parser/TiledImageLayerParser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/parser/TiledImageParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/parser/TiledImageParser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/parser/TiledLayerDataParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/parser/TiledLayerDataParser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/parser/TiledTileSetParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/parser/TiledTileSetParser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/tiles/ByteTileManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/tiles/ByteTileManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/tiles/ByteTiledMapRender.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/tiles/ByteTiledMapRender.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/tiles/IntTileManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/tiles/IntTileManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/tiles/IntTiledMapRender.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/tiles/IntTiledMapRender.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/tiles/ShortTileManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/tiles/ShortTileManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/tiles/ShortTiledMapRender.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/tiles/ShortTiledMapRender.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TileAnimation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TileAnimation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledImageUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledImageUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledMapConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledMapConstants.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledMapObjectReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledMapObjectReader.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledMapObjectWriter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledMapObjectWriter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledObjectTileRect.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledObjectTileRect.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledPoint.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledPoint.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledRectangle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledRectangle.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledTransition.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/br/com/ajf/tiledmap/utils/TiledTransition.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/main/MainGameSceneTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/main/MainGameSceneTest.java" afterDir="false" />
-    </list>
+    <list default="true" id="fbf2fe4c-09cf-45d8-b755-594d20e4ce66" name="Changes" comment="refactoring" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -60,6 +22,9 @@
     &quot;accountId&quot;: &quot;91ef0bcd-d550-47d8-a778-a5a0372d09b5&quot;
   }
 }</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7,
   &quot;fromUser&quot;: false
@@ -141,9 +106,44 @@
       <option name="presentableId" value="Default" />
       <updated>1796458645035</updated>
     </task>
+    <task id="LOCAL-00001" summary="refactoring">
+      <option name="closed" value="true" />
+      <created>1796645838950</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796645838951</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="refactoring" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactoring" />
+  </component>
+  <component name="com.gk646.codestats.settings.Save">
+    <option name="commitTimePoints">
+      <list>
+        <TimePoint>
+          <option name="timestamp" value="1796645845405" />
+          <option name="linesCode" value="37534" />
+          <option name="totalLines" value="59167" />
+          <option name="info" value="refactoring" />
+        </TimePoint>
+      </list>
+    </option>
+    <option name="genericTimePoints">
+      <list>
+        <TimePoint>
+          <option name="timestamp" value="1796645845405" />
+          <option name="linesCode" value="37534" />
+          <option name="totalLines" value="59167" />
+          <option name="info" value="Dec 7, 2026" />
+        </TimePoint>
+      </list>
+    </option>
   </component>
 </project>

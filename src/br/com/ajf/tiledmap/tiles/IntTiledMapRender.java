@@ -28,7 +28,6 @@ public final class IntTiledMapRender implements Serializable
 	private final List<int[][]> datas;
 	
 	/** The image layers. */
-	@SuppressWarnings("unused")
 	private final List<TiledImageLayerParser> imageLayers;
 	
 	/** The tile size width. */
@@ -241,5 +240,22 @@ public final class IntTiledMapRender implements Serializable
 				worldX - 5*tileWidth < playerOffsetX + playerScreenX &&
 				worldY + 5*tileHeight > playerOffsetY - playerScreenY && 
 				worldY - 5*tileHeight < playerOffsetY + playerScreenY);
+	}
+	
+	/**
+	 * Gets the layers.
+	 *
+	 * @return the layers
+	 */
+	public int[] getLayers()
+	{
+		final int[] layers = new int[this.datas.size()];
+		
+		for (int i = 0; i < layers.length; i++)
+		{
+			layers[i] = i;
+		}
+		
+		return layers;
 	}
 }
