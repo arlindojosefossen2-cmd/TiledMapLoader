@@ -69,6 +69,9 @@ public final class TiledMapConstants implements Serializable
 	/** The Constant TILE_HEIGHT. */
 	public static final String TILE_HEIGHT = "tileheight";
 	
+	/** The Constant TILE_COUNT. */
+	public static final String TILE_COUNT = "tilecount";
+	
 	/** The Constant TILE_ID. */
 	public static final String TILE_ID = "id";
 	

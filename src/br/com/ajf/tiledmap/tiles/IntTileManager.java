@@ -74,7 +74,7 @@ public final class IntTileManager implements Serializable
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
-			final int[][] data = tldp.parseDataToIntDoubleArray(layer);
+			final int[][] data = tldp.parseDataToIntMatrix(layer);
 			this.datas.add(data);
 		});
 	}
@@ -94,7 +94,7 @@ public final class IntTileManager implements Serializable
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
-			final int[][] data = tldp.parseDataToIntDoubleArray(layer);
+			final int[][] data = tldp.parseDataToIntMatrix(layer);
 			this.datas.add(data);
 		});
 	}
@@ -114,7 +114,7 @@ public final class IntTileManager implements Serializable
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
-			final int[][] data = tldp.parseDataToIntDoubleArray(layer);
+			final int[][] data = tldp.parseDataToIntMatrix(layer);
 			this.datas.add(data);
 		});
 		
@@ -139,7 +139,7 @@ public final class IntTileManager implements Serializable
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
-			final int[][] data = tldp.parseDataToIntDoubleArray(layer);
+			final int[][] data = tldp.parseDataToIntMatrix(layer);
 			this.datas.add(data);
 		});
 		

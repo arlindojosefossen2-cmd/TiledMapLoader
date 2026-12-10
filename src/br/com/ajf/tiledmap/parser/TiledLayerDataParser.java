@@ -30,12 +30,12 @@ public final class TiledLayerDataParser implements Serializable
 	}
 	
 	/**
-	 * Parses the data to int double array.
+	 * Parses the data to int matrix.
 	 *
 	 * @param layer the layer
 	 * @return the int[][]
 	 */
-	public int[][] parseDataToIntDoubleArray(TiledLayer layer)
+	public int[][] parseDataToIntMatrix(TiledLayer layer)
 	{
 		final int columns = Integer.parseInt(layer.getAttribute(WIDTH));
 		final int rows = Integer.parseInt(layer.getAttribute(HEIGHT));
@@ -58,12 +58,12 @@ public final class TiledLayerDataParser implements Serializable
 	}
 	
 	/**
-	 * Parses the data to short double array.
+	 * Parses the data to short matrix.
 	 *
 	 * @param layer the layer
 	 * @return the short[][]
 	 */
-	public short[][] parseDataToShortDoubleArray(TiledLayer layer)
+	public short[][] parseDataToShortMatrix(TiledLayer layer)
 	{
 		final int columns = Integer.parseInt(layer.getAttribute(WIDTH));
 		final int rows = Integer.parseInt(layer.getAttribute(HEIGHT));
@@ -86,12 +86,12 @@ public final class TiledLayerDataParser implements Serializable
 	}
 	
 	/**
-	 * Parses the data to byte double array.
+	 * Parses the data to byte matrix.
 	 *
 	 * @param layer the layer
 	 * @return the byte[][]
 	 */
-	public byte[][] parseDataToByteDoubleArray(TiledLayer layer)
+	public byte[][] parseDataToByteMatrix(TiledLayer layer)
 	{
 		final int columns = Integer.parseInt(layer.getAttribute(WIDTH));
 		final int rows = Integer.parseInt(layer.getAttribute(HEIGHT));

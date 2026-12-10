@@ -16,6 +16,7 @@ import br.com.ajf.tiledmap.utils.TiledImageUtils;
 
 import static br.com.ajf.tiledmap.utils.TiledMapConstants.TILE_WIDTH;
 import static br.com.ajf.tiledmap.utils.TiledMapConstants.TILE_HEIGHT;
+import static br.com.ajf.tiledmap.utils.TiledMapConstants.TILE_COUNT;
 import static br.com.ajf.tiledmap.utils.TiledMapConstants.TILE_ID;
 
 /**
@@ -55,8 +56,9 @@ public final class TiledTileSetParser implements Serializable
 		
 		final int tw = Integer.parseInt(tileSet.getAttribute(TILE_WIDTH));
 		final int th = Integer.parseInt(tileSet.getAttribute(TILE_HEIGHT));
+		final int tc = Integer.parseInt(tileSet.getAttribute(TILE_COUNT));
 		
-		if(imgw > tw || imgh > th)
+		if(imgw > tw || imgh > th && tc > 1)
 		{
 			final BufferedImage[] imgs = TiledImageUtils.cropBufferedImage(img, imgh/th, imgw/tw);
 			for (BufferedImage img1 : imgs)
@@ -115,7 +117,7 @@ public final class TiledTileSetParser implements Serializable
 		
 		if(scale > MIN_SCALE_1F)
 		{
-			img = TiledImageUtils.scaleBufferedImage((BufferedImage) img, scale);
+			img = TiledImageUtils.scaleBufferedImage(img, scale);
 		}
 	
 		final int imgw =  img.getWidth(null);
@@ -123,8 +125,9 @@ public final class TiledTileSetParser implements Serializable
 		
 		final int tw = (int) (Integer.parseInt(tileSet.getAttribute(TILE_WIDTH))*scale);
 		final int th = (int) (Integer.parseInt(tileSet.getAttribute(TILE_HEIGHT))*scale);
+		final int tc = Integer.parseInt(tileSet.getAttribute(TILE_COUNT));
 		
-		if(imgw > tw || imgh > th)
+		if(imgw > tw || imgh > th && tc > 1)
 		{
 			final BufferedImage[] imgs = TiledImageUtils.cropBufferedImage(img, imgh/th, imgw/tw);
 			for (BufferedImage img1 : imgs)

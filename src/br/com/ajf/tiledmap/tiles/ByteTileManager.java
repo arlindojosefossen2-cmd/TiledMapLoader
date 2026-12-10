@@ -76,7 +76,7 @@ public final class ByteTileManager implements Serializable
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
-			final byte[][] data = tldp.parseDataToByteDoubleArray(layer);
+			final byte[][] data = tldp.parseDataToByteMatrix(layer);
 			this.datas.add(data);
 		});
 	}
@@ -96,7 +96,7 @@ public final class ByteTileManager implements Serializable
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
-			final byte[][] data = tldp.parseDataToByteDoubleArray(layer);
+			final byte[][] data = tldp.parseDataToByteMatrix(layer);
 			this.datas.add(data);
 		});
 	}
@@ -116,7 +116,7 @@ public final class ByteTileManager implements Serializable
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
-			final byte[][] data = tldp.parseDataToByteDoubleArray(layer);
+			final byte[][] data = tldp.parseDataToByteMatrix(layer);
 			this.datas.add(data);
 		});
 		
@@ -141,7 +141,7 @@ public final class ByteTileManager implements Serializable
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
-			final byte[][] data = tldp.parseDataToByteDoubleArray(layer);
+			final byte[][] data = tldp.parseDataToByteMatrix(layer);
 			this.datas.add(data);
 		});
 		

@@ -76,7 +76,7 @@ public final class ShortTileManager implements Serializable
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
-			final short[][] data = tldp.parseDataToShortDoubleArray(layer);
+			final short[][] data = tldp.parseDataToShortMatrix(layer);
 			this.datas.add(data);
 		});
 	}
@@ -96,7 +96,7 @@ public final class ShortTileManager implements Serializable
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
-			final short[][] data = tldp.parseDataToShortDoubleArray(layer);
+			final short[][] data = tldp.parseDataToShortMatrix(layer);
 			this.datas.add(data);
 		});
 	}
@@ -116,7 +116,7 @@ public final class ShortTileManager implements Serializable
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
-			final short[][] data = tldp.parseDataToShortDoubleArray(layer);
+			final short[][] data = tldp.parseDataToShortMatrix(layer);
 			this.datas.add(data);
 		});
 		
@@ -141,7 +141,7 @@ public final class ShortTileManager implements Serializable
 		layers.forEach(layer -> 
 		{
 			final TiledLayerDataParser tldp = new TiledLayerDataParser();
-			final short[][] data = tldp.parseDataToShortDoubleArray(layer);
+			final short[][] data = tldp.parseDataToShortMatrix(layer);
 			this.datas.add(data);
 		});
 		
