@@ -27,8 +27,8 @@ import br.com.ajf.tiledmap.tiles.ByteTiledMapRender;
 @SuppressWarnings("serial")
 public final class MainGameSceneTest extends AbstractScene
 {
-	private  final int PLAYER_X;
-	private  final int PLAYER_Y;
+	private int PLAYER_X;
+	private int PLAYER_Y;
 	private ByteTiledMapRender tiledMapRender;
 	
 	int x;
@@ -49,8 +49,8 @@ public final class MainGameSceneTest extends AbstractScene
 	public MainGameSceneTest(IGame game)
 	{
 		super(game);
-        PLAYER_X = game.getScreenWidth() / 2 - 32 / 2;
-        PLAYER_Y = game.getScreenHieght() / 2 - 32 / 2;
+        PLAYER_X = (game.getScreenWidth() - 32) / 2;
+        PLAYER_Y = (game.getScreenHieght() - 32) / 2;
 		rect.x= PLAYER_X;
 		rect.y = PLAYER_Y;
 	}
@@ -162,6 +162,7 @@ public final class MainGameSceneTest extends AbstractScene
 	@Override
 	public void resize(int xPos, int yPos, int width, int height)
 	{
-		
+		PLAYER_X = (width - 32) / 2;
+	    PLAYER_Y = (height- 32) / 2;
 	}
 }
