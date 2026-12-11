@@ -27,7 +27,7 @@ public final class MainMenuSceneTest extends AbstractScene
 
 	public static void main(String[] args)
 	{
-		final IGame game = new Game("MainGameTestScene", 800, 800, 30);
+		final IGame game = new Game("MainGameTestScene2", 800, 800, 30);
 		game.addScene(new MainMenuSceneTest(game));
 		game.start();
 	}

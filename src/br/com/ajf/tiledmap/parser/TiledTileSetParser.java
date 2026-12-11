@@ -61,9 +61,9 @@ public final class TiledTileSetParser implements Serializable
 		if(imgw > tw || imgh > th && tc > 1)
 		{
 			final BufferedImage[] imgs = TiledImageUtils.cropBufferedImage(img, imgh/th, imgw/tw);
-			for (BufferedImage img1 : imgs)
+			for (int i = 0; i < tc;i++)
 			{
-				images.add(img1);
+				images.add(imgs[i]);
 			}
 		}
 		else
@@ -73,31 +73,35 @@ public final class TiledTileSetParser implements Serializable
 		
 		final List<TiledTile> tiledTiles = tileSet.getTiles();
 		
-		tiledTiles.forEach(t -> 
+		if(tiledTiles.size() == tc)
 		{
-			final int id = Integer.parseInt(t.getAttribute(TILE_ID));
-			final boolean solid = false;
-		
-			if(t.getAnimation() != null)
+			tiledTiles.forEach(t -> 
 			{
-				final List<TiledFrame> frames = t.getAnimation().getFrames();	
-				final TileAnimated ta = new TileAnimated(id, solid);
-				
-				frames.forEach(frame -> 
+				final int id = Integer.parseInt(t.getAttribute(TILE_ID));
+				final boolean solid = false;
+			
+				if(t.getAnimation() != null)
 				{
-					final int tId = Integer.parseInt(frame.getTileid());
-					final float duration = Float.parseFloat(frame.getDuration());
-					ta.addFrame(images.get(tId), duration);
-				});
-				
-				this.tiles.add(ta);
-			}
-			else
-			{
-				final Tile tile = new Tile(id, solid, images.get(id));
-				this.tiles.add(tile);
-			}
-		});
+					final List<TiledFrame> frames = t.getAnimation().getFrames();	
+					final TileAnimated ta = new TileAnimated(id, solid);
+					
+					frames.forEach(frame -> 
+					{
+						final int tId = Integer.parseInt(frame.getTileid());
+						final float duration = Float.parseFloat(frame.getDuration());
+						ta.addFrame(images.get(tId), duration);
+					});
+					
+					this.tiles.add(ta);
+				}
+				else
+				{
+					final Tile tile = new Tile(id, solid, images.get(id));
+					this.tiles.add(tile);
+				}
+			});
+		}
+//		info: need add a else case.If the tile not has tag.
 	}
 	
 	/**
@@ -130,9 +134,9 @@ public final class TiledTileSetParser implements Serializable
 		if(imgw > tw || imgh > th && tc > 1)
 		{
 			final BufferedImage[] imgs = TiledImageUtils.cropBufferedImage(img, imgh/th, imgw/tw);
-			for (BufferedImage img1 : imgs)
+			for (int i = 0; i < tc;i++)
 			{
-				images.add(img1);
+				images.add(imgs[i]);
 			}
 		}
 		else
@@ -142,31 +146,35 @@ public final class TiledTileSetParser implements Serializable
 		
 		final List<TiledTile> tiledTiles = tileSet.getTiles();
 		
-		tiledTiles.forEach(t -> 
+		if(tiledTiles.size() == tc)
 		{
-			final int id = Integer.parseInt(t.getAttribute(TILE_ID));
-			final boolean solid = false;
-		
-			if(t.getAnimation() != null)
+			tiledTiles.forEach(t -> 
 			{
-				final List<TiledFrame> frames = t.getAnimation().getFrames();	
-				final TileAnimated ta = new TileAnimated(id, solid);
-				
-				frames.forEach(frame -> 
+				final int id = Integer.parseInt(t.getAttribute(TILE_ID));
+				final boolean solid = false;
+			
+				if(t.getAnimation() != null)
 				{
-					final int tId = Integer.parseInt(frame.getTileid());
-					final float duration = Float.parseFloat(frame.getDuration());
-					ta.addFrame(images.get(tId), duration);
-				});
-				
-				this.tiles.add(ta);
-			}
-			else
-			{
-				final Tile tile = new Tile(id, solid, images.get(id));
-				this.tiles.add(tile);
-			}
-		});
+					final List<TiledFrame> frames = t.getAnimation().getFrames();	
+					final TileAnimated ta = new TileAnimated(id, solid);
+					
+					frames.forEach(frame -> 
+					{
+						final int tId = Integer.parseInt(frame.getTileid());
+						final float duration = Float.parseFloat(frame.getDuration());
+						ta.addFrame(images.get(tId), duration);
+					});
+					
+					this.tiles.add(ta);
+				}
+				else
+				{
+					final Tile tile = new Tile(id, solid, images.get(id));
+					this.tiles.add(tile);
+				}
+			});
+		}
+//		info: need add a else case.If the tile not has tag.
 	}
 
 	/**
