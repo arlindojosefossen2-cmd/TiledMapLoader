@@ -21,7 +21,9 @@ import static br.com.ajf.tiledmap.utils.TiledMapConstants.TILE_ID;
 
 /**
  * The Class TiledTileSetParser.
+ * 
  * <p>Class used to parse the all elements in the tileset tag</p>
+ * 
  * @author Arlindo Jose Fossem
  * @version 1.2v
  * @since 1.5v
