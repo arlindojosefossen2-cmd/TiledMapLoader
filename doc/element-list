@@ -1,4 +1,6 @@
-br.com.ajf.tiledmap.dom
-br.com.ajf.tiledmap.parser
-br.com.ajf.tiledmap.tiles
-br.com.ajf.tiledmap.utils
+br.com.ajf.tilemaploader.tmx
+br.com.ajf.tilemaploader.tmx.dom
+br.com.ajf.tilemaploader.tmx.parser
+br.com.ajf.tilemaploader.tmx.sax
+br.com.ajf.tilemaploader.tmx.tiles
+br.com.ajf.tilemaploader.tmx.utils

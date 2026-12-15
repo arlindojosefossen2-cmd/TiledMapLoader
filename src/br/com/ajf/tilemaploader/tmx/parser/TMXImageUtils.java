@@ -1,0 +1,190 @@
+package br.com.ajf.tilemaploader.tmx.parser;
+
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.Serializable;
+import java.util.Objects;
+
+import javax.imageio.ImageIO;
+
+/**
+ * The Class TMXImageUtils.
+ *
+ * @author Arlindo Jose Fossem . Date: Dec 13, 2026.
+ * @version 1.0v.
+ * @since 1.5v.
+ * {@link Serializable}
+ */
+public final class TMXImageUtils implements Serializable
+{
+	/** The Constant serialVersionUID. */
+	private static final long serialVersionUID = 3508912705200373886L;
+	
+	/**
+	 * Can't instantiates a new TMX image utils.
+	 */
+	private TMXImageUtils()
+	{
+		
+	}
+
+	/**
+	 * Load buffered image.
+	 *
+	 * @param attributeByName the attribute by name
+	 * @return the buffered image
+	 */
+	public static BufferedImage loadBufferedImage(String attributeByName)
+	{
+		try
+		{
+			return ImageIO.read(Objects.requireNonNull(TMXImageUtils.class.getResourceAsStream(attributeByName)));
+		} 
+		catch (IOException e)
+		{
+			e.printStackTrace();
+			return null;
+		}
+	}
+	
+	/**
+	 * Scale buffered image.
+	 *
+	 * @param imageToScale the image to scale
+	 * @param scale the scale
+	 * @return the buffered image
+	 */
+	public static BufferedImage scaleBufferedImage(BufferedImage imageToScale,float scale)
+	{
+		final BufferedImage img;
+		
+		final int width = imageToScale.getWidth();
+		final int height = imageToScale.getHeight();
+		
+		final int targetWidth = (int) (width*scale);
+		final int targetHeight = (int) (height*scale);
+		
+		if(width < targetWidth || height < targetHeight)
+		{
+			img = scaledImageUp(imageToScale, targetWidth, targetHeight);
+		}
+		else
+		{
+			img = scaledImageDown(imageToScale, targetWidth, targetHeight,width, height);
+		}
+		
+		return img;
+	}
+	
+	/**
+	 * Scale buffered image.
+	 *
+	 * @param imageToScale the image to scale
+	 * @param targetWidth the target width
+	 * @param targetHeight the target height
+	 * @return the buffered image
+	 */
+	public static BufferedImage scaleBufferedImage(BufferedImage imageToScale,int targetWidth,int targetHeight)
+	{
+		final BufferedImage img;
+		
+		final int w = imageToScale.getWidth();
+		final int h = imageToScale.getHeight();
+		
+		if(w < targetWidth || h < targetHeight)
+		{
+			img = scaledImageUp(imageToScale, targetWidth, targetHeight);
+		}
+		else
+		{
+			img = scaledImageDown(imageToScale, targetWidth, targetHeight, w, h);
+		}
+		
+		return img;
+	}
+	
+	/**
+	 * Scaled image down.
+	 *
+	 * @param imageToScale the image to scale
+	 * @param targetWidth the target width
+	 * @param targetHeight the target height
+	 * @param w the w
+	 * @param h the h
+	 * @return the buffered image
+	 */
+	private static BufferedImage scaledImageDown(BufferedImage imageToScale, int targetWidth, int targetHeight, int w,int h)
+	{
+		BufferedImage img;
+		Graphics2D g;
+		
+		do 
+		{
+			w /= 2;
+			
+			if( w < targetWidth )
+			{
+				w = targetWidth;
+			}
+			
+			h /= 2;
+			
+			if( h < targetHeight )
+			{
+				h = targetHeight;
+			}
+			
+			img = new BufferedImage( w, h, BufferedImage.TYPE_INT_ARGB );	
+			g = img.createGraphics();
+			g.drawImage( imageToScale, 0, 0, w, h, null );
+			g.dispose();
+			imageToScale = img;
+			
+		} while( w != targetWidth || h != targetHeight );
+		
+		return img;
+	}
+
+	/**
+	 * Scaled image up.
+	 *
+	 * @param imageToScale the image to scale
+	 * @param targetWidth the target width
+	 * @param targetHeight the target height
+	 * @return the buffered image
+	 */
+	private static BufferedImage scaledImageUp(BufferedImage imageToScale, int targetWidth, int targetHeight)
+	{
+		final BufferedImage img = new BufferedImage(targetWidth, targetHeight, BufferedImage.TYPE_INT_ARGB);
+		final Graphics2D g = img.createGraphics();
+		g.drawImage(imageToScale, 0, 0, img.getWidth(), img.getHeight(), null);
+		g.dispose();
+		return img;
+	}
+	
+	/**
+	 * Crop buffered image.
+	 *
+	 * @param img the img
+	 * @param rows the rows
+	 * @param cols the cols
+	 * @return the buffered image[]
+	 */
+	public static BufferedImage[] cropBufferedImage(BufferedImage img,int rows,int cols)
+	{
+		final BufferedImage[] images = new BufferedImage[rows*cols];
+		
+		final int sizeW = img.getWidth()/cols;
+		final int sizeH = img.getHeight()/rows;
+		
+		for (int i = 0; i < rows; i++)
+		{
+			for (int j = 0; j < cols; j++)
+			{
+				images[j + i*cols] = img.getSubimage(j*sizeW, i*sizeH, sizeW, sizeH);
+			}
+		}
+	return images;
+	}
+}

@@ -5,31 +5,24 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.event.KeyEvent;
-import java.io.IOException;
 import java.util.List;
-
-import javax.xml.parsers.ParserConfigurationException;
-
-import br.com.ajf.tiledmap.dom.EmbedTiledMapLoader;
-import br.com.ajf.tiledmap.utils.*;
-import org.xml.sax.SAXException;
 
 import br.com.ajf.simplegamelibrary.model.core.Game;
 import br.com.ajf.simplegamelibrary.model.core.IGame;
 import br.com.ajf.simplegamelibrary.model.inputs.GameAction;
 import br.com.ajf.simplegamelibrary.model.scenes.AbstractScene;
-
-import br.com.ajf.tiledmap.dom.TiledMap;
-
-import br.com.ajf.tiledmap.tiles.ByteTileManager;
-import br.com.ajf.tiledmap.tiles.ByteTiledMapRender;
+import br.com.ajf.tilemaploader.tmx.TMXMap;
+import br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXLoader;
+import br.com.ajf.tilemaploader.tmx.tiles.ByteTMXMapManager;
+import br.com.ajf.tilemaploader.tmx.tiles.ByteTMXMapRender;
+import br.com.ajf.tilemaploader.tmx.utils.TMXObjectRectangle;
 
 @SuppressWarnings("serial")
 public final class MainGameSceneTest extends AbstractScene
 {
 	private int PLAYER_X;
 	private int PLAYER_Y;
-	private ByteTiledMapRender tiledMapRender;
+	private ByteTMXMapRender tiledMapRender;
 	
 	int x;
 	int y;
@@ -41,10 +34,10 @@ public final class MainGameSceneTest extends AbstractScene
 	GameAction left = new GameAction("left");
 	GameAction right = new GameAction("right");
 	
-	private List<TiledPoint> points;
-	private List<TiledRectangle> rects;
-	private List<TiledTransition> transitions;
-	private List<TiledObjectTileRect> okees;
+	private List<TMXObjectRectangle> points;
+	private List<TMXObjectRectangle> rects;
+	private List<TMXObjectRectangle> transitions;
+	private List<TMXObjectRectangle> okees;
 
 	public MainGameSceneTest(IGame game)
 	{
@@ -73,26 +66,21 @@ public final class MainGameSceneTest extends AbstractScene
 		x = PLAYER_X;
 		y = PLAYER_Y;
 		
-		try
-		{
-			final TiledMap map = new EmbedTiledMapLoader().load("/maps/world.tmx");
+		
+			final TMXMap map = new EmbedTMXMapSAXLoader().load("/maps/world.tmx");
 			
-			final ByteTileManager byteTileManager = new ByteTileManager(map,2f);
+			final ByteTMXMapManager byteTileManager = new ByteTMXMapManager(map,2f);
 			
 			tiledMapRender = byteTileManager.createTiledMapRender(); 
 			
-			points = map.getPoints("Position", 2f);
+			points = map.getObjectsAsRectangles("Position", 2f);
 			
-			rects = map.getRects("Rectangle", 2f);
+			rects = map.getObjectsAsRectangles("Rectangle", 2f);
 			
-			transitions = map.getTransitions("Transition", 2f);
+			transitions = map.getObjectsAsRectangles("Transition", 2f);
 			
-			okees = map.getObjectTileRects("Okee", 2);
-		}
-		catch (SAXException | IOException | ParserConfigurationException e)
-		{
-			e.printStackTrace();
-		}
+			okees = map.getObjectsAsRectangles("Okee", 2);
+		
 	}
 	
 	@Override

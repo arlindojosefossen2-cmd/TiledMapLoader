@@ -4,6 +4,6 @@
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="src" path="res"/>
 	<classpathentry kind="src" path="test"/>
-	<classpathentry kind="lib" path="C:/Users/arlin/Desktop/modulos/game-modulo1-AJF.jar"/>
+	<classpathentry kind="lib" path="lib/game-modulo1-AJF.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

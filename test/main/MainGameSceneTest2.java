@@ -1,40 +1,35 @@
 package main;
 
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.event.KeyEvent;
+import java.util.List;
+
 import br.com.ajf.simplegamelibrary.model.core.IGame;
 import br.com.ajf.simplegamelibrary.model.inputs.GameAction;
 import br.com.ajf.simplegamelibrary.model.scenes.AbstractScene;
-import br.com.ajf.tiledmap.dom.EmbedTiledMapLoader;
-import br.com.ajf.tiledmap.dom.TiledMap;
-import br.com.ajf.tiledmap.tiles.ByteTileManager;
-import br.com.ajf.tiledmap.tiles.ByteTiledMapRender;
-import br.com.ajf.tiledmap.utils.TiledPoint;
-import br.com.ajf.tiledmap.utils.TiledRectangle;
-import br.com.ajf.tiledmap.utils.TiledTransition;
-
-import org.xml.sax.SAXException;
-
-import javax.xml.parsers.ParserConfigurationException;
-import java.awt.*;
-import java.awt.event.*;
-import java.io.IOException;
-import java.util.List;
+import br.com.ajf.tilemaploader.tmx.TMXMap;
+import br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXLoader;
+import br.com.ajf.tilemaploader.tmx.tiles.ByteTMXMapManager;
+import br.com.ajf.tilemaploader.tmx.tiles.ByteTMXMapRender;
+import br.com.ajf.tilemaploader.tmx.utils.TMXObjectRectangle;
 
 @SuppressWarnings("serial")
 public final class MainGameSceneTest2 extends AbstractScene
 {
 	private  final int PLAYER_X;
 	private  final int PLAYER_Y;
-	private ByteTiledMapRender tiledMapRender;
+	private ByteTMXMapRender tiledMapRender;
 	
-	private final TiledTransition player = new TiledTransition();
+	private final TMXObjectRectangle player = new TMXObjectRectangle();
 	
 	GameAction up = new GameAction("up");
 	GameAction down = new GameAction("down");
 	GameAction left = new GameAction("left");
 	GameAction right = new GameAction("right");
 	
-	private List<TiledRectangle> collisions;
-	private List<TiledTransition> transitions;
+	private List<TMXObjectRectangle> collisions;
+	private List<TMXObjectRectangle> transitions;
 	
 	private int[] layers;
 
@@ -54,17 +49,16 @@ public final class MainGameSceneTest2 extends AbstractScene
 		this.inputs.mapToKey(left, KeyEvent.VK_LEFT);
 		this.inputs.mapToKey(right, KeyEvent.VK_RIGHT);
 		
-		try
-		{
-			final TiledMap map = new EmbedTiledMapLoader().load("/maps/t2.tmx");
+		
+			final TMXMap map = new EmbedTMXMapSAXLoader().load("/maps/t2.tmx");
 			
-			final ByteTileManager byteTileManager = new ByteTileManager(map,2f);
+			final ByteTMXMapManager byteTileManager = new ByteTMXMapManager(map,2f);
 			
 			tiledMapRender = byteTileManager.createTiledMapRender();
 			
 			layers = tiledMapRender.getLayers();
 			
-			final TiledPoint position = map.getPoints("Position", 2f).get(0);
+			final TMXObjectRectangle position = map.getObjectsAsRectangles("Position", 2f).get(0);
 			
 			player.setxPos(position.getxPos());
 			player.setyPos(position.getyPos());
@@ -72,20 +66,16 @@ public final class MainGameSceneTest2 extends AbstractScene
 			player.setHeight(32);
 			player.setId(0);
 			player.setName("Player");
-			player.setLayer(0);
+			player.setLayer((byte) 0);
 			
-			collisions = map.getRects("Collision", 2f);
+			collisions = map.getObjectsAsRectangles("Collision", 2f);
 			
-			transitions = map.getTransitions("Transition", 2f);
+			transitions = map.getObjectsAsRectangles("Transition", 2f);
 			
-		}
-		catch (SAXException | IOException | ParserConfigurationException e)
-		{
-			e.printStackTrace();
-		}
+		
 	}
 	
-	public static boolean intersects(TiledRectangle r1,TiledRectangle r2)
+	public static boolean intersects(TMXObjectRectangle r1,TMXObjectRectangle r2)
 	{
 		if(r1 == null || r2 == null)
 		{
