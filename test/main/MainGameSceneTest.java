@@ -66,21 +66,19 @@ public final class MainGameSceneTest extends AbstractScene
 		x = PLAYER_X;
 		y = PLAYER_Y;
 		
-		
-			final TMXMap map = new EmbedTMXMapSAXLoader().load("/maps/world.tmx");
+		final TMXMap map = new EmbedTMXMapSAXLoader().load("/maps/world.tmx");
 			
-			final ByteTMXMapManager byteTileManager = new ByteTMXMapManager(map,2f);
+		final ByteTMXMapManager byteTileManager = new ByteTMXMapManager(map,2f);
 			
-			tiledMapRender = byteTileManager.createTiledMapRender(); 
+		tiledMapRender = byteTileManager.createTiledMapRender(); 
 			
-			points = map.getObjectsAsRectangles("Position", 2f);
+		points = map.getObjectsAsRectangles("Position", 2f);
 			
-			rects = map.getObjectsAsRectangles("Rectangle", 2f);
+		rects = map.getObjectsAsRectangles("Rectangle", 2f);
 			
-			transitions = map.getObjectsAsRectangles("Transition", 2f);
+		transitions = map.getObjectsAsRectangles("Transition", 2f);
 			
-			okees = map.getObjectsAsRectangles("Okee", 2);
-		
+		okees = map.getObjectsAsRectangles("Okee", 2);
 	}
 	
 	@Override
@@ -150,7 +148,17 @@ public final class MainGameSceneTest extends AbstractScene
 	@Override
 	public void resize(int xPos, int yPos, int width, int height)
 	{
-		PLAYER_X = (width - 32) / 2;
-	    PLAYER_Y = (height- 32) / 2;
+		if(game.isScreenResize())
+		{
+			PLAYER_X = (int) ((width - rect.getWidth()) / 2);
+			PLAYER_Y = (int) ((height - rect.getHeight()) / 2);
+		}
+		else
+		{
+			final float x = (width + game.getScreenWidth())/2;
+			final float y = (height + game.getScreenHieght())/2;
+			PLAYER_X = (int) (x - (width - rect.getWidth()) / 2);
+			PLAYER_Y = (int) (y -(height - rect.getHeight()) / 2);
+		}
 	}
 }
