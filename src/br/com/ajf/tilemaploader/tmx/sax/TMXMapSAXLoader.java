@@ -49,7 +49,7 @@ public final class TMXMapSAXLoader implements TMXMapLoader
 		{
 			final SAXParser parser = SAXParserFactory.newInstance().newSAXParser();
 			final TMXMapSAXHandler tmxHandler = new TMXMapSAXHandler();
-			parser.parse(getClass().getResource(resourceFilePath).getFile(), tmxHandler);
+			parser.parse(getClass().getResourceAsStream(resourceFilePath), tmxHandler);
 			return new TMXMap(tmxHandler.getTMXMapNode());
 		} 
 		catch (ParserConfigurationException | SAXException | IOException | 

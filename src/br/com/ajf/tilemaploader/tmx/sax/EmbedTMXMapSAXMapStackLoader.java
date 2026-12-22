@@ -48,7 +48,7 @@ public final class EmbedTMXMapSAXMapStackLoader implements TMXMapLoader
 		{
 			final SAXParser parser = SAXParserFactory.newInstance().newSAXParser();
 			final EmbedTMXMapSAXMapStackHandler tmxHandler = new EmbedTMXMapSAXMapStackHandler();
-			parser.parse(getClass().getResource(fileName).getFile(), tmxHandler);
+			parser.parse(getClass().getResourceAsStream(fileName), tmxHandler);
 			return new TMXMap(tmxHandler.getDocumentElement());
 		}
 		catch (SAXException | ParserConfigurationException | IOException exception)

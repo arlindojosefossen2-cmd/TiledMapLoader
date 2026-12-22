@@ -261,11 +261,20 @@ public final class TMXMapSAXHandler extends DefaultHandler implements Serializab
 		openTileset = true;
 	}
 
+	/**
+	 * Load tile set.
+	 *
+	 * @param source the source
+	 * @return the TMX node
+	 * @throws ParserConfigurationException the parser configuration exception
+	 * @throws SAXException the SAX exception
+	 * @throws IOException Signals that an I/O exception has occurred.
+	 */
 	private TMXNode loadTileSet(String source) throws ParserConfigurationException, SAXException, IOException
 	{
 		final SAXParser parser = SAXParserFactory.newInstance().newSAXParser();
 		final EmbedTMXMapSAXMapStackHandler handler = new EmbedTMXMapSAXMapStackHandler();
-		parser.parse(getClass().getResource(source).getFile(), handler);
+		parser.parse(getClass().getResourceAsStream(source), handler);
 		return handler.getDocumentElement();
 	}
 
