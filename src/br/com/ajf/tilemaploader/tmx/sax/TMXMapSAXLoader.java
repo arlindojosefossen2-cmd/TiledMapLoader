@@ -15,14 +15,15 @@ import br.com.ajf.tilemaploader.tmx.TMXMapLoader;
 import br.com.ajf.tilemaploader.tmx.utils.TMXNode;
 
 /**
- * The Class EmbedTMXMapSAXLoader.
- * 
+ * The Class TMXMapSAXLoader.
+ * <P>Load a TMXMap from tmx file but when not embed need change the
+ * <br>Tileset file name and the tsx image source to resource file path.</p>
  * @author Arlindo Jose Fossem
  * @version 1.2v
  * @since 1.5v
  * {@link TMXMapLoader}
  */
-public final class EmbedTMXMapSAXLoader implements TMXMapLoader
+public final class TMXMapSAXLoader implements TMXMapLoader
 {
 	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = 4182909164616964925L;
@@ -30,7 +31,7 @@ public final class EmbedTMXMapSAXLoader implements TMXMapLoader
 	/**
 	 * Instantiates a new embed TMX map SAX loader.
 	 */
-	public EmbedTMXMapSAXLoader()
+	public TMXMapSAXLoader()
 	{
 		
 	}

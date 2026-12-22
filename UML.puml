@@ -79,7 +79,7 @@ class br.com.ajf.tilemaploader.tmx.tiles.ShortTMXMapRender {
 }
 
 
-class br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXLoader {
+class br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXLoader {
 - {static} long serialVersionUID
 + <<Create>> EmbedTMXMapSAXLoader()
 + TMXMap load(String)
@@ -183,7 +183,7 @@ class br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXHandler {
 }
 
 
-class br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXMapStackHandler {
+class br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXMapStackHandler {
 - {static} long serialVersionUID
 - Map<String,TMXNode> nodes
 - Stack<String> names
@@ -506,15 +506,15 @@ java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.utils.FrameAnimation
 java.io.Serializable <|-- br.com.ajf.tilemaploader.tmx.tiles.ITile
 java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.utils.TMXNode
 java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.tiles.ShortTMXMapRender
-br.com.ajf.tilemaploader.tmx.TMXMapLoader <|.. br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXLoader
+br.com.ajf.tilemaploader.tmx.TMXMapLoader <|.. br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXLoader
 java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.tiles.IntTMXMapRender
 java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.parser.TMXLayerNodeParser
 java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.tiles.ByteTMXMapManager
 java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.parser.TMXObjectParser
 java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXHandler
 org.xml.sax.helpers.DefaultHandler <|-- br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXHandler
-java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXMapStackHandler
-org.xml.sax.helpers.DefaultHandler <|-- br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXMapStackHandler
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXMapStackHandler
+org.xml.sax.helpers.DefaultHandler <|-- br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXMapStackHandler
 java.io.Serializable <|-- br.com.ajf.tilemaploader.tmx.TMXMapLoader
 java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.utils.TMXMapObjectWriter
 java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.utils.TMXImageUtil

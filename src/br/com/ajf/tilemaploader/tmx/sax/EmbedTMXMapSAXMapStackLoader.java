@@ -47,7 +47,7 @@ public final class EmbedTMXMapSAXMapStackLoader implements TMXMapLoader
 		try
 		{
 			final SAXParser parser = SAXParserFactory.newInstance().newSAXParser();
-			final TMXMapSAXMapStackHandler tmxHandler = new TMXMapSAXMapStackHandler();
+			final EmbedTMXMapSAXMapStackHandler tmxHandler = new EmbedTMXMapSAXMapStackHandler();
 			parser.parse(getClass().getResource(fileName).getFile(), tmxHandler);
 			return new TMXMap(tmxHandler.getDocumentElement());
 		}
@@ -71,7 +71,7 @@ public final class EmbedTMXMapSAXMapStackLoader implements TMXMapLoader
 		try
 		{
 			final SAXParser parser = SAXParserFactory.newInstance().newSAXParser();
-			final TMXMapSAXMapStackHandler tmxHandler = new TMXMapSAXMapStackHandler();
+			final EmbedTMXMapSAXMapStackHandler tmxHandler = new EmbedTMXMapSAXMapStackHandler();
 			parser.parse(getClass().getResource(fileName).getFile(), tmxHandler);
 			final Constructor<TMXMap> mapConstructor = mapClass.getDeclaredConstructor(TMXNode.class);
 			return mapConstructor.newInstance(tmxHandler.getDocumentElement());

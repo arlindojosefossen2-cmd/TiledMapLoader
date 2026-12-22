@@ -12,7 +12,7 @@ import org.xml.sax.helpers.DefaultHandler;
 import br.com.ajf.tilemaploader.tmx.utils.TMXNode;
 
 /**
- * The Class TMXMapSAXMapStackHandler.
+ * The Class EmbedTMXMapSAXMapStackHandler.
  * 
  * @author Arlindo Jose Fossem
  * @version 1.2v
@@ -20,7 +20,7 @@ import br.com.ajf.tilemaploader.tmx.utils.TMXNode;
  * {@link DefaultHandler}
  * {@link Serializable}
  */
-public final class TMXMapSAXMapStackHandler extends DefaultHandler implements Serializable
+public final class EmbedTMXMapSAXMapStackHandler extends DefaultHandler implements Serializable
 {
 	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = 568071280584456318L;
@@ -35,9 +35,9 @@ public final class TMXMapSAXMapStackHandler extends DefaultHandler implements Se
 	private StringBuilder builder;
 
 	/**
-	 * Instantiates a new TMX map SAX map stack handler.
+	 * Instantiates a new Embed TMX map SAX map stack handler.
 	 */
-	public TMXMapSAXMapStackHandler()
+	public EmbedTMXMapSAXMapStackHandler()
 	{
 		
 	}
@@ -110,7 +110,6 @@ public final class TMXMapSAXMapStackHandler extends DefaultHandler implements Se
 		if(!(textContent.isEmpty() || textContent.isEmpty()) && node.getChildren().isEmpty())
 		{
 			node.setTextContent(textContent);
-			
 		}
 		
 		final TMXNode ant = nodes.get(names.peek());

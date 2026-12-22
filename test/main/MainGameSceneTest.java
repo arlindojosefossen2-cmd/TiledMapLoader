@@ -12,7 +12,7 @@ import br.com.ajf.simplegamelibrary.model.core.IGame;
 import br.com.ajf.simplegamelibrary.model.inputs.GameAction;
 import br.com.ajf.simplegamelibrary.model.scenes.AbstractScene;
 import br.com.ajf.tilemaploader.tmx.TMXMap;
-import br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXLoader;
+import br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXLoader;
 import br.com.ajf.tilemaploader.tmx.tiles.ByteTMXMapManager;
 import br.com.ajf.tilemaploader.tmx.tiles.ByteTMXMapRender;
 import br.com.ajf.tilemaploader.tmx.utils.TMXObjectRectangle;
@@ -66,7 +66,7 @@ public final class MainGameSceneTest extends AbstractScene
 		x = PLAYER_X;
 		y = PLAYER_Y;
 		
-		final TMXMap map = new EmbedTMXMapSAXLoader().load("/maps/world.tmx");
+		final TMXMap map = new TMXMapSAXLoader().load("/maps/world.tmx");
 			
 		final ByteTMXMapManager byteTileManager = new ByteTMXMapManager(map,2f);
 			
