@@ -52,7 +52,7 @@ public class MainGameTestNotEmbedTMXMap extends AbstractScene
 	@Override
 	public void start()
 	{
-		final TMXMap map = new TMXMapSAXLoader().load("/maps/test.tmx");
+		final TMXMap map = new TMXMapSAXLoader().load("/maps/t3.tmx");
 		final ByteTMXMapManager ma = new ByteTMXMapManager(map);
 		brender = ma.createTiledMapRender();
 	}
@@ -65,7 +65,7 @@ public class MainGameTestNotEmbedTMXMap extends AbstractScene
 	@Override
 	public void update(float delta)
 	{
-	
+		brender.update(delta);
 	}
 
 	/**

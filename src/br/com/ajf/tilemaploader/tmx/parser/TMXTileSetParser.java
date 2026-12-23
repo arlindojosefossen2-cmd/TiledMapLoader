@@ -64,8 +64,8 @@ public final class TMXTileSetParser implements Serializable
 			img = TMXImageUtils.scaleBufferedImage(img, scale);
 		}
 	
-		final int imgw =  img.getWidth(null);
-		final int imgh =  img.getHeight(null);
+		final int imgw =  img.getWidth();
+		final int imgh =  img.getHeight();
 		
 		final int tw = (int) (Integer.parseInt(tileSet.getAttribute(TILE_WIDTH))*scale);
 		final int th = (int) (Integer.parseInt(tileSet.getAttribute(TILE_HEIGHT))*scale);
@@ -85,42 +85,43 @@ public final class TMXTileSetParser implements Serializable
 		}
 		
 		final List<TMXNode> tiledTiles = tileSet.getChild(TILE);
-		
-		if(tiledTiles.size() == tc)
+	
+		for (int i = 0; i < images.size(); i++)
 		{
-			tiledTiles.forEach(t -> 
-			{
-				final int id = Integer.parseInt(t.getAttribute(OBJECT_ID));
-			
-				final List<TMXNode> animation = t.getChild(ANIMATION);
+			ITile t = new Tile(i, images.get(i));
 				
-				if(animation != null && !animation.isEmpty())
-				{
-					final TMXNode children = animation.get(0);		
+			for (TMXNode tile : tiledTiles)
+			{
+				final int id = Integer.parseInt(tile.getAttribute(OBJECT_ID));
 					
-					if(children != null)
+				if(id == i)
+				{
+					final List<TMXNode> animation = tile.getChild(ANIMATION);
+						
+					if(animation != null && !animation.isEmpty())
 					{
-						final List<TMXNode> frames = children.getChild(FRAME);	
-						final TileAnimated ta = new TileAnimated(id);
-						
-						frames.forEach(frame -> 
+						final TMXNode children = animation.get(0);		
+							
+						if(children != null)
 						{
-							final int tId = Integer.parseInt(frame.getAttribute(TILE_ID));
-							final float duration = Float.parseFloat(frame.getAttribute(DURATION));
-							ta.addFrame(images.get(tId), duration);
-						});
-						
-						this.tiles.add(ta);
+							final List<TMXNode> frames = children.getChild(FRAME);	
+							final TileAnimated ta = new TileAnimated(id);
+							
+							frames.forEach(frame -> 
+							{
+								final int tId = Integer.parseInt(frame.getAttribute(TILE_ID));
+								final float duration = Float.parseFloat(frame.getAttribute(DURATION));
+								ta.addFrame(images.get(tId), duration);
+							});
+								
+							t = ta;
+						}
 					}
 				}
-				else
-				{
-					final Tile tile = new Tile(id, images.get(id));
-					this.tiles.add(tile);
-				}
-			});
+			}
+			
+			this.tiles.add(t);
 		}
-//		info: need add a else case.If the tile not has tag.
 	}
 
 	/**
