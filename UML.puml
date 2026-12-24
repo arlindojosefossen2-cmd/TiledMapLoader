@@ -1,0 +1,528 @@
+@startuml
+class br.com.ajf.tilemaploader.tmx.tiles.ShortTMXMapManager {
+- {static} long serialVersionUID
+- List<ITile> tiles
+- List<short[][]> datas
+- List<TMXImageLayerNodeParser> imageLayers
++ <<Create>> ShortTMXMapManager(TMXMap)
++ <<Create>> ShortTMXMapManager(TMXMap,float)
++ <<Create>> ShortTMXMapManager(List<TMXNode>,List<TMXNode>)
++ <<Create>> ShortTMXMapManager(List<TMXNode>,List<TMXNode>,float)
++ <<Create>> ShortTMXMapManager(List<TMXNode>,List<TMXNode>,List<TMXNode>)
++ <<Create>> ShortTMXMapManager(List<TMXNode>,List<TMXNode>,List<TMXNode>,float)
++ String toString()
++ int hashCode()
++ List<TMXImageLayerNodeParser> getImageLayers()
++ List<ITile> getTiles()
++ List<short[][]> getDatas()
++ ShortTMXMapRender createTiledMapRender()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.utils.FrameAnimation {
+- {static} long serialVersionUID
++ float endTime
++ BufferedImage image
++ <<Create>> FrameAnimation(BufferedImage,float)
++ int hashCode()
++ boolean equals(Object)
++ String toString()
+}
+
+
+interface br.com.ajf.tilemaploader.tmx.tiles.ITile {
+~ int getId()
+~ BufferedImage getImage()
+}
+
+class br.com.ajf.tilemaploader.tmx.utils.TMXNode {
+- {static} long serialVersionUID
+- String name
+- String textContent
+- Map<String,String> attributes
+- List<TMXNode> children
++ <<Create>> TMXNode()
++ <<Create>> TMXNode(String)
++ String toString()
++ int hashCode()
++ boolean equals(Object)
++ void putAttribute(String,String)
++ void addChild(TMXNode)
++ List<TMXNode> getChild(String)
++ String getAttribute(String)
++ String getName()
++ void setName(String)
++ String getTextContent()
++ void setTextContent(String)
++ List<TMXNode> getChildren()
++ Map<String,String> getAttributes()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.tiles.ShortTMXMapRender {
+- {static} long serialVersionUID
+- List<ITile> tiles
+- List<short[][]> datas
+- List<TMXImageLayerNodeParser> imageLayers
+- int tileWidth
+- int tileHeight
+~ <<Create>> ShortTMXMapRender(ShortTMXMapManager)
+~ <<Create>> ShortTMXMapRender(List<ITile>,List<short[][]>,List<TMXImageLayerNodeParser>)
++ void update(float)
++ void renderImageLayer(Graphics2D,int,int)
++ void renderObjectFromTileList(Graphics2D,TMXObjectRectangle,int,int)
++ void render(Graphics2D,int,int,int,int)
++ void render(Graphics2D,int,int,int,int,int[])
++ void render(Graphics2D,int,int,int,int,int)
+- boolean isPlayerOnScreen(int,int,int,int,int,int)
++ int[] getLayers()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.tiles.IntTMXMapRender {
+- {static} long serialVersionUID
+- List<ITile> tiles
+- List<int[][]> datas
+- List<TMXImageLayerNodeParser> imageLayers
+- int tileWidth
+- int tileHeight
+~ <<Create>> IntTMXMapRender(IntTMXMapManager)
+~ <<Create>> IntTMXMapRender(List<ITile>,List<int[][]>,List<TMXImageLayerNodeParser>)
++ void update(float)
++ void renderImageLayer(Graphics2D,int,int)
++ void renderObjectFromTileList(Graphics2D,TMXObjectRectangle,int,int)
++ void render(Graphics2D,int,int,int,int)
++ void render(Graphics2D,int,int,int,int,int[])
++ void render(Graphics2D,int,int,int,int,int)
+- boolean isPlayerOnScreen(int,int,int,int,int,int)
++ int[] getLayers()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.parser.TMXLayerNodeParser {
+- {static} long serialVersionUID
++ <<Create>> TMXLayerNodeParser()
++ byte[][] parseDataToByteMatrix(TMXNode)
++ short[][] parseDataToShortMatrix(TMXNode)
++ int[][] parseDataToIntMatrix(TMXNode)
+}
+
+
+class br.com.ajf.tilemaploader.tmx.tiles.ByteTMXMapManager {
+- {static} long serialVersionUID
+- List<ITile> tiles
+- List<byte[][]> datas
+- List<TMXImageLayerNodeParser> imageLayers
++ <<Create>> ByteTMXMapManager(TMXMap)
++ <<Create>> ByteTMXMapManager(TMXMap,float)
++ <<Create>> ByteTMXMapManager(List<TMXNode>,List<TMXNode>)
++ <<Create>> ByteTMXMapManager(List<TMXNode>,List<TMXNode>,float)
++ <<Create>> ByteTMXMapManager(List<TMXNode>,List<TMXNode>,List<TMXNode>)
++ <<Create>> ByteTMXMapManager(List<TMXNode>,List<TMXNode>,List<TMXNode>,float)
++ String toString()
++ int hashCode()
++ List<TMXImageLayerNodeParser> getImageLayers()
++ List<ITile> getTiles()
++ List<byte[][]> getDatas()
++ ByteTMXMapRender createTiledMapRender()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.parser.TMXObjectParser {
+- {static} long serialVersionUID
++ <<Create>> TMXObjectParser()
++ List<TMXObjectRectangle> parseToTiledObjectTileRect(List<TMXNode>,float)
+}
+
+
+class br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXHandler {
+- {static} long serialVersionUID
+- StringBuilder builder
+- TMXNode mapRootNode
+- TMXNode item
+- TMXNode properties
+- TMXNode property
+- TMXNode data
+- TMXNode imageLayer
+- TMXNode layer
+- TMXNode object
+- TMXNode objectgroup
+- TMXNode tileset
+- TMXNode tile
+- TMXNode animation
+- TMXNode frame
+- TMXNode image
+- boolean openItem
+- boolean openProperty
+- boolean openProperties
+- boolean openAnimation
+- boolean openImage
+- boolean openObject
+- boolean openObjectGroup
+- boolean openLayer
+- boolean openImageLayer
+- boolean openTileset
+- boolean openTiles
++ <<Create>> TMXMapSAXHandler()
++ void startDocument()
++ void endDocument()
++ void startElement(String,String,String,Attributes)
+- TMXNode loadTileSet(String)
++ void endElement(String,String,String)
+- {static} void setTextContent(TMXNode,StringBuilder)
+- {static} void setAttributes(TMXNode,String,Attributes)
++ void characters(char[],int,int)
++ TMXNode getTMXMapNode()
+}
+
+
+interface br.com.ajf.tilemaploader.tmx.TMXMapLoader {
+~ TMXMap load(String)
+~ TMXMap load(Class<TMXMap>,String)
+}
+
+class br.com.ajf.tilemaploader.tmx.utils.TMXMapObjectWriter {
+- {static} long serialVersionUID
++ <<Create>> TMXMapObjectWriter()
++ boolean writer(TMXMap,String)
+}
+
+
+class br.com.ajf.tilemaploader.tmx.utils.TMXImageUtil {
+- {static} long serialVersionUID
+- <<Create>> TMXImageUtil()
++ {static} BufferedImage loadBufferedImage(String)
++ {static} BufferedImage scaleBufferedImage(BufferedImage,float)
++ {static} BufferedImage scaleBufferedImage(BufferedImage,int,int)
+- {static} BufferedImage scaledImageDown(BufferedImage,int,int,int,int)
+- {static} BufferedImage scaledImageUp(BufferedImage,int,int)
++ {static} BufferedImage[] cropBufferedImage(BufferedImage,int,int)
+}
+
+
+class br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXMapStackHandler {
+- {static} long serialVersionUID
+- Map<String,TMXNode> nodes
+- Stack<String> names
+- StringBuilder builder
++ <<Create>> EmbedTMXMapSAXMapStackHandler()
++ void startDocument()
++ void startElement(String,String,String,Attributes)
++ void endElement(String,String,String)
+- String getTextContent()
++ void characters(char[],int,int)
++ TMXNode getDocumentElement()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.tiles.Tile {
+- {static} long serialVersionUID
+- int id
+- BufferedImage image
++ <<Create>> Tile(int,BufferedImage)
++ int hashCode()
++ boolean equals(Object)
++ String toString()
++ int getId()
++ BufferedImage getImage()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.tiles.TileAnimated {
+- {static} long serialVersionUID
+- int id
+- TileAnimation animation
++ <<Create>> TileAnimated(int)
++ int hashCode()
++ boolean equals(Object)
++ String toString()
++ void update(float)
++ TileAnimated addFrame(BufferedImage,float)
++ int getId()
++ BufferedImage getImage()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.utils.TMXMapObjectReader {
+- {static} long serialVersionUID
++ <<Create>> TMXMapObjectReader()
++ TMXMap reader(String)
+}
+
+
+class br.com.ajf.tilemaploader.tmx.parser.TMXImageLayerNodeParser {
+- {static} long serialVersionUID
+- BufferedImage image
+- int id
+- float offsetx
+- float offsety
+- float parallaxx
+- float parallaxy
+- float repeatx
+- float repeaty
+- String name
++ <<Create>> TMXImageLayerNodeParser(TMXNode)
++ String toString()
++ int hashCode()
++ void setOffsetx(float)
++ void setOffsety(float)
++ void setParallaxx(float)
++ void setParallaxy(float)
++ void setRepeatx(float)
++ void setRepeaty(float)
++ void setName(String)
++ BufferedImage getImage()
++ int getId()
++ float getOffsetx()
++ float getOffsety()
++ float getParallaxx()
++ float getParallaxy()
++ float getRepeatx()
++ float getRepeaty()
++ String getName()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.TMXMap {
+- {static} long serialVersionUID
+- TMXNode root
++ <<Create>> TMXMap(TMXNode)
++ List<TMXNode> getTileSets()
++ List<TMXNode> getLayers()
++ List<TMXNode> getImageLayers()
++ List<TMXNode> getMapProperties()
++ List<TMXNode> getObjectGroups()
++ List<TMXObjectRectangle> getObjectsAsRectangles(String,float)
++ List<TMXNode> getObjects(String)
++ List<TMXNode> getObjectGroup(String)
++ List<TMXNode> getTMXNodeChild(String)
++ int hashCode()
++ boolean equals(Object)
++ String toString()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.parser.TMXImageNodeParser {
+- {static} long serialVersionUID
++ <<Create>> TMXImageNodeParser()
++ BufferedImage parseToBufferedImage(TMXNode)
+}
+
+
+class br.com.ajf.tilemaploader.tmx.tiles.IntTMXMapManager {
+- {static} long serialVersionUID
+- List<ITile> tiles
+- List<int[][]> datas
+- List<TMXImageLayerNodeParser> imageLayers
++ <<Create>> IntTMXMapManager(TMXMap)
++ <<Create>> IntTMXMapManager(TMXMap,float)
++ <<Create>> IntTMXMapManager(List<TMXNode>,List<TMXNode>)
++ <<Create>> IntTMXMapManager(List<TMXNode>,List<TMXNode>,float)
++ <<Create>> IntTMXMapManager(List<TMXNode>,List<TMXNode>,List<TMXNode>)
++ <<Create>> IntTMXMapManager(List<TMXNode>,List<TMXNode>,List<TMXNode>,float)
++ String toString()
++ int hashCode()
++ List<TMXImageLayerNodeParser> getImageLayers()
++ List<ITile> getTiles()
++ List<int[][]> getDatas()
++ IntTMXMapRender createTiledMapRender()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.parser.TMXTileSetParser {
+- {static} float MIN_SCALE_1F
+- {static} long serialVersionUID
+- List<ITile> tiles
++ <<Create>> TMXTileSetParser(TMXNode)
++ <<Create>> TMXTileSetParser(TMXNode,float)
++ String toString()
++ int hashCode()
++ List<ITile> getTiles()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXMapStackLoader {
+- {static} long serialVersionUID
++ <<Create>> EmbedTMXMapSAXMapStackLoader()
++ TMXMap load(String)
++ TMXMap load(Class<TMXMap>,String)
+}
+
+
+class br.com.ajf.tilemaploader.tmx.utils.TMXObjectRectangle {
+- {static} long serialVersionUID
+- int id
+- float xPos
+- float yPos
+- float width
+- float height
+- String name
+- String type
+- int gid
+- byte layer
++ <<Create>> TMXObjectRectangle()
++ <<Create>> TMXObjectRectangle(int,float,float,float,float,String,String,int,byte)
++ void draw(Graphics2D,float,float)
++ String toString()
++ int hashCode()
++ boolean equals(Object)
++ int getId()
++ void setId(int)
++ float getxPos()
++ void setxPos(float)
++ float getyPos()
++ void setyPos(float)
++ float getWidth()
++ void setWidth(float)
++ float getHeight()
++ void setHeight(float)
++ String getName()
++ void setName(String)
++ String getType()
++ void setType(String)
++ int getGid()
++ void setGid(int)
++ byte getLayer()
++ void setLayer(byte)
+}
+
+
+class br.com.ajf.tilemaploader.tmx.tiles.TileAnimation {
+- {static} long serialVersionUID
+- List<FrameAnimation> frames
+- int currentFrameIndex
+- float animeTime
+- float totalDuration
++ <<Create>> TileAnimation()
++ int hashCode()
++ boolean equals(Object)
++ String toString()
++ void update(float)
+- FrameAnimation getFrame(int)
++ BufferedImage getImage()
++ void addFrame(BufferedImage,float)
++ int getWidth()
++ int getHeight()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.dom.EmbedTMXMapDOMLoader {
+- {static} long serialVersionUID
++ <<Create>> EmbedTMXMapDOMLoader()
++ TMXMap load(String)
++ TMXMap load(Class<TMXMap>,String)
+- TMXNode getChild(Element)
+}
+
+
+class br.com.ajf.tilemaploader.tmx.dom.DocumentElementLoader {
+- {static} long serialVersionUID
++ <<Create>> DocumentElementLoader()
++ Element getElementRoot(String)
+}
+
+
+class br.com.ajf.tilemaploader.tmx.utils.TMXConstants {
+- {static} long serialVersionUID
++ {static} String TARGET_SPACE
++ {static} String IMAGE_LAYER
++ {static} String ITEM
++ {static} String PROPERTY
++ {static} String PROPERTIES
++ {static} String LAYER
++ {static} String MAP
++ {static} String DATA
++ {static} String OBJECT_GROUP
++ {static} String OBJECT
++ {static} String TILESET
++ {static} String TILE
++ {static} String ANIMATION
++ {static} String FRAME
++ {static} String IMAGE
++ {static} String REPLACEMENT
++ {static} String REGEX_DOT_DOT
++ {static} String SOURCE
++ {static} String REGEX_SPLIT_SEMI_COLUMN
++ {static} String TARGET
++ {static} String WIDTH
++ {static} String HEIGHT
++ {static} String NAME
++ {static} String TILE_ID
++ {static} String X_POS
++ {static} String Y_POS
++ {static} String G_ID
++ {static} String TYPE
++ {static} String VALUE
++ {static} String LAYER2
++ {static} String OBJECT_ID
++ {static} String DURATION
++ {static} String TILE_WIDTH
++ {static} String TILE_HEIGHT
++ {static} String TILE_COUNT
+- <<Create>> TMXConstants()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.tiles.ByteTMXMapRender {
+- {static} long serialVersionUID
+- List<ITile> tiles
+- List<byte[][]> datas
+- List<TMXImageLayerNodeParser> imageLayers
+- int tileWidth
+- int tileHeight
+~ <<Create>> ByteTMXMapRender(ByteTMXMapManager)
+~ <<Create>> ByteTMXMapRender(List<ITile>,List<byte[][]>,List<TMXImageLayerNodeParser>)
++ void update(float)
++ void renderImageLayer(Graphics2D,int,int)
++ void renderObjectFromTileList(Graphics2D,TMXObjectRectangle,int,int)
++ void render(Graphics2D,int,int,int,int)
++ void render(Graphics2D,int,int,int,int,int[])
++ void render(Graphics2D,int,int,int,int,int)
+- boolean isPlayerOnScreen(int,int,int,int,int,int)
++ int[] getLayers()
+}
+
+
+class br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXLoader {
+- {static} long serialVersionUID
++ <<Create>> TMXMapSAXLoader()
++ TMXMap load(String)
++ TMXMap load(Class<TMXMap>,String)
+}
+
+
+
+
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.tiles.ShortTMXMapManager
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.utils.FrameAnimation
+java.io.Serializable <|-- br.com.ajf.tilemaploader.tmx.tiles.ITile
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.utils.TMXNode
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.tiles.ShortTMXMapRender
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.tiles.IntTMXMapRender
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.parser.TMXLayerNodeParser
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.tiles.ByteTMXMapManager
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.parser.TMXObjectParser
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXHandler
+org.xml.sax.helpers.DefaultHandler <|-- br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXHandler
+java.io.Serializable <|-- br.com.ajf.tilemaploader.tmx.TMXMapLoader
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.utils.TMXMapObjectWriter
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.utils.TMXImageUtil
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXMapStackHandler
+org.xml.sax.helpers.DefaultHandler <|-- br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXMapStackHandler
+br.com.ajf.tilemaploader.tmx.tiles.ITile <|.. br.com.ajf.tilemaploader.tmx.tiles.Tile
+br.com.ajf.tilemaploader.tmx.tiles.ITile <|.. br.com.ajf.tilemaploader.tmx.tiles.TileAnimated
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.utils.TMXMapObjectReader
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.parser.TMXImageLayerNodeParser
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.TMXMap
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.parser.TMXImageNodeParser
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.tiles.IntTMXMapManager
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.parser.TMXTileSetParser
+br.com.ajf.tilemaploader.tmx.TMXMapLoader <|.. br.com.ajf.tilemaploader.tmx.sax.EmbedTMXMapSAXMapStackLoader
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.utils.TMXObjectRectangle
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.tiles.TileAnimation
+br.com.ajf.tilemaploader.tmx.TMXMapLoader <|.. br.com.ajf.tilemaploader.tmx.dom.EmbedTMXMapDOMLoader
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.dom.DocumentElementLoader
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.utils.TMXConstants
+java.io.Serializable <|.. br.com.ajf.tilemaploader.tmx.tiles.ByteTMXMapRender
+br.com.ajf.tilemaploader.tmx.TMXMapLoader <|.. br.com.ajf.tilemaploader.tmx.sax.TMXMapSAXLoader
+@enduml
