@@ -22,6 +22,7 @@ public final class MainGameSceneTest extends AbstractScene
 {
 	private int PLAYER_X;
 	private int PLAYER_Y;
+	
 	private ByteTMXMapRender tiledMapRender;
 	
 	int x;
