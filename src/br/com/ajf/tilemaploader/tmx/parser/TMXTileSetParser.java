@@ -11,6 +11,7 @@ import java.util.Objects;
 import br.com.ajf.tilemaploader.tmx.tiles.ITile;
 import br.com.ajf.tilemaploader.tmx.tiles.Tile;
 import br.com.ajf.tilemaploader.tmx.tiles.TileAnimated;
+import br.com.ajf.tilemaploader.tmx.utils.TMXImageUtil;
 import br.com.ajf.tilemaploader.tmx.utils.TMXNode;
 
 /**
@@ -61,7 +62,7 @@ public final class TMXTileSetParser implements Serializable
 		
 		if(scale > MIN_SCALE_1F)
 		{
-			img = TMXImageUtils.scaleBufferedImage(img, scale);
+			img = TMXImageUtil.scaleBufferedImage(img, scale);
 		}
 	
 		final int imgw =  img.getWidth();
@@ -73,7 +74,7 @@ public final class TMXTileSetParser implements Serializable
 		
 		if(imgw > tw || imgh > th && tc > 1)
 		{
-			final BufferedImage[] imgs = TMXImageUtils.cropBufferedImage(img, imgh/th, imgw/tw);
+			final BufferedImage[] imgs = TMXImageUtil.cropBufferedImage(img, imgh/th, imgw/tw);
 			for (int i = 0; i < tc;i++)
 			{
 				images.add(imgs[i]);

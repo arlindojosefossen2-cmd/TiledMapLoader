@@ -2,7 +2,6 @@ package br.com.ajf.tilemaploader.tmx.parser;
 
 import static br.com.ajf.tilemaploader.tmx.utils.TMXConstants.*;
 
-import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
 
@@ -38,17 +37,6 @@ public final class TMXImageNodeParser implements Serializable
 	 */
 	public BufferedImage parseToBufferedImage(TMXNode image)
 	{
-		return new TMXImageUtil().loadBufferedImage(image.getAttribute(SOURCE).replace(REGEX_DOT_DOT, REPLACEMENT));
-	}
-	
-	/**
-	 * Parses the to image.
-	 *
-	 * @param image the image
-	 * @return the image
-	 */
-	public Image parseToImage(TMXNode image)
-	{
-		return new TMXImageUtil().loadImage(image.getAttribute(SOURCE).replace(REGEX_DOT_DOT, REPLACEMENT));
+		return TMXImageUtil.loadBufferedImage(image.getAttribute(SOURCE).replace(REGEX_DOT_DOT, REPLACEMENT));
 	}
 }
